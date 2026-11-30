@@ -25,10 +25,10 @@ export const PROMOS = [
     key: "black_friday_2026",
     enabled: true,
     label: "Black Friday",
-    endsLabel: "Ends Sunday 11/29 at 1pm ET.",
-    bannerText: "Black Friday: 40% off annual membership, plus a free seat in the January Claude Cohort. Ends Sunday 11/29 at 1pm ET.",
+    endsLabel: "Ends Tuesday 12/1 at 11:59pm ET.",
+    bannerText: "Black Friday: 40% off annual membership, plus a free seat in the January Claude Cohort. Ends Tuesday 12/1 at 11:59pm ET.",
     starts: "2026-11-18T00:00:00-05:00",
-    ends: "2026-11-29T13:00:00-05:00", // Sunday 11/29, 1pm ET. Stripe promo codes expire at the same moment.
+    ends: "2026-12-01T23:59:00-05:00", // Extended: Tuesday 12/1, 11:59pm ET.
     // Monthly is unchanged during the promo: $100/month, same checkout link as BASE_PLAN.
     monthly: {
       price: 100,

@@ -62,6 +62,7 @@ import UseCaseGrokBotRealEstateInvestors from './pages/UseCaseGrokBotRealEstateI
 import UseCaseZoningAnalysisChatgpt from './pages/UseCaseZoningAnalysisChatgpt';
 import UseCaseMcpsForCommercialRealEstate from './pages/UseCaseMcpsForCommercialRealEstate';
 import UseCaseBuildiumApiClaudePropertyManagement from './pages/UseCaseBuildiumApiClaudePropertyManagement';
+import UseCaseInvoiceProcessingAutomationCreYardi from './pages/UseCaseInvoiceProcessingAutomationCreYardi';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -342,6 +343,11 @@ const AuthenticatedApp = () => {
       <Route path="/use-cases/buildium-api-claude-property-management" element={
         <LayoutWrapper currentPageName="UseCaseBuildiumApiClaudePropertyManagement">
           <UseCaseBuildiumApiClaudePropertyManagement />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/invoice-processing-automation-cre-yardi" element={
+        <LayoutWrapper currentPageName="UseCaseInvoiceProcessingAutomationCreYardi">
+          <UseCaseInvoiceProcessingAutomationCreYardi />
         </LayoutWrapper>
       } />
       <Route path="/use-cases/:slug" element={

@@ -23,7 +23,7 @@ export const BASE_PLAN = {
 export const PROMOS = [
   {
     key: "black_friday_2026",
-    enabled: true,
+    enabled: false, // Off: standard pricing is live. Set true to run it again.
     label: "Black Friday",
     endsLabel: "Ends Tuesday 12/1 at 11:59pm ET.",
     bannerText: "Black Friday: 40% off annual membership, plus a free seat in the January Claude Cohort. Ends Tuesday 12/1 at 11:59pm ET.",

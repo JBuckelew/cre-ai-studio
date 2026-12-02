@@ -8,6 +8,13 @@ import { goToPricing } from "@/lib/goToPricing";
 export default function TestimonialsSection() {
   const testimonials = [
     {
+      name: "Daniel Levison",
+      role: "CEO @ CRE Holdings USA",
+      image: "https://media.base44.com/images/public/68a7d83d574299e5af5ccbd3/907fd11a0ea76e322df30d29e4901fe9_daniel-levison.jpg",
+      content: "As a one man team doing development, buying existing industrial property and brokerage focused on industrial across the Southeast, my days are consumed by market analysis, financial modeling, investor presentations, and lease reviews. Since joining the platform, I'm reclaiming hours every single week. What once took me hours to compile and format now gets done in a fraction of the time.",
+      highlight: "reclaiming hours every single week"
+    },
+    {
       name: "Ben Nolte",
       role: "Senior Advisor @ NAI SunVista",
       image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68a7d83d574299e5af5ccbd3/6b5cee3a3_ben.jpg",

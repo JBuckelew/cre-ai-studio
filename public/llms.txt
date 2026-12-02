@@ -19,6 +19,7 @@ CRE AI Studio teaches commercial real estate professionals to use AI tools in th
 ## AI use cases
 
 - [AI Use Cases for Commercial Real Estate](https://creaistudio.com/use-cases): AI use cases for commercial real estate: real CRE workflows in Claude, ChatGPT and Grok Bot, credited to their creators, with copyable prompts and checks.
+- [Claude Skills for Commercial Real Estate: Deal Analyzer](https://creaistudio.com/use-cases/claude-skills-commercial-real-estate-deal-analyzer): Claude skills for commercial real estate: a CRE owner merged three open-source skills into one deal analyzer that scores an OM out of 100 and writes a report.
 - [Invoice Processing Automation for CRE Vendor Invoices](https://creaistudio.com/use-cases/invoice-processing-automation-cre-yardi): Invoice processing automation for CRE: an LLM reads vendor PDFs, code checks the math, AI suggests GL codes, and a person signs off before the Yardi export.
 - [Buildium API for AI: Connect Claude to Your PMS](https://creaistudio.com/use-cases/buildium-api-claude-property-management): Buildium API access lets Claude read leases, ledgers and work orders. How one multifamily owner runs 11 scoped keys, and which other PMS systems allow it.
 - [MCPs for Commercial Real Estate](https://creaistudio.com/use-cases/mcps-for-commercial-real-estate): MCPs for commercial real estate are Model Context Protocol connectors for CRE data. A credited list of 33 MCP and AI connectors, by use case.

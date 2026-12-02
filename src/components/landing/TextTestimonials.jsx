@@ -9,6 +9,7 @@ const testimonials = [
     name: "Daniel Levison",
     role: "CEO, CRE Holdings USA",
     initials: "DL",
+    image: "https://media.base44.com/images/public/68a7d83d574299e5af5ccbd3/907fd11a0ea76e322df30d29e4901fe9_daniel-levison.jpg",
     rating: 5,
   },
   {
@@ -17,6 +18,7 @@ const testimonials = [
     name: "Sam Harrell",
     role: "Industrial Broker",
     initials: "SH",
+    image: "https://media.base44.com/images/public/68a7d83d574299e5af5ccbd3/1a0d11481d4c44510dfe311abde11817_sam-harrell.png",
     rating: 5,
   },
   {
@@ -25,6 +27,7 @@ const testimonials = [
     name: "Arik Roshanzamir",
     role: "Founder, Bond Street Properties",
     initials: "AR",
+    image: "https://media.base44.com/images/public/68a7d83d574299e5af5ccbd3/30f6f43fe53d71df4249279dfacc9335_arik-roshanzamir.jpg",
     rating: 5,
   },
 ];
@@ -46,9 +49,17 @@ export default function TextTestimonials() {
             className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-blue-100 transition-all duration-300 flex flex-col"
           >
             <div className="flex items-center gap-4 mb-5">
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white flex items-center justify-center font-bold text-lg shrink-0">
-                {t.initials}
-              </div>
+              {t.image ? (
+                <img
+                  src={t.image}
+                  alt={t.name}
+                  className="w-14 h-14 rounded-full object-cover border-2 border-blue-200 shrink-0"
+                />
+              ) : (
+                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white flex items-center justify-center font-bold text-lg shrink-0">
+                  {t.initials}
+                </div>
+              )}
               <div>
                 <p className="font-bold text-slate-900 leading-tight">{t.name}</p>
                 <p className="text-sm text-slate-500">{t.role}</p>

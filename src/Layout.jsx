@@ -3,6 +3,8 @@ import { useLocation } from "react-router-dom";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import { captureFirstTouchAttribution } from "./lib/attribution";
+import { captureFirstTouch } from "./lib/visitorTracking";
+import { BASE_PLAN, PROMOS } from "./lib/membershipPricing";
 import { setMeta } from "./hooks/usePageMeta";
 import { setNotFoundFlag, getNotFoundFlag } from "./lib/notFoundFlag";
 
@@ -23,6 +25,7 @@ export default function Layout({ children, currentPageName }) {
 
   useEffect(() => {
     captureFirstTouchAttribution();
+    captureFirstTouch();
 
     // Add Google Fonts link
     const fontLink = document.createElement('link');
@@ -124,6 +127,12 @@ export default function Layout({ children, currentPageName }) {
               cookieExpiry: 30
           };
 
+          // Membership checkout links, so begin_checkout can label the plan.
+          var PLAN_URLS = ${JSON.stringify({
+            annual: [BASE_PLAN.annual.stripe_url, ...PROMOS.map((p) => p.annual && p.annual.stripe_url)].filter(Boolean),
+            monthly: [BASE_PLAN.monthly.stripe_url, ...PROMOS.map((p) => p.monthly && p.monthly.stripe_url)].filter(Boolean),
+          })};
+
           function log(message, data) {
               if (CONFIG.debug) {
                   console.log('[CRE Tracking]', message, data || '');
@@ -148,6 +157,77 @@ export default function Layout({ children, currentPageName }) {
                   log('Error getting GA client_id:', e);
               }
               return null;
+          }
+
+          // First-party visitor id: 'v-' plus random alphanumerics, reused from localStorage.
+          function getVisitorId() {
+              try {
+                  var existing = localStorage.getItem('cais_vid');
+                  if (existing && /^v-[A-Za-z0-9-]{1,57}$/.test(existing)) return existing;
+                  var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+                  var id = 'v-';
+                  for (var i = 0; i < 24; i++) id += chars.charAt(Math.floor(Math.random() * chars.length));
+                  localStorage.setItem('cais_vid', id);
+                  return id;
+              } catch (e) {
+                  return null;
+              }
+          }
+
+          // Saved once, on the first page load of the visit.
+          function captureFirstTouch() {
+              try {
+                  if (localStorage.getItem('cais_first_touch')) return;
+                  var params = new URLSearchParams(window.location.search);
+                  localStorage.setItem('cais_first_touch', JSON.stringify({
+                      utm_source: params.get('utm_source'),
+                      utm_medium: params.get('utm_medium'),
+                      utm_campaign: params.get('utm_campaign'),
+                      utm_content: params.get('utm_content'),
+                      referrer: document.referrer || null,
+                      landing_path: window.location.pathname,
+                      timestamp: new Date().toISOString()
+                  }));
+              } catch (e) {
+                  log('First touch capture error:', e);
+              }
+          }
+
+          function getFirstTouch() {
+              try {
+                  var raw = localStorage.getItem('cais_first_touch');
+                  return raw ? JSON.parse(raw) : null;
+              } catch (e) {
+                  return null;
+              }
+          }
+
+          function planFromUrl(url) {
+              var value = url || '';
+              var i;
+              for (i = 0; i < PLAN_URLS.annual.length; i++) {
+                  if (PLAN_URLS.annual[i] && value.indexOf(PLAN_URLS.annual[i]) !== -1) return 'annual';
+              }
+              for (i = 0; i < PLAN_URLS.monthly.length; i++) {
+                  if (PLAN_URLS.monthly[i] && value.indexOf(PLAN_URLS.monthly[i]) !== -1) return 'monthly';
+              }
+              return null;
+          }
+
+          function trackBeginCheckout(url) {
+              try {
+                  if (typeof window.gtag !== 'function') return;
+                  var plan = planFromUrl(url);
+                  if (!plan) return; // Only the membership checkout links carry monthly/annual.
+                  var firstTouch = getFirstTouch() || {};
+                  var payload = { visitor_id: getVisitorId(), link: plan };
+                  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'referrer', 'landing_path', 'timestamp'].forEach(function(key) {
+                      if (firstTouch[key] != null) payload[key] = firstTouch[key];
+                  });
+                  window.gtag('event', 'begin_checkout', payload);
+              } catch (e) {
+                  log('begin_checkout error:', e);
+              }
           }
 
           function getUTMParams() {
@@ -222,6 +302,11 @@ export default function Layout({ children, currentPageName }) {
                   var clientId = getGAClientId();
                   if (clientId) {
                       urlObj.searchParams.set('client_reference_id', clientId.replace('.', '-'));
+                  } else if (!urlObj.searchParams.get('client_reference_id')) {
+                      // No _ga cookie (blocked or not set yet): use the first-party visitor id.
+                      // An existing id (e.g. a Rewardful referral) is left untouched.
+                      var visitorId = getVisitorId();
+                      if (visitorId) urlObj.searchParams.set('client_reference_id', visitorId);
                   }
 
                   var utmParams = getUTMParams();
@@ -253,6 +338,7 @@ export default function Layout({ children, currentPageName }) {
               if (!href || href.indexOf(CONFIG.stripePaymentDomain) === -1) return;
 
               var enhancedUrl = enhanceStripeLink(href);
+              trackBeginCheckout(href);
               
               if (enhancedUrl !== href) {
                   event.preventDefault();
@@ -275,6 +361,7 @@ export default function Layout({ children, currentPageName }) {
 
           function init() {
               log('Initializing CRE AI Studio tracking script');
+              captureFirstTouch();
               getUTMParams();
               document.addEventListener('click', handleLinkClick, true);
               enhanceExistingLinks();

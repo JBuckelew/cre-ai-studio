@@ -1,3 +1,5 @@
+import { getVisitorId } from "./visitorTracking";
+
 /**
  * Reads the _ga cookie and extracts the GA client id (XXXXXXXX.YYYYYYYY).
  * Returns null if the cookie is missing or malformed.
@@ -28,7 +30,9 @@ export function getGAClientId() {
  */
 export function getStripeSafeClientId() {
   const clientId = getGAClientId();
-  return clientId ? clientId.replace('.', '-') : null;
+  if (clientId) return clientId.replace('.', '-');
+  // No _ga cookie (blocked or not set yet): fall back to the first-party visitor id.
+  return getVisitorId();
 }
 
 /**

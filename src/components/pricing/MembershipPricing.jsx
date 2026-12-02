@@ -5,6 +5,7 @@ import { ArrowRight, Check, Loader2, PhoneCall, GraduationCap } from "lucide-rea
 import { getPricing } from "@/lib/membershipPricing";
 import BlackFridayBanner from "@/components/pricing/BlackFridayBanner";
 import { getStripeSafeClientId } from "@/lib/stripeAttribution";
+import { trackBeginCheckout } from "@/lib/visitorTracking";
 
 const INCLUDED = [
   "Weekly step-by-step video lessons and ready-to-use AI skills built for CRE",
@@ -55,6 +56,7 @@ export default function MembershipPricing({ id = "pricing", showHeading = true, 
     if (!plan.stripe_url) return;
     setIsProcessing(true);
     try {
+      trackBeginCheckout(isAnnual ? "annual" : "monthly");
       goToStripe(plan.stripe_url);
     } catch (e) {
       console.error("Checkout redirect error:", e);

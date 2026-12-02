@@ -9,7 +9,7 @@ const testimonials = [
     name: "Daniel Levison",
     role: "CEO, CRE Holdings USA",
     initials: "DL",
-    image: "https://media.base44.com/images/public/68a7d83d574299e5af5ccbd3/907fd11a0ea76e322df30d29e4901fe9_daniel-levison.jpg",
+    image: "https://media.base44.com/images/public/68a7d83d574299e5af5ccbd3/63884ca7619f498f80f7b2331b4385ff_daniel-levison-creda.jpg",
     rating: 5,
   },
   {

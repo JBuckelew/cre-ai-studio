@@ -88,7 +88,7 @@ export default function UseCases() {
     ...latestSlugs.map((s) => useCases.find((u) => u.slug === s)).filter(Boolean),
     ...useCases
       .filter((u) => u.slug !== FEATURED && !LATEST_ORDER.includes(u.slug))
-      .sort((a, b) => (a.date < b.date ? 1 : -1)),
+      .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.sourceDate || "").localeCompare(a.sourceDate || "")),
   ];
   const toolChips = TOOL_KEYS.map((k) => {
     const cat = categories.find((c) => c.type === "tool" && c.key === k);

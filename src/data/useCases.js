@@ -5,7 +5,10 @@
  * filedUnder, articleJsonLd/faqPageJsonLd with local image URLs,
  * creatorName/Handle/ProfileUrl, creditLine, sourceUrl, extraSources.
  */
-export const useCases = [
+import { newsletterArticles } from "./newsletterArticles.js";
+import { getAuthor, authorJsonLd } from "./authors.js";
+
+const baseUseCases = [
   {
     slug: "claude-skills-commercial-real-estate-deal-analyzer",
     titleTag: "Claude Skills for Commercial Real Estate: Deal Analyzer | CRE AI Studio",
@@ -1406,6 +1409,37 @@ export const useCases = [
     bodyHtml: "<h2>What Ruud-Johnson Describes: An AI Machine for Off Market Commercial Real Estate</h2>\n<p>Cole Ruud-Johnson's X bio describes a \"Direct-To-Seller Real Estate Guy\" helping investors source more deals. The post opens: \"We built a machine that chases down off-market commercial RE deals with AI. Finds properties in your buy box, pierces LLCs, finds contact information, initiates marketing, &amp; more.\"</p>\n<p>He says it is for multifamily, self-storage \"or any other commercial assets,\" and that the company has worked with \"dozens of commercial investors.\" The post promotes that service. The steps are public and specific, though, and the post names the tools you can use yourself. Results the post cites, such as clients \"trading LOIs\" and contact coverage figures, are the author's claims.</p>\n\n<h2>Step 1: An Off Market Commercial Real Estate Database for Your Buy Box</h2>\n<p>\"Build an aggregated database.\" The company scrapes its own data, but \"You don't have to do that tho. You can go to Reonomy, CoStar, &amp; others and build an aggregated database with all assets in your buy box.\"</p>\n<p>The catch: \"Only 40-60% will have decent contact information.\" To hold it all, \"You can use Manus to build a portal to host it all.\" Manus is a general-purpose AI agent.</p>\n\n<h2>Step 2: Finding the Real Owners of Off Market Commercial Real Estate</h2>\n<p>Commercial properties are often owned by LLCs, so the name on the record isn't the person to call. \"We use GovFiles to pierce LLCs and find the real owners of each asset. You can have Manus wire up their API in a few minutes so this happens automatically.\"</p>\n<p>Then every record goes through what the post calls a three-phase enrichment flow:</p>\n<ul>\n<li>LLC skip-trace</li>\n<li>Individual skip-trace</li>\n<li>Business skip-trace</li>\n</ul>\n<p>The post says that \"even across 15,000+ properties in your database, you should have quality contact info on 95%+ of the assets.\"</p>\n\n<h2>Step 3: Ranking Off Market Commercial Real Estate by Physical Condition</h2>\n<p>\"From there, you can use satellite &amp; Street View images from Google to rank properties based on physical condition, wiring that up via API in a few minutes.\" The post doesn't say how the score is used. One practical use: deciding which owners to contact first.</p>\n\n<h2>Step 4: Marketing to Off Market Commercial Real Estate Owners</h2>\n<p>The marketing step is mostly people and mail rather than AI: trained overseas cold callers (\"Follow DNC &amp; TCPA rules\"), video postcards that \"play a real video testimonial from a past seller when opened,\" and \"a great online presence, social proof, &amp; reviews.\" The callers are part of the service the company sells, at an hourly rate quoted in the post.</p>\n<p>Ruud-Johnson says a follow-up post will cover building an agent and JV pipeline \"so other people bring you their deals first.\"</p>\n<p>For the inbound side, scoring the deals that wholesalers and saved searches email you, see our <a href=\"/use-cases/real-estate-deal-analyzer-claude-code\">AI real estate deal analyzer built with Claude Code</a>.</p>\n\n<h2>How to Try It: An Off Market Commercial Real Estate Prompt for Manus</h2>\n<p>The post doesn't include prompts. The prompt below is ours, for step 1 and the setup of step 2, using an export you already have rights to. Wiring GovFiles or a skip-trace service needs your own account and API key with that provider.</p>\n<pre class=\"prompt\"><code>Build me a simple private web portal to manage an off market commercial real estate prospect list.\n\n1. Import [CSV export from Reonomy / CoStar / other], which lists every asset in my buy box: [asset type, size range, markets].\n2. One row per property: address, asset type, size, year built, owner name on record, owner mailing address, and any contact fields in the export.\n3. Flag each owner as \"Entity\" (LLC, LP, Inc, trust) or \"Individual\".\n4. Add empty fields for: real owner name, owner phone, owner email, contact source, skip-trace status (LLC / individual / business), condition score (1-5), condition notes, outreach status, and do-not-contact.\n5. Add filters by asset type, market, owner type, condition score and outreach status, plus a CSV export.\n6. Show a count of properties with and without usable contact info.\n\nDon't contact anyone or call any outside service yet. When this works, I'll give you API credentials for [owner research / skip-trace provider] and we'll connect it as a separate step.</code></pre>\n\n<h2>What to Check Before Contacting Off Market Commercial Real Estate Owners</h2>\n<ul class=\"checks\">\n<li><strong>Data licenses.</strong> Check that your data provider's terms allow exporting into your own tool.</li>\n<li><strong>Owner matches.</strong> Spot-check the people found behind LLCs against state filings before you reach out.</li>\n<li><strong>Contact accuracy.</strong> Test enrichment on a small batch and measure how many numbers and emails actually work.</li>\n<li><strong>Condition scores.</strong> Imagery can be old. Look at a few top-ranked properties yourself.</li>\n<li><strong>Calling and texting rules.</strong> Scrub against do-not-call lists and follow TCPA and state rules, as the post says.</li>\n</ul>\n"
   }
 ];
+
+/* Newsletter guides first in data order; resolve their author schema and related cards. */
+export const useCases = [...newsletterArticles, ...baseUseCases];
+
+function relatedCard(u) {
+  const a = getAuthor(u.author);
+  const who = a ? `By ${a.name}` : `Credit: ${u.cardCredit || u.creatorHandle}`;
+  return {
+    slug: u.slug,
+    href: `/use-cases/${u.slug}`,
+    kicker: (u.kicker || "").split(" · ").pop(),
+    title: u.h1,
+    dek: u.metaDescription,
+    creditLine: `${who} · ${u.bylineDate} · ${u.readMins} min read`,
+    heroImageSrc: u.heroImageSrc,
+    heroImage: u.heroImage,
+    imageAlt: u.ogImageAlt,
+  };
+}
+
+for (const uc of newsletterArticles) {
+  if (uc.articleJsonLd && uc.articleJsonLd.author === "__AUTHOR__") {
+    uc.articleJsonLd.author = authorJsonLd(uc.author);
+  }
+  if (!uc.related) {
+    uc.related = (uc.relatedSlugs || [])
+      .map((s) => useCases.find((u) => u.slug === s))
+      .filter(Boolean)
+      .map(relatedCard);
+  }
+}
 
 export const featuredUseCaseSlug = "claude-for-excel-real-estate-proforma";
 

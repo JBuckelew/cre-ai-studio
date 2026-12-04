@@ -1,7 +1,33 @@
 import React, { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { getCategory } from "@/data/useCases";
+import { getCategory, useCases } from "@/data/useCases";
+import { getAuthor } from "@/data/authors";
+
+// Articles added after a category's static item list was generated (e.g. the
+// founder-written newsletter adaptations) are appended here by tool/task key.
+function withExtraItems(c) {
+  if (!c) return [];
+  const have = new Set(c.items.map((i) => i.slug));
+  const field = c.type === "tool" ? "tools" : "tasks";
+  const extra = useCases
+    .filter((u) => !have.has(u.slug) && (u[field] || []).includes(c.key))
+    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .map((u) => {
+      const a = getAuthor(u.author);
+      return {
+        slug: u.slug,
+        href: `/use-cases/${u.slug}`,
+        kicker: u.kicker.replace(/^AI Use Case · /, ""),
+        title: u.h1,
+        dek: u.metaDescription,
+        creditLine: `${a ? `By ${a.name}` : `Credit: ${u.cardCredit || u.creatorHandle}`} · ${u.bylineDate} · ${u.readMins} min read`,
+        heroImageSrc: u.heroImageSrc,
+        imageAlt: u.ogImageAlt,
+      };
+    });
+  return [...extra, ...c.items];
+}
 import { setNotFoundFlag } from "@/lib/notFoundFlag";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,6 +40,7 @@ export default function UseCaseCategoryPage({ type, slug }) {
   const resolvedType = type || (params.tool ? "tool" : "task");
   const resolvedSlug = slug || params.tool || params.task;
   const c = getCategory(resolvedType, resolvedSlug);
+  const items = withExtraItems(c);
 
   const breadcrumbLd = c
     ? breadcrumbJsonLd([
@@ -143,7 +170,7 @@ export default function UseCaseCategoryPage({ type, slug }) {
       <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-black tracking-[-0.3px] leading-[1.2] text-slate-900">{c.listHeading}</h2>
+            <h2 className="text-2xl font-black tracking-[-0.3px] leading-[1.2] text-slate-900">{`${items.length} use case${items.length === 1 ? "" : "s"}`}</h2>
             <Link
               to={c.allLink.href}
               className="text-blue-600 font-semibold text-sm hover:underline"
@@ -152,7 +179,7 @@ export default function UseCaseCategoryPage({ type, slug }) {
             </Link>
           </div>
           <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-            {c.items.map((item) => (
+            {items.map((item) => (
               <UseCaseCard
                 key={item.slug}
                 href={item.href}

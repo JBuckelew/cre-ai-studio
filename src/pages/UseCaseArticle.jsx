@@ -7,11 +7,13 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowLeft, Lightbulb, ChevronDown } from "lucide-react";
 import { goToPricing } from "@/lib/goToPricing";
 import { clearUseCaseJsonLd, injectUseCaseJsonLd, breadcrumbJsonLd } from "@/lib/useCaseJsonLd";
+import { getAuthor } from "@/data/authors";
 
 export default function UseCaseArticle({ slug: slugProp }) {
   const { slug: slugParam } = useParams();
   const slug = slugProp || slugParam;
   const uc = getUseCaseBySlug(slug);
+  const author = getAuthor(uc?.author);
 
   const breadcrumbLd = uc
     ? breadcrumbJsonLd([
@@ -142,8 +144,31 @@ export default function UseCaseArticle({ slug: slugProp }) {
             {uc.dek}
           </p>
           <div className="text-sm text-white/50">
-            By CRE AI Studio Editorial · {uc.bylineDate} · {uc.readMins} min read
-            <span className="block mt-0.5">{uc.aiNote}</span>
+            By{" "}
+            {author ? (
+              <Link to="/about" rel="author" className="text-white/80 hover:text-white underline-offset-2 hover:underline">
+                {author.name}
+              </Link>
+            ) : (
+              "CRE AI Studio Editorial"
+            )}{" "}
+            · {uc.bylineDate} · {uc.readMins} min read
+            {uc.adaptedFrom ? (
+              <span className="block mt-0.5">
+                Adapted from the{" "}
+                {uc.adaptedFrom.map((src, i) => (
+                  <React.Fragment key={src.url}>
+                    {i > 0 && " and "}
+                    <a href={src.url} target="_blank" rel="noopener" className="text-white/70 hover:text-white underline underline-offset-2">
+                      {src.label}
+                    </a>
+                  </React.Fragment>
+                ))}{" "}
+                CRE AI Studio newsletter.
+              </span>
+            ) : (
+              <span className="block mt-0.5">{uc.aiNote}</span>
+            )}
           </div>
         </div>
       </section>
@@ -256,6 +281,34 @@ export default function UseCaseArticle({ slug: slugProp }) {
           className="use-case-body"
           dangerouslySetInnerHTML={{ __html: uc.bodyHtml }}
         />
+
+        {/* About the author */}
+        {author && (
+          <aside className="mt-14 flex items-start gap-4 border border-slate-200 bg-white rounded-2xl p-6" aria-label="About the author">
+            <img
+              src={author.image}
+              alt={author.name}
+              width={64}
+              height={64}
+              className="w-16 h-16 rounded-full object-cover flex-shrink-0"
+            />
+            <div>
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">About the author</p>
+              <p className="font-bold text-slate-900">
+                <Link to="/about" rel="author" className="hover:text-blue-600">{author.name}</Link>
+                <span className="font-normal text-slate-500"> · {author.role}</span>
+              </p>
+              <p className="text-slate-600 text-sm leading-relaxed mt-1">{author.bio}</p>
+              <p className="text-sm mt-2 flex gap-4">
+                {author.links.map((l) => (
+                  <a key={l.url} href={l.url} target="_blank" rel="noopener me" className="use-case-link">
+                    {l.label}
+                  </a>
+                ))}
+              </p>
+            </div>
+          </aside>
+        )}
 
         {/* FAQ */}
         <div className="mt-16 use-case-faq">

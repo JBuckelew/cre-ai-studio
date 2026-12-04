@@ -5,6 +5,13 @@ import { useCases, useCasesIndex, categories } from "@/data/useCases";
 import UseCaseCard from "@/components/usecases/UseCaseCard";
 import { goToPricing } from "@/lib/goToPricing";
 import { clearUseCaseJsonLd, injectUseCaseJsonLd, breadcrumbJsonLd } from "@/lib/useCaseJsonLd";
+import { getAuthor } from "@/data/authors";
+
+function cardCreditFor(uc) {
+  const a = getAuthor(uc.author);
+  const who = a ? `By ${a.name}` : `Credit: ${uc.cardCredit || uc.creatorHandle}`;
+  return `${who} · ${uc.bylineDate} · ${uc.readMins} min read`;
+}
 
 const FEATURED = useCasesIndex.featuredSlug;
 const LATEST_ORDER = ["claude-skills-commercial-real-estate-deal-analyzer","invoice-processing-automation-cre-yardi","buildium-api-claude-property-management","mcps-for-commercial-real-estate","zoning-analysis-chatgpt-code-library","cam-reconciliation-claude-cowork","grok-bot-for-real-estate-investors","ai-market-research-claude-500-podcasts","lease-renewal-workflow-ai-one-word-reply","ai-for-commercial-real-estate-brokers-grok-bot-admin","multifamily-acquisitions-grok-bot-knowledge-base","property-management-fees-audit-grok-bot","property-management-reporting-email-dashboard-claude","late-rent-notice-ai-prompt","meta-muse-commercial-real-estate-deal-sourcing","offering-memorandum-review-two-claude-agents","owner-statement-owner-report-claude-skill","property-management-automation-n8n-claude-maintenance","ai-chief-of-staff-cre-brokerage-claude","ai-for-property-management-grok-bot-staff","ai-lease-abstraction-claude-chatgpt-template","ai-rent-roll-cleanup-prompt","ai-spreadsheet-analysis-error-check-real-estate","commercial-lease-review-ai-landlord-side","multifamily-underwriting-claude-cowork","off-market-commercial-real-estate-ai-deal-sourcing","real-estate-deal-analyzer-claude-code","real-estate-due-diligence-package-grok-bot","real-estate-underwriting-model-review-claude-chatgpt","zillow-lease-agreement-grok-bot"];
@@ -178,7 +185,7 @@ export default function UseCases() {
               kicker={uc.kicker.replace(/^AI Use Case · /, "")}
               title={uc.h1}
               excerpt={uc.metaDescription}
-              credit={`Credit: ${uc.cardCredit || uc.creatorHandle} · ${uc.bylineDate} · ${uc.readMins} min read`}
+              credit={cardCreditFor(uc)}
               titleAs="h3"
             />
           ))}

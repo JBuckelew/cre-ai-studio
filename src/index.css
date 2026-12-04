@@ -186,6 +186,62 @@ button:focus-visible {
   margin-bottom: 1rem;
   line-height: 1.25;
 }
+.use-case-body h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+.use-case-body blockquote {
+  border-left: 4px solid #2563eb;
+  background: #f8fafc;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  color: #334155;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+.use-case-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+.use-case-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+}
+.use-case-body th,
+.use-case-body td {
+  border: 1px solid #e2e8f0;
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+  color: #334155;
+  line-height: 1.55;
+}
+.use-case-body th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+}
+.use-case-body figure {
+  margin: 2rem 0;
+}
+.use-case-body figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+}
+.use-case-body figcaption {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: 0.5rem;
+  text-align: center;
+}
 .use-case-body p {
   color: #334155;
   line-height: 1.75;

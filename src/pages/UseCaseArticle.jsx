@@ -146,9 +146,13 @@ export default function UseCaseArticle({ slug: slugProp }) {
           <div className="text-sm text-white/50">
             By{" "}
             {author ? (
-              <Link to="/about" rel="author" className="text-white/80 hover:text-white underline-offset-2 hover:underline">
-                {author.name}
-              </Link>
+              author.url ? (
+                <Link to="/about" rel="author" className="text-white/80 hover:text-white underline-offset-2 hover:underline">
+                  {author.name}
+                </Link>
+              ) : (
+                <span className="text-white/80">{author.name}, a friend of the Studio</span>
+              )
             ) : (
               "CRE AI Studio Editorial"
             )}{" "}
@@ -285,17 +289,27 @@ export default function UseCaseArticle({ slug: slugProp }) {
         {/* About the author */}
         {author && (
           <aside className="mt-14 flex items-start gap-4 border border-slate-200 bg-white rounded-2xl p-6" aria-label="About the author">
-            <img
-              src={author.image}
-              alt={author.name}
-              width={64}
-              height={64}
-              className="w-16 h-16 rounded-full object-cover flex-shrink-0"
-            />
+            {author.image ? (
+              <img
+                src={author.image}
+                alt={author.name}
+                width={64}
+                height={64}
+                className="w-16 h-16 rounded-full object-cover flex-shrink-0"
+              />
+            ) : (
+              <div aria-hidden="true" className="w-16 h-16 rounded-full flex-shrink-0 bg-slate-800 text-white font-bold text-lg flex items-center justify-center">
+                {author.name.split(" ").map((w) => w[0]).join("")}
+              </div>
+            )}
             <div>
               <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">About the author</p>
               <p className="font-bold text-slate-900">
-                <Link to="/about" rel="author" className="hover:text-blue-600">{author.name}</Link>
+                {author.url ? (
+                  <Link to="/about" rel="author" className="hover:text-blue-600">{author.name}</Link>
+                ) : (
+                  author.name
+                )}
                 <span className="font-normal text-slate-500"> · {author.role}</span>
               </p>
               <p className="text-slate-600 text-sm leading-relaxed mt-1">{author.bio}</p>

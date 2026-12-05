@@ -23,6 +23,17 @@ export const AUTHORS = {
     sameAs: ["https://www.linkedin.com/in/jonathan-buckelew/"],
     links: [{ label: "LinkedIn", url: "https://www.linkedin.com/in/jonathan-buckelew/" }],
   },
+  nadine: {
+    key: "nadine",
+    name: "Nadine Ezzie",
+    role: "Friend of CRE AI Studio",
+    url: null,
+    image: null,
+    bio: "Nadine is a friend of CRE AI Studio. She writes about AI governance in commercial real estate and has led AI training for transactional CRE attorneys.",
+    sameAs: ["https://www.linkedin.com/in/nadine-ezzie/"],
+    links: [{ label: "LinkedIn", url: "https://www.linkedin.com/in/nadine-ezzie/" }],
+    guest: true,
+  },
 };
 
 export function getAuthor(key) {
@@ -33,6 +44,9 @@ export function getAuthor(key) {
 export function authorJsonLd(key) {
   const a = getAuthor(key);
   if (!a) return null;
+  if (a.guest) {
+    return { "@type": "Person", name: a.name, url: a.sameAs[0], sameAs: a.sameAs };
+  }
   return {
     "@type": "Person",
     "@id": `https://creaistudio.com/about#${a.key}`,

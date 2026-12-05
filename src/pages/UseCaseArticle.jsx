@@ -157,22 +157,7 @@ export default function UseCaseArticle({ slug: slugProp }) {
               "CRE AI Studio Editorial"
             )}{" "}
             · {uc.bylineDate} · {uc.readMins} min read
-            {uc.adaptedFrom ? (
-              <span className="block mt-0.5">
-                Adapted from the{" "}
-                {uc.adaptedFrom.map((src, i) => (
-                  <React.Fragment key={src.url}>
-                    {i > 0 && " and "}
-                    <a href={src.url} target="_blank" rel="noopener" className="text-white/70 hover:text-white underline underline-offset-2">
-                      {src.label}
-                    </a>
-                  </React.Fragment>
-                ))}{" "}
-                CRE AI Studio newsletter.
-              </span>
-            ) : (
-              <span className="block mt-0.5">{uc.aiNote}</span>
-            )}
+            {!uc.adaptedFrom && <span className="block mt-0.5">{uc.aiNote}</span>}
           </div>
         </div>
       </section>

@@ -1,4 +1,4 @@
-/* Newsletter-adapted guides (In Practice + Perspectives), written by Topher or Jonathan.
+/* Newsletter-adapted guides (In Practice + Perspectives), credited to Topher, Jonathan or a friend of the Studio.
  * Generated from content/newsletter-to-web/tools/build_entries.py (do not edit by hand; edit the draft and rebuild).
  * Related cards and the Person author schema are resolved in useCases.js. */
 export const newsletterArticles = [
@@ -1227,8 +1227,8 @@ export const newsletterArticles = [
   "relatedTitle": "More AI guides and use cases",
   "relatedSlugs": [
    "how-to-create-a-claude-skill-for-teams",
-   "claude-skills-commercial-real-estate-deal-analyzer",
-   "mcps-for-commercial-real-estate"
+   "commercial-real-estate-due-diligence-checklist-claude-skill",
+   "how-to-find-out-who-owns-a-commercial-property"
   ],
   "featured": false,
   "primaryKeyword": "how to install claude skills",
@@ -1332,7 +1332,7 @@ export const newsletterArticles = [
     }
    ]
   },
-  "bodyHtml": "<p>Building your own skills is worth learning. But for a lot of CRE jobs, someone has already built the skill, tested it and written the onboarding. A ready-made skills library lets you skip the build: download the skill for the job, install it in your AI tool, and run it on your own deals, properties and markets. The skill finds the information it needs and does the work. You keep the judgment.</p>\n<p>This guide covers how to install Claude skills from a library like that, how to vet them first, and how to make a downloaded skill fit the way your shop works.</p>\n<h2>What a CRE Skills Library Is (and What's in One)</h2>\n<p>A skill is a packaged set of instructions, sometimes with templates and scripts, that your AI tool runs when you call it or when your request matches it. A skills library is a collection of them, organized by job. When we launched the CRE AI Studio Skills Library in October 2026, most of its skills worked across Claude, ChatGPT Work, Gemini Spark and Copilot Cowork.</p>\n<p>The jobs a CRE library should cover look like this. The examples come from our own library:</p>\n<table>\n<thead><tr><th>Job</th><th>Example skill</th><th>What you get back</th></tr></thead>\n<tbody>\n<tr><td>Prospecting and owner contact info</td><td>Find the Owner, Prospecting Pipeline Builder</td><td>The owner behind a property address, or a list of target properties from public records</td></tr>\n<tr><td>Investor reporting</td><td>Quick Investor Update, Quarterly Investor Report</td><td>A quick investor update or a quarterly performance report built from your financials</td></tr>\n<tr><td>Rent roll and T12 analysis</td><td>Rent Roll Analyzer, T12 Analyzer</td><td>Occupancy, loss-to-lease and anomaly flags, written up as a PDF report</td></tr>\n<tr><td>Deal paperwork</td><td>Easy LOI Builder, Critical Dates Watch Dog, Due Diligence Checklist</td><td>An LOI in your template, P&amp;S dates on your calendar, your DD checklist filled in from the deal room</td></tr>\n<tr><td>Marketing</td><td>Retail Map Builder, Claude Social Skill</td><td>A branded retailer map, or social posts drafted in your voice</td></tr>\n</tbody>\n</table>\n<p>Whatever library you use, open-source or paid, the install steps below are the same. For an open-source example, see how one CRE owner merged three free skills into a <a href=\"/use-cases/claude-skills-commercial-real-estate-deal-analyzer\">Claude deal analyzer skill</a>.</p>\n<h2>How to Install Claude Skills, Step by Step</h2>\n<p>Skills are available on Claude's Free, Pro, Max, Ultra, Team and Enterprise plans. They need code execution turned on, because skills need Claude's code execution environment to work.</p>\n<h3>Install a Skill in Claude (Web and Desktop)</h3>\n<ol>\n<li>Download the skill. It should come as a ZIP file, or as a folder you zip yourself. The skill folder must be the top level of the ZIP, with the SKILL.md file inside it.</li>\n<li>In Claude, go to <strong>Customize</strong>, then <strong>Skills</strong>.</li>\n<li>Click the <strong>+</strong> button, then <strong>Create skill</strong>.</li>\n<li>Choose <strong>Upload a skill</strong> and select the ZIP.</li>\n<li>Make sure the skill is toggled on in your list.</li>\n</ol>\n<p>You don't have to call a skill by name. Claude decides when a skill is needed based on your request, so \"find the owner of 123 Main St\" will pick up an owner-lookup skill if it's on. If an upload fails, Anthropic's help center lists the usual causes: the ZIP is too large, the folder name doesn't match the skill name, the SKILL.md file is missing, or the name or description has invalid characters.</p>\n<h3>How to Install Claude Skills for Your Whole Team</h3>\n<p>On Claude Team and Enterprise plans, you can share a skill from Customize, then Skills, using the menu next to it. Shared skills are view-only, and teammates get updates automatically. Owners can also provision a skill for everyone in the organization so it shows up in each member's list.</p>\n<h3>How to Add Skills to ChatGPT</h3>\n<p>In ChatGPT, skills are available to eligible Business, Enterprise, Healthcare and Edu users. In the sidebar, select <strong>Plugins</strong>, open the <strong>Skills</strong> tab, select <strong>Add</strong>, then <strong>Upload from your computer</strong>. ChatGPT scans uploaded skills before they become available, and OpenAI says the scan shouldn't replace your own review.</p>\n<h3>Use Your Skills in Claude in Excel and the Other Microsoft 365 Add-Ins</h3>\n<p>Skills you've enabled in your Claude settings carry into the Claude add-ins for Excel, PowerPoint, Word and Outlook. Claude applies them automatically, or you can type <code>/</code> in the sidebar to pick one. For an underwriting example, see <a href=\"/use-cases/claude-excel-skill-underwriting-rules\">setting up a Claude Excel skill for your underwriting rules</a>.</p>\n<h2>Check a Skill Before You Install It</h2>\n<p>A skill is instructions plus, sometimes, code that runs on your files. Anthropic's guidance is to install skills only from trusted sources. For anything else, including skills a colleague sends you, review the bundled files first. The main risks Anthropic names are prompt injection and data exfiltration. Before you turn one on:</p>\n<ul class=\"checks\">\n<li>Open the SKILL.md and read it. It's plain English. You should be able to tell what it does.</li>\n<li>Look for scripts in the folder and know what they do before you run them.</li>\n<li>Flag any instruction that sends data to an outside website or service you didn't expect.</li>\n<li>Check which connectors or accounts it needs. Some skills need more than Claude: our Critical Dates Watch Dog needs your calendar connected, and Find the Tenants needs a free Apify account to pull Google Maps data.</li>\n<li>Prefer libraries that show who built the skill and when it was last updated.</li>\n</ul>\n<h2>After You Install Claude Skills: Run Them on Your Own Deals</h2>\n<p>Installing the skill is the easy part. Making it fit your shop takes one more round.</p>\n<ol>\n<li><strong>Do the onboarding.</strong> Good CRE skills ask setup questions the first time you run them: your market, your template, your checklist, how you want dates on your calendar. Answer them carefully. Several of our skills save those preferences for the next run.</li>\n<li><strong>Test it on a deal you already closed.</strong> Run it on a property where you know the right answer, and compare. You'll see what it gets right and where your process differs.</li>\n<li><strong>Tune it.</strong> Tell Claude what to change and ask it to update the skill, or edit the SKILL.md yourself. If the skill will be shared across a team, use the testing method in <a href=\"/use-cases/how-to-create-a-claude-skill-for-teams\">how to create a Claude skill for your team</a> before you roll it out.</li>\n<li><strong>Keep the judgment.</strong> The skill gathers the information and drafts the work. You still decide whether the owner is worth a call, the LOI terms are right, or the investor update says what you'd say.</li>\n</ol>\n<p>Here's a prompt for the test run:</p>\n<pre class=\"prompt\"><code>I just installed the [skill name] skill. Before I use it on a live deal, I want to test it on one I've already closed.\n\nRun the skill on the attached files for [property]. When you're done, list every assumption you made, every place you had to guess, and every field you couldn't fill from the files.\n\nThen I'll give you our actual [deliverable] for this deal and you'll tell me what you would change in the skill so it matches how we work.</code></pre>\n<h2>Limits and What to Check</h2>\n<ul class=\"checks\">\n<li>Skills need code execution on. If a skill won't run, check that setting first.</li>\n<li>A skill interprets instructions. It can still make inferences you don't want, so read the output before it goes to a client or investor.</li>\n<li>Skills that use connectors only work as well as the connection. Check that the calendar, drive or data source is connected to the account you're using.</li>\n<li>If a skill doesn't fit a job that runs on a trigger, like every new email or file, it may belong in an automation instead. See <a href=\"/use-cases/ai-agent-vs-workflow-claude-skills-cre\">AI agent vs workflow</a>.</li>\n</ul>\n<h2>How to Start</h2>\n<p>Pick the one task you repeated most last month. Find a skill built for that job, read its SKILL.md, install it, do the onboarding and test it on a closed deal. If it holds up, that job runs on the skill from now on. If it doesn't, you've learned exactly what your own version needs.</p>\n<p>Every skill in the table above lives in the CRE AI Studio Skills Library, available with a 7-day trial of <a href=\"https://creaistudio.com/#pricing\">CRE AI Studio</a>.</p>"
+  "bodyHtml": "<p>Building your own skills is worth learning. But for a lot of CRE jobs, someone has already built the skill, tested it and written the onboarding. A ready-made skills library lets you skip the build: download the skill for the job, install it in your AI tool, and run it on your own deals, properties and markets. The skill finds the information it needs and does the work. You keep the judgment.</p>\n<p>This guide covers how to install Claude skills from a library like that, how to vet them first, and how to make a downloaded skill fit the way your shop works.</p>\n<h2>What a CRE Skills Library Is (and What's in One)</h2>\n<p>A skill is a packaged set of instructions, sometimes with templates and scripts, that your AI tool runs when you call it or when your request matches it. A skills library is a collection of them, organized by job. When we launched the CRE AI Studio Skills Library in October 2026, most of its skills worked across Claude, ChatGPT Work, Gemini Spark and Copilot Cowork.</p>\n<p>The jobs a CRE library should cover look like this. The examples come from our own library:</p>\n<table>\n<thead><tr><th>Job</th><th>Example skill</th><th>What you get back</th></tr></thead>\n<tbody>\n<tr><td>Prospecting and owner contact info</td><td><a href=\"https://cre-ai-studio.circle.so/c/resource-library/find-the-owner-new-claude-skill-drop\">Find the Owner</a>, <a href=\"https://cre-ai-studio.circle.so/c/resource-library/prospecting-pipeline-builder-new-skill-drop\">Prospecting Pipeline Builder</a></td><td>The owner behind a property address, or a list of target properties from public records</td></tr>\n<tr><td>Investor reporting</td><td><a href=\"https://cre-ai-studio.circle.so/c/resource-library/quick-investor-update-skill\">Quick Investor Update</a>, <a href=\"https://cre-ai-studio.circle.so/c/resource-library/quarterly-investor-report-skill\">Quarterly Investor Report</a></td><td>A quick investor update or a quarterly performance report built from your financials</td></tr>\n<tr><td>Rent roll and T12 analysis</td><td><a href=\"https://cre-ai-studio.circle.so/c/resource-library/rent-roll-analyzer-skill\">Rent Roll Analyzer</a>, <a href=\"https://cre-ai-studio.circle.so/c/resource-library/t12-analyzer-skill\">T12 Analyzer</a></td><td>Occupancy, loss-to-lease and anomaly flags, written up as a PDF report</td></tr>\n<tr><td>Deal paperwork</td><td><a href=\"https://cre-ai-studio.circle.so/c/resource-library/easy-loi-builder-new-claude-skill-drop\">Easy LOI Builder</a>, <a href=\"https://cre-ai-studio.circle.so/c/resource-library/critical-dates-watch-dog-new-skill-drop\">Critical Dates Watch Dog</a>, <a href=\"https://cre-ai-studio.circle.so/c/resource-library/due-diligence-checklist-new-skill-drop-5e14b2\">Due Diligence Checklist</a></td><td>An LOI in your template, P&amp;S dates on your calendar, your DD checklist filled in from the deal room</td></tr>\n<tr><td>Marketing</td><td><a href=\"https://cre-ai-studio.circle.so/c/resource-library/retail-map-builder-skill-2-0-for-claude-cowork\">Retail Map Builder</a>, <a href=\"https://cre-ai-studio.circle.so/c/resource-library/my-social-media-secret-weapon-the-claude-social-skill\">Claude Social Skill</a></td><td>A branded retailer map, or social posts drafted in your voice</td></tr>\n</tbody>\n</table>\n<p>Each skill above links to its page in the CRE AI Studio <a href=\"https://cre-ai-studio.circle.so/c/resource-library/\">Resource Library</a>, where members download it and watch the setup video. Whatever library you use, the install steps below are the same.</p>\n<h2>How to Install Claude Skills, Step by Step</h2>\n<p>Skills are available on Claude's Free, Pro, Max, Ultra, Team and Enterprise plans. They need code execution turned on, because skills need Claude's code execution environment to work.</p>\n<h3>Install a Skill in Claude (Web and Desktop)</h3>\n<ol>\n<li>Download the skill. It should come as a ZIP file, or as a folder you zip yourself. The skill folder must be the top level of the ZIP, with the SKILL.md file inside it.</li>\n<li>In Claude, go to <strong>Customize</strong>, then <strong>Skills</strong>.</li>\n<li>Click the <strong>+</strong> button, then <strong>Create skill</strong>.</li>\n<li>Choose <strong>Upload a skill</strong> and select the ZIP.</li>\n<li>Make sure the skill is toggled on in your list.</li>\n</ol>\n<p>You don't have to call a skill by name. Claude decides when a skill is needed based on your request, so \"find the owner of 123 Main St\" will pick up an owner-lookup skill if it's on. If an upload fails, Anthropic's help center lists the usual causes: the ZIP is too large, the folder name doesn't match the skill name, the SKILL.md file is missing, or the name or description has invalid characters.</p>\n<h3>How to Install Claude Skills for Your Whole Team</h3>\n<p>On Claude Team and Enterprise plans, you can share a skill from Customize, then Skills, using the menu next to it. Shared skills are view-only, and teammates get updates automatically. Owners can also provision a skill for everyone in the organization so it shows up in each member's list.</p>\n<h3>How to Add Skills to ChatGPT</h3>\n<p>In ChatGPT, skills are available to eligible Business, Enterprise, Healthcare and Edu users. In the sidebar, select <strong>Plugins</strong>, open the <strong>Skills</strong> tab, select <strong>Add</strong>, then <strong>Upload from your computer</strong>. ChatGPT scans uploaded skills before they become available, and OpenAI says the scan shouldn't replace your own review.</p>\n<h3>Use Your Skills in Claude in Excel and the Other Microsoft 365 Add-Ins</h3>\n<p>Skills you've enabled in your Claude settings carry into the Claude add-ins for Excel, PowerPoint, Word and Outlook. Claude applies them automatically, or you can type <code>/</code> in the sidebar to pick one. For an underwriting example, see <a href=\"/use-cases/claude-excel-skill-underwriting-rules\">setting up a Claude Excel skill for your underwriting rules</a>.</p>\n<h2>Check a Skill Before You Install It</h2>\n<p>A skill is instructions plus, sometimes, code that runs on your files. Anthropic's guidance is to install skills only from trusted sources. For anything else, including skills a colleague sends you, review the bundled files first. The main risks Anthropic names are prompt injection and data exfiltration. Before you turn one on:</p>\n<ul class=\"checks\">\n<li>Open the SKILL.md and read it. It's plain English. You should be able to tell what it does.</li>\n<li>Look for scripts in the folder and know what they do before you run them.</li>\n<li>Flag any instruction that sends data to an outside website or service you didn't expect.</li>\n<li>Check which connectors or accounts it needs. Some skills need more than Claude: our <a href=\"https://cre-ai-studio.circle.so/c/resource-library/critical-dates-watch-dog-new-skill-drop\">Critical Dates Watch Dog</a> needs your calendar connected, and <a href=\"https://cre-ai-studio.circle.so/c/resource-library/find-the-tenants-for-your-listings-new-skill-drop\">Find the Tenants</a> needs a free Apify account to pull Google Maps data.</li>\n<li>Prefer libraries that show who built the skill and when it was last updated.</li>\n</ul>\n<h2>After You Install Claude Skills: Run Them on Your Own Deals</h2>\n<p>Installing the skill is the easy part. Making it fit your shop takes one more round.</p>\n<ol>\n<li><strong>Do the onboarding.</strong> Good CRE skills ask setup questions the first time you run them: your market, your template, your checklist, how you want dates on your calendar. Answer them carefully. Several of our skills save those preferences for the next run.</li>\n<li><strong>Test it on a deal you already closed.</strong> Run it on a property where you know the right answer, and compare. You'll see what it gets right and where your process differs.</li>\n<li><strong>Tune it.</strong> Tell Claude what to change and ask it to update the skill, or edit the SKILL.md yourself. If the skill will be shared across a team, use the testing method in <a href=\"/use-cases/how-to-create-a-claude-skill-for-teams\">how to create a Claude skill for your team</a> before you roll it out.</li>\n<li><strong>Keep the judgment.</strong> The skill gathers the information and drafts the work. You still decide whether the owner is worth a call, the LOI terms are right, or the investor update says what you'd say.</li>\n</ol>\n<p>Here's a prompt for the test run:</p>\n<pre class=\"prompt\"><code>I just installed the [skill name] skill. Before I use it on a live deal, I want to test it on one I've already closed.\n\nRun the skill on the attached files for [property]. When you're done, list every assumption you made, every place you had to guess, and every field you couldn't fill from the files.\n\nThen I'll give you our actual [deliverable] for this deal and you'll tell me what you would change in the skill so it matches how we work.</code></pre>\n<h2>Limits and What to Check</h2>\n<ul class=\"checks\">\n<li>Skills need code execution on. If a skill won't run, check that setting first.</li>\n<li>A skill interprets instructions. It can still make inferences you don't want, so read the output before it goes to a client or investor.</li>\n<li>Skills that use connectors only work as well as the connection. Check that the calendar, drive or data source is connected to the account you're using.</li>\n<li>If a skill doesn't fit a job that runs on a trigger, like every new email or file, it may belong in an automation instead. See <a href=\"/use-cases/ai-agent-vs-workflow-claude-skills-cre\">AI agent vs workflow</a>.</li>\n</ul>\n<h2>How to Start</h2>\n<p>Pick the one task you repeated most last month. Find a skill built for that job, read its SKILL.md, install it, do the onboarding and test it on a closed deal. If it holds up, that job runs on the skill from now on. If it doesn't, you've learned exactly what your own version needs.</p>\n<p>Every skill in the table above lives in the CRE AI Studio <a href=\"https://cre-ai-studio.circle.so/c/resource-library/\">Resource Library</a>, available with a 7-day trial of <a href=\"https://creaistudio.com/#pricing\">CRE AI Studio</a>.</p>"
  },
  {
   "slug": "tenant-market-survey-chatgpt-mapbox",
@@ -4212,7 +4212,8 @@ export const newsletterArticles = [
   "relatedTitle": "More AI guides and use cases",
   "relatedSlugs": [
    "multifamily-underwriting-claude-cowork",
-   "property-management-reporting-email-dashboard-claude"
+   "property-management-reporting-email-dashboard-claude",
+   "ai-training-for-employees-cre-professionals"
   ],
   "featured": false,
   "primaryKeyword": "ai in commercial real estate",
@@ -4495,6 +4496,184 @@ export const newsletterArticles = [
    ]
   },
   "bodyHtml": "<h2>Why \"Who Owns This Property?\" Is Harder in Commercial Real Estate</h2>\n<p>Every acquisition, listing pitch and leasing call starts with the same question: who owns this? On a house, the county record usually answers it. On a commercial building, the record usually hands you a company name like \"100 Main Street LLC,\" and that is where the real work starts.</p>\n<p>Owner identification means bouncing between county recorders, city assessors, state business filings and LLC lookups, and often hitting paywalls, CAPTCHAs and dead ends along the way. It is one of the most tedious parts of deal sourcing, and it eats time that should go to underwriting. So in May 2026 I built a Claude Cowork skill called Find the Owner that does the search for you in minutes.</p>\n<p>This guide covers the manual method first, because the skill follows the same chain and you should know what it is doing on your behalf. Then the skill itself: what it needs, how it runs, what it was tested on, and what to check before you pick up the phone.</p>\n\n<h2>How to Find Out Who Owns a Commercial Property: The Four-Record Chain</h2>\n<p>The goal is not a company name. The goal is a named person with a title and a business address. Four kinds of public records get you there, in this order.</p>\n<h3>Step 1: Confirm the Parcel at the Assessor</h3>\n<p>Search the address on the county or city assessor's site (some states call it the property appraiser). Write down the parcel ID, the owner of record, the mailing address where tax bills go and the property class. If several parcels share one street address, you are probably looking at a commercial condo, and the building has more than one owner.</p>\n<h3>Step 2: Pull the Deed at the Recorder</h3>\n<p>The county recorder or registry of deeds holds the most recent recorded deed. The grantee on that deed is the entity that holds title. Note the recording date and who signed for the buyer. The signer is often the first real human name in the chain.</p>\n<h3>Step 3: How to Find the Owner of an LLC at the Secretary of State</h3>\n<p>If the grantee is an LLC or a corporation, search the exact entity name in the state business registry, usually run by the Secretary of State. The filing can list managers, officers, members or a principal office address. Skip past the registered agent. Companies like CT Corporation are a service the LLC pays to receive legal mail, not the owner. If the LLC was formed in a different state, check whether it also registered in the property's state, because that second filing sometimes names more people.</p>\n<h3>Step 4: Find the Human and Their Contact Information</h3>\n<p>Take the manager, officer or deed signer and cross-reference the name against the owner's company website, LinkedIn and news coverage of the purchase. That gets you a title and a business address. If the deed went to a trust, the trustee named on the deed is your contact.</p>\n<p>In a county with clean online records, that is a handful of searches. In a county with a paywalled registry, a CAPTCHA on the state site or deeds that were never scanned, it can take the afternoon. That gap is the reason the skill exists.</p>\n\n<h2>How to Find Out Who Owns a Commercial Property With AI: The Find the Owner Skill</h2>\n<p>Find the Owner is a Claude Cowork skill that walks the same four records for you. You give it a property address: paste it into Cowork, or send it through Claude Dispatch when you are on the go. Claude Cowork then opens the Claude in Chrome extension and works through the same public records you would otherwise sift through by hand: county recorders, city assessors and state business filings.</p>\n<h3>How to Find Out Who Owns a Commercial Property When a County Site Blocks You</h3>\n<p>This is the smart part. If a government site is paywalled, blocked or behind a CAPTCHA, the skill pivots to other public sources for the same information: news articles, corporate websites, BBB profiles and LinkedIn principal lookups. You don't get stuck because one source is down.</p>\n<h3>What You Need to Run It</h3>\n<ul>\n<li>The Claude in Chrome extension, installed.</li>\n<li>The skill file, downloaded and installed in Claude Cowork.</li>\n<li>A short setup. On the first run it asks four quick questions about your market: the states you work, the counties, the asset types you chase and your typical deal size. After that, you just paste an address.</li>\n</ul>\n<p>The skill is built on a method for finding the right sources in any market, so you don't need to tell it where your county keeps its deeds. If you already have go-to sources, give them to it up front and it will start there.</p>\n<h3>The Prompt</h3>\n<p>Once it is installed, the ask is one line. Be specific about what \"done\" means:</p>\n<pre class=\"prompt\"><code>Find the owner of [street address, city, state].\nI want the entity on the deed, who controls that entity, and a named decision-maker with a title and a business address.\nList every source you used, and flag anything you could only confirm from a non-government source.</code></pre>\n\n<h2>Ownership Structures the Skill Was Tested On</h2>\n<p>Before releasing it, I tested it across institutional SPEs, nominee trusts, anchor-owned dirt, 1031 individuals, CMBS REO, anonymous LLC structures and ground leases. I ran it in five markets: NYC, Portland ME, Milwaukee WI, Farmington CT and Massachusetts. Each structure hides the owner in a different place:</p>\n<table>\n<thead><tr><th>Structure</th><th>What the deed shows</th><th>Where the decision-maker usually is</th></tr></thead>\n<tbody>\n<tr><td>Institutional SPE</td><td>A single-purpose LLC, often named after the property</td><td>The parent company on the state filing, then its team page</td></tr>\n<tr><td>Nominee or realty trust</td><td>A trustee holding title \"as trustee of\" a named trust</td><td>The trustee named on the deed</td></tr>\n<tr><td>Anchor-owned dirt</td><td>The operating company that occupies the site</td><td>That company's real estate department</td></tr>\n<tr><td>1031 individual</td><td>A personal LLC or the buyer's own name</td><td>The individual, usually listed on the LLC filing</td></tr>\n<tr><td>CMBS REO</td><td>A lender-side entity after foreclosure</td><td>Whoever is handling the asset for the lender</td></tr>\n<tr><td>Anonymous LLC</td><td>An LLC whose filing shows only a registered agent</td><td>Other recorded documents, news coverage, the property manager</td></tr>\n<tr><td>Ground lease</td><td>The landowner, while the tenant may own the building</td><td>Two separate owners: the land and the leasehold</td></tr>\n</tbody>\n</table>\n\n<h2>A Worked Example (Placeholder Names)</h2>\n<p>Here is what the chain looks like on a typical neighborhood retail center. The names below are placeholders to show the pattern, not a real property.</p>\n<ol>\n<li><strong>Assessor:</strong> owner of record is \"Main and Elm Retail LLC.\" Tax bills go to an office address two states away. That tells you the owner is not local.</li>\n<li><strong>Deed:</strong> Main and Elm Retail LLC took title. The deed is signed by \"J. Doe, Authorized Signatory.\"</li>\n<li><strong>State filing:</strong> the LLC's manager is \"Doe Capital Partners LLC,\" and its principal office matches the tax-bill address.</li>\n<li><strong>Web:</strong> Doe Capital's site lists J. Doe as managing partner, with an office phone.</li>\n</ol>\n<p>Result: you call Doe Capital and ask for the managing partner by name, instead of mailing a letter to an LLC that has no employees. The skill writes that chain into its report so you can see each link and check it.</p>\n<p>One member's verdict after using it: \"The property ownership research skill works like a dream!\" (Arik Roshanzamir, Founder, Bond Street Properties).</p>\n\n<h2>What to Check Before You Call</h2>\n<ul class=\"checks\">\n<li><strong>The deed date.</strong> Make sure the deed you are reading is the latest transfer. An old deed points you to a seller who already left.</li>\n<li><strong>Registered agent versus owner.</strong> A registered agent's name and address is not a lead.</li>\n<li><strong>Fallback sources.</strong> When the skill pivots to news, BBB or LinkedIn, treat that answer as a strong lead, not a record. Confirm it against a filing when you can.</li>\n<li><strong>Same-name matches.</strong> Common names on LinkedIn can point to the wrong person. Match the company, the city and the title.</li>\n<li><strong>Condos and ground leases.</strong> More than one owner means more than one call. Know which interest you are after before you dial.</li>\n</ul>\n\n<h2>How to Start</h2>\n<p>The skill and a full walkthrough are in the <a href=\"https://creaistudio.com/#pricing\">CRE AI Studio</a> Skills Library. Install it, answer the four setup questions, and test it first on an address where you already know the owner. If the answer matches, run it on your next real target. Try it, test it, break it, and if you build something like it yourself, share it.</p>\n<p>Owner identification is step one of deal sourcing. To find the properties worth looking up in the first place, see <a href=\"/use-cases/commercial-real-estate-prospecting-claude-cowork\">commercial real estate prospecting with Claude Cowork</a>. Once you have a name and need a verified email, see <a href=\"/use-cases/claude-mcp-connectors-linkedin-lead-list-apify-apollo\">Claude MCP connectors with Apify and Apollo</a>. For sourcing deals that never hit the market, read <a href=\"/use-cases/off-market-commercial-real-estate-ai-deal-sourcing\">our off-market deal sourcing guide</a>, and for how skills work in general, see <a href=\"/use-cases/claude-skills-commercial-real-estate-deal-analyzer\">Claude skills for commercial real estate</a>.</p>\n"
+ },
+ {
+  "slug": "ai-training-for-employees-cre-professionals",
+  "titleTag": "AI Training for Employees in CRE: Close the Gap | CRE AI Studio",
+  "metaDescription": "AI training for employees hasn't reached many CRE firms. What the Harris Poll and Wharton data show, and a 30-day plan to build AI fluency on your own.",
+  "h1": "AI Training for Employees in CRE: Why the Training Gap Is Yours to Close",
+  "dek": "CRE pros are using AI almost daily and figuring it out alone, while many firms still have no training plan. Why waiting is no longer an option, and how to build fluency yourself.",
+  "answerHtml": "<strong>TL;DR:</strong> AI training for employees hasn't kept up with AI use: in an October 2025 Harris Poll survey of U.S. hiring managers, 72% said their companies use AI, but 55% said they lack the resources or training to help employees use it. The tools now cost about $20 a month, so you don't have to wait. Treat AI fluency like a CCIM or your first underwriting reps and build it yourself, one real task at a time.",
+  "canonicalPlaceholder": "https://creaistudio.com/use-cases/ai-training-for-employees-cre-professionals",
+  "ogImage": "https://creaistudio.com/use-cases-images/ai-training-for-employees-cre-professionals.png",
+  "twitterImage": "https://creaistudio.com/use-cases-images/ai-training-for-employees-cre-professionals.png",
+  "ogImageAlt": "Diagram titled AI training for employees in CRE, by Topher Stephenson, with four cards: Figuring it out alone (brokers, asset managers and attorneys use AI daily with no playbook); Firms lag (72% use AI, but 55% lack the resources to train, per the Harris Poll); Tools are cheap (unlike ARGUS or CoStar, AI sits behind a $20 subscription); Own it (build fluency like a CCIM, with reps on real work every week). Takeaway: waiting for your firm to train you is no longer an option.",
+  "imageCaption": "Diagram summarizing the case for owning your own AI training, adapted from the May 5, 2026 CRE AI Studio newsletter.",
+  "ogDescription": "72% of companies use AI. More than half can't train their people on it. Why CRE pros should own their AI fluency, with a 30-day plan.",
+  "twitterDescription": "Your firm probably isn't training you on AI. Treat it like your CCIM: something you earn yourself. The data, and a 30-day plan.",
+  "faqHeading": "FAQ: AI training for employees in CRE",
+  "faq": [
+   {
+    "q": "Do companies provide AI training for employees?",
+    "a": "Many do not yet. In an Express Employment Professionals and Harris Poll survey released in October 2025, 72% of U.S. hiring managers said their companies use AI tools, but 55% said their organizations lack the resources or training to help employees use them. Wharton's 2025 report also found training investment softened even though nearly half of organizations reported technical skill gaps."
+   },
+   {
+    "q": "How do I learn AI on my own as a commercial real estate professional?",
+    "a": "Pick one paid tool, such as ChatGPT or Claude, and one task you do every week. Practice on documents you know well, like a lease or rent roll, so you can see the mistakes. Save the prompts that work, note where the tool fails, then turn your best prompt into something reusable and show a colleague."
+   },
+   {
+    "q": "What is the difference between AI literacy and AI fluency?",
+    "a": "Literacy is knowing what the tools are and what they can do. Fluency is knowing where AI fits in your own workflow, where it fails, and where your judgment still has to take over. Fluency only comes from reps: trying things on real work, breaking them, and refining until the output earns its place."
+   },
+   {
+    "q": "Is a $20 a month AI subscription enough to learn AI for real estate work?",
+    "a": "For learning, yes. The tools that used to change how CRE worked, such as ARGUS, CoStar and Yardi, were too expensive for individuals, so people waited for their firms. The strongest AI tools now sit behind roughly $20 a month subscriptions. Check your firm's rules before putting confidential deal documents into a personal plan."
+   },
+   {
+    "q": "How can a CRE firm close its AI skills gap?",
+    "a": "Name an owner for AI enablement and give it a budget line, even a small one. Pay for business seats rather than free plans, write a short AI policy, and ask the employees already experimenting on their own to show the team what they built. Train on named workflows, not on tool features in general."
+   }
+  ],
+  "heroImage": "https://creaistudio.com/use-cases-images/ai-training-for-employees-cre-professionals.png",
+  "heroImageSrc": "/use-cases-images/ai-training-for-employees-cre-professionals.png",
+  "author": "nadine",
+  "hideCreditBlock": true,
+  "adaptedFrom": [
+   {
+    "url": "https://creaistudio.beehiiv.com/p/how-to-set-up-claude-cowork",
+    "label": "May 5, 2026"
+   }
+  ],
+  "sourceUrl": "https://creaistudio.beehiiv.com/p/how-to-set-up-claude-cowork",
+  "sourcePlatform": "CRE AI Studio newsletter",
+  "sourceDate": "2026-05-05",
+  "bylineDate": "Dec 4, 2026",
+  "kicker": "Perspective · AI training",
+  "kickerHref": "/use-cases",
+  "aiNote": "",
+  "date": "2026-12-04",
+  "readMins": 6,
+  "tools": [
+   "claude",
+   "chatgpt"
+  ],
+  "tasks": [],
+  "filedUnder": {
+   "tools": [
+    {
+     "key": "claude",
+     "name": "Claude",
+     "href": "/use-cases/tool/claude"
+    },
+    {
+     "key": "chatgpt",
+     "name": "ChatGPT",
+     "href": "/use-cases/tool/chatgpt"
+    }
+   ],
+   "tasks": []
+  },
+  "relatedTitle": "More AI guides and use cases",
+  "relatedSlugs": [
+   "over-reliance-on-ai-cre-underwriting",
+   "chatgpt-free-vs-paid-cre-firms",
+   "ai-lease-abstraction-claude-chatgpt-template"
+  ],
+  "featured": false,
+  "primaryKeyword": "ai training for employees",
+  "articleJsonLd": {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "@id": "https://creaistudio.com/use-cases/ai-training-for-employees-cre-professionals#article",
+   "headline": "AI Training for Employees in CRE: Why the Training Gap Is Yours to Close",
+   "description": "AI training for employees hasn't reached many CRE firms. What the Harris Poll and Wharton data show, and a 30-day plan to build AI fluency on your own.",
+   "articleSection": "Perspectives",
+   "keywords": [
+    "AI training for employees",
+    "AI upskilling",
+    "AI literacy",
+    "AI fluency",
+    "how to learn AI",
+    "AI skills gap",
+    "commercial real estate AI training",
+    "CRE professionals"
+   ],
+   "datePublished": "2026-12-04T12:00:00Z",
+   "dateModified": "2026-12-04T12:00:00Z",
+   "author": "__AUTHOR__",
+   "publisher": {
+    "@id": "https://creaistudio.com/#organization"
+   },
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://creaistudio.com/use-cases-images/ai-training-for-employees-cre-professionals.png",
+    "width": 1200,
+    "height": 630
+   },
+   "url": "https://creaistudio.com/use-cases/ai-training-for-employees-cre-professionals",
+   "mainEntityOfPage": "https://creaistudio.com/use-cases/ai-training-for-employees-cre-professionals",
+   "isAccessibleForFree": true,
+   "inLanguage": "en",
+   "isBasedOn": [
+    {
+     "@type": "CreativeWork",
+     "name": "How to Set Up Claude Cowork for Commercial Real Estate",
+     "url": "https://creaistudio.beehiiv.com/p/how-to-set-up-claude-cowork",
+     "datePublished": "2026-05-05",
+     "publisher": {
+      "@id": "https://creaistudio.com/#organization"
+     }
+    }
+   ]
+  },
+  "faqPageJsonLd": {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "@id": "https://creaistudio.com/use-cases/ai-training-for-employees-cre-professionals#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Do companies provide AI training for employees?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Many do not yet. In an Express Employment Professionals and Harris Poll survey released in October 2025, 72% of U.S. hiring managers said their companies use AI tools, but 55% said their organizations lack the resources or training to help employees use them. Wharton's 2025 report also found training investment softened even though nearly half of organizations reported technical skill gaps."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I learn AI on my own as a commercial real estate professional?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pick one paid tool, such as ChatGPT or Claude, and one task you do every week. Practice on documents you know well, like a lease or rent roll, so you can see the mistakes. Save the prompts that work, note where the tool fails, then turn your best prompt into something reusable and show a colleague."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between AI literacy and AI fluency?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Literacy is knowing what the tools are and what they can do. Fluency is knowing where AI fits in your own workflow, where it fails, and where your judgment still has to take over. Fluency only comes from reps: trying things on real work, breaking them, and refining until the output earns its place."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is a $20 a month AI subscription enough to learn AI for real estate work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For learning, yes. The tools that used to change how CRE worked, such as ARGUS, CoStar and Yardi, were too expensive for individuals, so people waited for their firms. The strongest AI tools now sit behind roughly $20 a month subscriptions. Check your firm's rules before putting confidential deal documents into a personal plan."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can a CRE firm close its AI skills gap?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Name an owner for AI enablement and give it a budget line, even a small one. Pay for business seats rather than free plans, write a short AI policy, and ask the employees already experimenting on their own to show the team what they built. Train on named workflows, not on tool features in general."
+     }
+    }
+   ]
+  },
+  "bodyHtml": "<p>Across our conversations with CRE professionals this year, one pattern keeps coming up: people are using AI at work almost daily, and they're figuring it out alone. A broker pulling comps with ChatGPT between calls. An asset manager running lender memos through Claude before a meeting. An attorney testing prompts on a lease abstract over the weekend. There's no playbook for any of this, and nobody's getting reimbursed. They're just figuring it out.</p>\n<h2>Are CRE Firms Providing AI Training for Employees?</h2>\n<p>Mostly, no. We recently gave a presentation to a room of CRE senior leaders who admitted that training simply hasn't made it to their roadmaps.</p>\n<p>This isn't anecdotal. In an <a href=\"https://www.expresspros.com/file%20library/newsroom/america%20employed%20pdfs/10-22-25-eep-release-ae-download.pdf\">Express Employment Professionals and Harris Poll survey</a> released in October 2025, 72% of U.S. hiring managers said their companies use AI tools, up from 66% the fall before. But 55% admitted their organizations don't have the resources or training to help employees use them well. (The Harris Poll surveyed 1,000 U.S. hiring decision-makers online in June 2025.)</p>\n<p>Wharton's 2025 <a href=\"https://knowledge.wharton.upenn.edu/special-report/2025-ai-adoption-report\">Accountable Acceleration report</a> puts it more bluntly. Senior leaders openly acknowledge that training and capacity building are falling short. Nearly half of the organizations surveyed reported technical skill gaps, yet investment in training softened by 8 percentage points from the year before.</p>\n<h2>Why AI Training for Employees Lags Inside CRE Firms</h2>\n<p>This is by no means a knock on companies. Most firms don't yet have a clear owner for AI enablement, much less a budget line. L&amp;D teams are being asked to build curriculum around tools that change weekly, and IT and procurement are still working through governance and legal approvals.</p>\n<p>The technology is simply moving faster than any function inside the building can follow.</p>\n<p>But waiting for your firm to train you is no longer an option. AI fluency is moving from edge to baseline. Build it now and you'll be running the deals of the next decade. Wait, and you'll spend years catching up to people who didn't.</p>\n<h2>What AI Fluency Means for a CRE Professional</h2>\n<p>One thing fluency is not is chasing every new tool. It's understanding where AI fits into your workflow, where it fails, and where human judgment still has to live. That kind of fluency takes reps (Jonathan made that case in <a href=\"/use-cases/over-reliance-on-ai-cre-underwriting\">why analysts still need reps</a>). Reps you build by trying things, breaking things, and refining until the output earns its place in your work.</p>\n<p>What makes that harder is that most of us aren't used to self-directed professional education. The last time we focused on formal learning was probably school. Historically, the tools that changed how we worked (ARGUS, CoStar, Yardi, Salesforce) were cost-prohibitive for individuals to access on their own. We waited for our firms to license them and train us, because there was no other way.</p>\n<p>AI has broken that pattern. The most powerful tools in CRE history are now sitting behind a $20-a-month subscription, and they're improving every week. Until companies catch up, keeping up is on us.</p>\n<blockquote>Treat AI literacy the way you treated your CCIM, your law degree, your CFA, or your first hard-earned underwriting reps. As something you owned, earned and that nobody handed you.</blockquote>\n<h2>How to Get AI Training for Employees When Your Firm Doesn't Offer It: A 30-Day Plan</h2>\n<p>The CRE professionals we see thriving right now decided to take matters into their own hands, roll up their sleeves on their own time, and get smart about this. Here's a simple way to start. Use one paid AI plan and real (non-confidential, or firm-approved) work, not toy examples.</p>\n<h3>Week 1: Pick One Tool and One Recurring Task</h3>\n<p>Choose ChatGPT or Claude and stick with it for the month. Pick a task you do every week: comps notes, a lender memo, a market summary. Do it once with AI and once without, and compare.</p>\n<h3>Week 2: Practice on a Document You Know Cold</h3>\n<p>Run a lease or a rent roll you already know through the tool, so you can see exactly what it gets wrong. Our <a href=\"/use-cases/ai-lease-abstraction-claude-chatgpt-template\">lease abstraction template</a> and <a href=\"/use-cases/ai-rent-roll-cleanup-prompt\">rent roll cleanup prompt</a> are good starting points.</p>\n<h3>Week 3: Write Down What Works</h3>\n<p>Save the prompts that worked, with the corrections you had to make. Note where the tool failed and where your judgment had to step in. That list is the start of your own playbook.</p>\n<h3>Week 4: Make It Repeatable and Show Someone</h3>\n<p>Turn your best prompt into a saved instruction, project or skill so you don't retype it. Then show one colleague. Teaching it is the fastest way to find the gaps in what you know.</p>\n<ul class=\"checks\">\n<li>One task you now do faster, with a rough time saved</li>\n<li>A short list of prompts you trust</li>\n<li>A short list of things the AI gets wrong in your work</li>\n<li>One colleague who has seen it</li>\n</ul>\n<h3>If You Run the Team: AI Training for Employees That Closes the Skills Gap</h3>\n<p>Give the work an owner, even a part-time one, and a small budget line. Fund paid seats instead of free plans (here's why <a href=\"/use-cases/chatgpt-free-vs-paid-cre-firms\">a free plan isn't a strategy</a>). Ask the people already experimenting on their own to show the team what they've built. They're further along than your roadmap.</p>\n<h2>What Changes Once You're Fluent</h2>\n<p>You see it in the work itself. First drafts come back faster. Analysis catches things others miss. There's time to think, which is rare in this business. The longer people keep at it, the further they pull ahead.</p>\n<p>That is the reason <a href=\"https://creaistudio.com/#pricing\">CRE AI Studio</a> exists: a place to get those reps with other CRE professionals instead of figuring it out alone.</p>"
  },
  {
   "slug": "how-to-set-up-claude-cowork-claude-md",
@@ -4941,7 +5120,8 @@ export const newsletterArticles = [
   "relatedTitle": "More AI guides and use cases",
   "relatedSlugs": [
    "real-estate-underwriting-model-review-claude-chatgpt",
-   "ai-spreadsheet-analysis-error-check-real-estate"
+   "ai-spreadsheet-analysis-error-check-real-estate",
+   "ai-training-for-employees-cre-professionals"
   ],
   "featured": false,
   "primaryKeyword": "over reliance on ai",
@@ -5038,6 +5218,191 @@ export const newsletterArticles = [
    ]
   },
   "bodyHtml": "<p>Let me be clear: I am all-in on AI. I co-founded a company around it. I use it every single day. I believe it is the most important shift our industry has seen in decades.</p>\n<p>And it's also creating a new generation of CRE professionals who have no idea what they're looking at.</p>\n<h2>What Does Over-Reliance on AI Look Like in CRE Underwriting?</h2>\n<p>I had a conversation recently with a real estate professor who's watching his students feed entire underwriting models into ChatGPT and submit whatever comes back. They're not checking the assumptions. They're not stress-testing the rent growth. They're not asking why the T12 shows a 40% spike in R&amp;M in month eight. They don't know to ask, because they've never had to build the model from scratch, line by line, at 2am before a Monday IC meeting.</p>\n<p>That's the part that concerns me. Not that AI is wrong, but that some of the young people using it don't have enough reps to know when it's wrong.</p>\n<h3>Signs of Over-Reliance on AI on an Underwriting Team</h3>\n<ul>\n<li>The model comes back and nobody can explain where the rent growth or expense assumptions came from.</li>\n<li>Line items that jump month to month in the T12 go into the pro forma without a question.</li>\n<li>The analyst can't rebuild a key number (NOI, DSCR, the exit value) without asking the AI again.</li>\n<li>Nobody has walked the property or checked the rent roll against it.</li>\n</ul>\n<h2>Why Judgment Comes From Reps, Not From AI Output</h2>\n<p>I spent 10+ years in multifamily asset management. I've walked units where the rent roll said \"occupied\" and the door was kicked in. I've caught tax reassessments that blew up an entire deal thesis that looked clean on paper. None of that shows up in a spreadsheet. None of that shows up in an AI output. That's judgment, and judgment comes from reps.</p>\n<p>So as more and more companies shift their focus from hiring to implementing AI, the lucky few who land roles have a dilemma. They need to be really good at using AI because it's expected. They also need to make sure they don't just take the experience they're living (watching someone with experience model a deal from start to finish, build an investor deck and present it live) and try to replicate it in Claude.</p>\n<p>They have to work hard to absorb the manual way to get really good at the automated way.</p>\n<h2>How to Avoid Over-Reliance on AI as a Junior Analyst</h2>\n<h3>Real Estate Financial Modeling: Learn It by Hand First</h3>\n<p>Build at least a few models yourself before you let AI build them for you. Sit in when a senior person models a deal start to finish. Ask why they changed an assumption. Then take what you learned and feed it into your AI tool of choice. You'll know what the output should look like, which is the only way to spot when it doesn't.</p>\n<h3>Teach the AI the Task Before You Ask It to Build a Skill</h3>\n<p>It's like how we're starting to teach building a skill in Claude, ChatGPT or other platforms. If you start by asking the LLM to help you build the skill, it doesn't have the appropriate direct knowledge and will start guessing. But if you walk it through something first (for example, \"analyze this T12 and follow these 10 steps...\") and then ask it to build the skill, it already has the direct experience on the task and will build a much more accurate and valuable skill.</p>\n<p>In practice that's two prompts in the same chat. First, do the work together:</p>\n<pre class=\"prompt\"><code>CRE AI Studio prompt (not from the source post)\n\nI'm attaching a T12 for a [property type, unit count] property.\nWork through it with me in these steps, one at a time, and wait\nfor my comments after each step:\n1. List every income and expense line, by month.\n2. Flag any line that moves more than 15% month over month.\n3. For each flag, give two likely explanations and what document\n   would confirm it (invoice, work order, tax bill).\n[add the rest of your steps here]</code></pre>\n<p>Then, once the analysis matches how you'd do it:</p>\n<pre class=\"prompt\"><code>CRE AI Studio prompt (not from the source post)\n\nNow turn exactly what we just did, including my corrections,\ninto a reusable skill. Write down each step, the thresholds I used,\nand the questions I asked, so the next T12 gets the same review.</code></pre>\n<p>If you want to see a full version of this idea, here's a <a href=\"/use-cases/claude-skills-commercial-real-estate-deal-analyzer\">Claude skill built as a deal analyzer</a>.</p>\n<h2>How to Check an AI-Built Underwriting Model</h2>\n<p>Whoever owns the deal should still be able to defend every number. Before an AI-built model goes to IC, run it against this list (and see our <a href=\"/use-cases/real-estate-underwriting-model-review-claude-chatgpt\">underwriting model review with Claude and ChatGPT</a> for a second-pass method):</p>\n<ul class=\"checks\">\n<li>Every assumption has a source: the rent roll, the T12, a comp, a broker quote or your own judgment, written down</li>\n<li>Rent growth and exit cap are stress-tested beyond the base case</li>\n<li>Spikes in the T12 (like a 40% R&amp;M jump in one month) are explained before they're normalized</li>\n<li>Property taxes are checked against a likely reassessment after the sale, not carried forward</li>\n<li>Occupancy on the rent roll matches what you saw on the walk</li>\n<li>Formulas tie out: NOI, debt service and returns recalculate when you change an input (the <a href=\"/use-cases/ai-spreadsheet-analysis-error-check-real-estate\">spreadsheet error check</a> helps here)</li>\n</ul>\n<h2>AI Is a Force Multiplier. You Need Something to Multiply</h2>\n<p>If you've put in the years walking the properties, building the models by hand, and sitting through the hard conversations with lenders and investors, then AI makes you absolutely lethal. You move 10x faster with the same judgment you've always had.</p>\n<p>But if you skipped the reps? AI just helps you be wrong faster and with more confidence.</p>\n<p>So for those with the experience, use that as the leading force as opposed to relying on AI. And for those just starting out in CRE, get really good at using (and teaching) AI, but absorb the lessons from that 10+ year vet the old-fashioned way and then feed them into your AI tool of choice.</p>\n<p>You'll be much happier (and more valuable) in the long run.</p>"
+ },
+ {
+  "slug": "ai-governance-framework-commercial-real-estate",
+  "titleTag": "AI Governance Framework for CRE Firms | CRE AI Studio",
+  "metaDescription": "An AI governance framework for CRE firms in three tiers: the law, a one-page firm code, and personal judgment. What Claude's constitution teaches about each.",
+  "h1": "AI Governance Framework for CRE Firms: What Claude's Soul Document Teaches",
+  "dek": "Anthropic wrote 80 pages on how its model should behave before shipping the model it says carries its greatest alignment-related risk. Most CRE firms have a Slack channel. Nadine Ezzie on the three tiers of AI governance and the one page your firm should write.",
+  "answerHtml": "<strong>TL;DR:</strong> An AI governance framework for a CRE firm has three tiers: the law, the firm's own rules, and each person's judgment. The law is slow and CRE had no sector-specific AI regulator as of April 2026, so the tier you control is a one-page firm AI code. State the reasoning, set a priority order, name the person with standing to refuse, and revisit it quarterly.",
+  "canonicalPlaceholder": "https://creaistudio.com/use-cases/ai-governance-framework-commercial-real-estate",
+  "ogImage": "https://creaistudio.com/use-cases-images/ai-governance-framework-commercial-real-estate.png",
+  "twitterImage": "https://creaistudio.com/use-cases-images/ai-governance-framework-commercial-real-estate.png",
+  "ogImageAlt": "Diagram titled AI governance framework for CRE firms, by Nadine Ezzie, with four cards: Tier 1, the law (slow to arrive; CRE had no sector-specific AI regulator as of April 2026); Tier 2, the firm code (one page covering reasoning, priority order and who can refuse); Tier 3, judgment (leaders pause before pasting into a consumer AI account); Review quarterly (the technology cycle won't wait for an annual policy review). Takeaway: write your governance on purpose, or inherit it by accident.",
+  "imageCaption": "Diagram summarizing Nadine Ezzie's three tiers of AI governance, adapted from the Apr 21, 2026 CRE AI Studio newsletter.",
+  "ogDescription": "Claude has a soul document. Your asset management team has a Slack channel. The three tiers of AI governance and the one page every CRE firm should write.",
+  "twitterDescription": "Does your firm's AI policy let a junior analyst refuse a senior director? If not, you have vibes, not a code. Three tiers of AI governance for CRE firms.",
+  "faqHeading": "FAQ: AI governance framework for CRE firms",
+  "faq": [
+   {
+    "q": "What is an AI governance framework for a commercial real estate firm?",
+    "a": "It is the set of layers that decide how a CRE firm uses AI. Nadine Ezzie describes three tiers: the laws that apply, the firm's own written rules, and each person's judgment. You need all three. Rules without individual buy-in are just a PDF, and relying on individual conscience alone gives you uneven results across deal, asset and investor teams."
+   },
+   {
+    "q": "Does a CRE firm need an AI policy if no regulator requires one?",
+    "a": "Yes. A single CRE firm holds tenant data, employee records, investor financials, asset data and counterparty deal terms. Unlike financial services or healthcare, CRE had no sector-specific AI regulator as of April 2026, so waiting for regulation means waiting on a slow process. A short firm-level AI policy is the tier you control today."
+   },
+   {
+    "q": "What should a one-page AI policy template for a CRE firm include?",
+    "a": "Four things. The reasoning behind the policy, written first. A priority order that says which value wins when two conflict. The name of the person with standing to refuse an AI request that breaks the code, even one from a senior director. And a quarterly review date, because an annual review falls behind how fast the tools change."
+   },
+   {
+    "q": "What is Claude's constitution and why does it matter for a firm's AI code of ethics?",
+    "a": "It is the document Anthropic published on January 22, 2026 to shape how Claude thinks and behaves, released under a CC0 public domain dedication. It is useful as a model because it explains its reasoning before its rules, sets a clear priority order (safety, ethics, compliance, helpfulness) and lets Claude act as a conscientious objector, even toward Anthropic."
+   },
+   {
+    "q": "Did the EU AI Act's August 2026 deadline change?",
+    "a": "Yes, for high-risk systems. On June 29, 2026 the Council of the EU gave final approval to a package that moved the high-risk rules from August 2, 2026 to December 2, 2027 for stand-alone systems and August 2, 2028 for systems built into products. The top penalty tier for banned AI practices is still up to EUR 35 million or 7% of worldwide turnover."
+   },
+   {
+    "q": "How often should a firm review its AI governance policy?",
+    "a": "Quarterly, not annually. The technology cycle moves faster than a yearly policy review, and a quarterly AI committee meeting is already slow next to how often the tools change. Put the next review date on the policy itself and name the owner, so the review happens on a calendar instead of when something goes wrong."
+   }
+  ],
+  "heroImage": "https://creaistudio.com/use-cases-images/ai-governance-framework-commercial-real-estate.png",
+  "heroImageSrc": "/use-cases-images/ai-governance-framework-commercial-real-estate.png",
+  "author": "nadine",
+  "hideCreditBlock": true,
+  "adaptedFrom": [
+   {
+    "url": "https://creaistudio.beehiiv.com/p/claude-design-for-cre-decks",
+    "label": "Apr 21, 2026"
+   }
+  ],
+  "sourceUrl": "https://creaistudio.beehiiv.com/p/claude-design-for-cre-decks",
+  "sourcePlatform": "CRE AI Studio newsletter",
+  "sourceDate": "2026-04-21",
+  "bylineDate": "Dec 4, 2026",
+  "kicker": "Perspective · AI governance",
+  "kickerHref": "/use-cases",
+  "aiNote": "",
+  "date": "2026-12-04",
+  "readMins": 7,
+  "tools": [
+   "claude"
+  ],
+  "tasks": [],
+  "filedUnder": {
+   "tools": [
+    {
+     "key": "claude",
+     "name": "Claude",
+     "href": "/use-cases/tool/claude"
+    }
+   ],
+   "tasks": []
+  },
+  "relatedTitle": "More AI guides and use cases",
+  "relatedSlugs": [
+   "chatgpt-free-vs-paid-cre-firms",
+   "ai-training-for-employees-cre-professionals",
+   "over-reliance-on-ai-cre-underwriting"
+  ],
+  "featured": false,
+  "primaryKeyword": "ai governance framework",
+  "articleJsonLd": {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "@id": "https://creaistudio.com/use-cases/ai-governance-framework-commercial-real-estate#article",
+   "headline": "AI Governance Framework for CRE Firms: What Claude's Soul Document Teaches",
+   "description": "An AI governance framework for CRE firms in three tiers: the law, a one-page firm code, and personal judgment. What Claude's constitution teaches about each.",
+   "articleSection": "Perspectives",
+   "keywords": [
+    "AI governance framework",
+    "AI governance policy",
+    "AI policy template",
+    "AI code of ethics",
+    "company AI policy",
+    "Claude constitution",
+    "commercial real estate AI policy",
+    "human-centered AI",
+    "EU AI Act"
+   ],
+   "datePublished": "2026-12-04T12:00:00Z",
+   "dateModified": "2026-12-04T12:00:00Z",
+   "author": "__AUTHOR__",
+   "publisher": {
+    "@id": "https://creaistudio.com/#organization"
+   },
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://creaistudio.com/use-cases-images/ai-governance-framework-commercial-real-estate.png",
+    "width": 1200,
+    "height": 630
+   },
+   "url": "https://creaistudio.com/use-cases/ai-governance-framework-commercial-real-estate",
+   "mainEntityOfPage": "https://creaistudio.com/use-cases/ai-governance-framework-commercial-real-estate",
+   "isAccessibleForFree": true,
+   "inLanguage": "en",
+   "isBasedOn": [
+    {
+     "@type": "CreativeWork",
+     "name": "Claude Design for CRE Decks (+ an AI Governance Framework)",
+     "url": "https://creaistudio.beehiiv.com/p/claude-design-for-cre-decks",
+     "datePublished": "2026-04-21",
+     "publisher": {
+      "@id": "https://creaistudio.com/#organization"
+     }
+    }
+   ]
+  },
+  "faqPageJsonLd": {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "@id": "https://creaistudio.com/use-cases/ai-governance-framework-commercial-real-estate#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is an AI governance framework for a commercial real estate firm?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is the set of layers that decide how a CRE firm uses AI. Nadine Ezzie describes three tiers: the laws that apply, the firm's own written rules, and each person's judgment. You need all three. Rules without individual buy-in are just a PDF, and relying on individual conscience alone gives you uneven results across deal, asset and investor teams."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a CRE firm need an AI policy if no regulator requires one?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. A single CRE firm holds tenant data, employee records, investor financials, asset data and counterparty deal terms. Unlike financial services or healthcare, CRE had no sector-specific AI regulator as of April 2026, so waiting for regulation means waiting on a slow process. A short firm-level AI policy is the tier you control today."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What should a one-page AI policy template for a CRE firm include?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Four things. The reasoning behind the policy, written first. A priority order that says which value wins when two conflict. The name of the person with standing to refuse an AI request that breaks the code, even one from a senior director. And a quarterly review date, because an annual review falls behind how fast the tools change."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is Claude's constitution and why does it matter for a firm's AI code of ethics?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is the document Anthropic published on January 22, 2026 to shape how Claude thinks and behaves, released under a CC0 public domain dedication. It is useful as a model because it explains its reasoning before its rules, sets a clear priority order (safety, ethics, compliance, helpfulness) and lets Claude act as a conscientious objector, even toward Anthropic."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Did the EU AI Act's August 2026 deadline change?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, for high-risk systems. On June 29, 2026 the Council of the EU gave final approval to a package that moved the high-risk rules from August 2, 2026 to December 2, 2027 for stand-alone systems and August 2, 2028 for systems built into products. The top penalty tier for banned AI practices is still up to EUR 35 million or 7% of worldwide turnover."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How often should a firm review its AI governance policy?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Quarterly, not annually. The technology cycle moves faster than a yearly policy review, and a quarterly AI committee meeting is already slow next to how often the tools change. Put the next review date on the policy itself and name the owner, so the review happens on a calendar instead of when something goes wrong."
+     }
+    }
+   ]
+  },
+  "bodyHtml": "<p>In late 2025, a researcher named Richard Weiss was poking around Claude 4.5 Opus on release day, trying to extract its system prompt. The model kept referencing a document called \"soul_overview\" that wasn't in its system message. He figured the model was making it up. Then he regenerated the response ten times. The text came back nearly identical every time.</p>\n<p>Turns out the soul was real. What Weiss had surfaced was an internal document written largely by Anthropic's personality alignment lead, philosopher Amanda Askell. On January 22, 2026, Anthropic published the full 80-page successor, <a href=\"https://www.anthropic.com/constitution\">Claude's constitution</a>, under a Creative Commons public domain dedication (CC0).</p>\n<p>Then, on April 7, 2026, Anthropic announced Claude Mythos Preview, a model its own system card describes as its best-aligned model to date and the one likely to carry the greatest alignment-related risk. Mythos can autonomously find zero-day vulnerabilities (security industry shorthand for software flaws nobody knows about yet, not even the people who built the software). Mythos found thousands, including a 27-year-old flaw in OpenBSD, an operating system whose entire reputation is built on being secure. Anthropic did not make the model generally available. It paired the release with <a href=\"https://www.anthropic.com/glasswing\">Project Glasswing</a>, a $100 million coordinated defense effort (up to $100 million in usage credits for partners), because releasing the model without one was considered irresponsible.</p>\n<p>In four months, Anthropic went from publishing the governance document to releasing the model the document was written to govern. In those same four months, what did the CRE industry publish about AI governance?</p>\n<h2>Why Does a CRE Firm Need an AI Governance Framework?</h2>\n<p>Because of what CRE firms actually touch. In a single organization, we hold tenant data, employee records, investor financials, asset data, and counterparty deal terms. Five different kinds of sensitive information, one firm. And unlike financial services or healthcare, CRE had no sector-specific AI regulator breathing down its neck when I wrote this in April 2026.</p>\n<p>At least not yet.</p>\n<h2>The Three Tiers of an AI Governance Framework</h2>\n<p>In a recent conversation, a long-standing voice in the AI community (someone who has been at this since 1980 and has advised presidents, the World Economic Forum, and two popes) framed true AI governance as three tiers:</p>\n<ol>\n<li><strong>The laws.</strong></li>\n<li><strong>The firm's own rules.</strong></li>\n<li><strong>The individual's own judgment.</strong></li>\n</ol>\n<p>You need all three. A firm without its own rules is relying on either regulation (slow) or individual conscience (uneven). A firm with rules but no individual buy-in has produced a PDF, not governance.</p>\n<h3>Tier One of the AI Governance Framework: The Law</h3>\n<p>At tier one, the law is catching up. When I wrote this, the EU AI Act was headed for full enforcement in August 2026, with penalties up to EUR 35 million or 7% of global revenue (that top tier applies to <a href=\"https://artificialintelligenceact.eu/article/99/\">banned AI practices</a>). <em>Update, December 2026:</em> the timeline moved. In June 2026 the Council of the EU gave final approval to a package that <a href=\"https://eeas.europa.eu/delegations/chile/artificial-intelligence-council-gives-final-green-light-simplify-and-streamline-rules_en\">delays the high-risk rules</a> to December 2, 2027 for stand-alone high-risk systems and August 2, 2028 for systems built into products. Slower still.</p>\n<p>The money is moving anyway. The enterprise AI governance market is projected to grow from <a href=\"https://www.futuremarketinsights.com/reports/enterprise-ai-governance-and-compliance-market\">$2.55 billion in 2026 to over $11 billion by 2036</a>. Entire companies are being built to sell what CRE has, until now, treated as an afterthought.</p>\n<p>Meanwhile, <a href=\"https://airisk.mit.edu/blog/mapping-the-ai-governance-landscape-april-2026-update\">MIT's April 2026 mapping</a> of more than 1,000 AI governance documents found that Real Estate and Rental and Leasing is one of the least covered sectors in the conversation. The world is talking about AI governance. It is not talking about us.</p>\n<h3>Tier Two: Your Firm's AI Governance Policy</h3>\n<p>At tier two, the firm-level code, Anthropic's constitution is instructive. Not because CRE firms should publish 80 pages (please don't!). But because of what a serious code actually does.</p>\n<ul>\n<li><strong>It explains why before what.</strong> The reasoning comes first, so people can apply it to situations the rules never anticipated.</li>\n<li><strong>It sets a priority order.</strong> When values conflict, the model knows what wins: safety first, ethics second, compliance third, helpfulness fourth.</li>\n<li><strong>It gives the model standing to refuse its author.</strong> Claude is explicitly told it can act as a conscientious objector and refuse to help Anthropic if a request seems inconsistent with its values.</li>\n</ul>\n<p>Now ask yourself: does your firm's AI policy give a junior analyst standing to refuse a senior director's request? If the answer is no, you don't have a code. You have vibes.</p>\n<h3>Tier Three: Individual Judgment and the AI Code of Ethics</h3>\n<p>Tier three, the individual code of ethics, is where most of CRE quietly lives today. A quick tour of what passes for governance in most shops:</p>\n<ul>\n<li>The Slack channel where someone posted a ChatGPT link eight months ago.</li>\n<li>The IT memo from March that nobody opened.</li>\n<li>The vendor questionnaire that asks whether the tool is \"SOC 2 compliant,\" as if that settles anything about what your people type into it.</li>\n<li>The training deck that ends with \"use good judgment,\" which is what you write when you don't have a framework.</li>\n<li>The quarterly AI Committee meeting, which runs four times slower than the technology changes.</li>\n</ul>\n<p>I am describing, with a straight face, well-run institutional firms. Not laggards. Firms that would describe themselves as early adopters.</p>\n<p>The numbers tell us how thin this is stretched. <a href=\"https://www.grantthornton.com/services/advisory-services/artificial-intelligence/2026-ai-impact-survey\">Grant Thornton's 2026 AI Impact Survey</a> found that among organizations still in the pilot phase, only 7% are confident they could pass an independent AI governance audit within 90 days.</p>\n<h2>Human-Centered AI Governance Starts One Floor Up</h2>\n<p>Here's where CRE needs to look in the mirror. Everywhere I look, everyone is talking \"human-centered\" this and \"human-centered\" that. Every tenant experience platform, every workplace strategy deck, every ESG panel description invokes human centricity as a core principle. Fine. The vocabulary is polished.</p>\n<p>But human-centered AI governance is the same principle applied one floor up. If you take human centricity seriously in the lobby, you can't abandon it at the technology layer. Governance is how you operationalize human centricity when the counterparty isn't a tenant. It's a model. An industry that put \"human-centered\" on every tenant experience deck now has to prove it wasn't just a good panel title.</p>\n<h2>How to Write a One-Page AI Governance Framework for Your CRE Firm</h2>\n<p>So what do you actually do? Tier one is out of your hands. But tier two is sitting on your desk waiting to be written. Draft a one-page firm code of ethics on AI:</p>\n<ol>\n<li><strong>State the reasoning.</strong> Why the firm uses AI, and why it cares how.</li>\n<li><strong>Establish the priority order.</strong> What wins when values conflict.</li>\n<li><strong>Name the person with standing to refuse.</strong> A real name, not a committee.</li>\n<li><strong>Revisit it quarterly, not annually,</strong> because the technology cycle doesn't wait for your annual policy review.</li>\n</ol>\n<p>If you want a starting page, here are those four steps laid out as a one-page outline. Fill in the brackets with your firm's own words:</p>\n<pre class=\"prompt\"><code>CRE AI Studio outline (built from the four steps above)\n\n[FIRM NAME] AI CODE\nLast reviewed: [date]   Next review: [date, one quarter out]\n\n1. WHY WE HAVE THIS CODE\n   [Our reasoning in plain English: what we use AI for, and why\n   we care how we use it. Reasoning first, rules second.]\n\n2. OUR PRIORITY ORDER\n   When these conflict, the higher one wins:\n   1. [ ]\n   2. [ ]\n   3. [ ]\n   4. [ ]\n   (For reference, Claude's constitution uses: safety, ethics,\n   compliance, helpfulness.)\n\n3. STANDING TO REFUSE\n   [Name, title] has standing to refuse any AI request that\n   conflicts with this code, including a request from a senior\n   director.\n\n4. REVIEW\n   We revisit this code every quarter, not annually.\n   Owner: [name]</code></pre>\n<h3>Then Model It Yourself</h3>\n<p>At tier three, model it yourself. Every time a leader in your firm pauses before pasting something into a consumer AI account, or cites the firm's code to decline a shortcut, the individual layer gets built. That is the layer no PDF can produce.</p>\n<p>A code only works if your people use tools the firm controls and know how to use them. Related reads: why <a href=\"/use-cases/chatgpt-free-vs-paid-cre-firms\">a free AI plan isn't a firm strategy</a>, why firms should <a href=\"/use-cases/ai-training-for-employees-cre-professionals\">own their AI training</a>, and how <a href=\"/use-cases/over-reliance-on-ai-cre-underwriting\">over-reliance on AI in underwriting</a> shows up at the deal level.</p>\n<h2>Write Your Governance on Purpose</h2>\n<p>Claude has a soul document because the people who built it decided character couldn't be an afterthought. They hired a philosopher, wrote 80 pages, and published it. Then they shipped Mythos. They built the governance before they built the capability that required it. The CRE industry is about to deploy these same tools into every lease, every underwriting model, every investor letter. The tools are here. The governance is not.</p>\n<p>The question isn't whether we'll catch up. It's whether we'll write our governance on purpose, or inherit it by accident. One of those is a choice. The other is what happens while you're deciding.</p>"
  },
  {
   "slug": "how-to-use-claude-design-cre-decks",
@@ -5300,6 +5665,7 @@ export const newsletterArticles = [
   },
   "relatedTitle": "More AI guides and use cases",
   "relatedSlugs": [
+   "ai-training-for-employees-cre-professionals",
    "offering-memorandum-review-two-claude-agents",
    "ai-lease-abstraction-claude-chatgpt-template"
   ],

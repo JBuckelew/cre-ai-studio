@@ -100,6 +100,8 @@ CRE AI Studio teaches commercial real estate professionals to use AI tools in th
 - [Over-Reliance on AI in CRE Underwriting](https://creaistudio.com/use-cases/over-reliance-on-ai-cre-underwriting): Over-reliance on AI is producing CRE analysts who can't spot a bad model. Why judgment still comes from reps, and how to check AI-built underwriting first.
 - [How to Use Claude Design for CRE Decks](https://creaistudio.com/use-cases/how-to-use-claude-design-cre-decks): How to use Claude Design for CRE decks: build a design system, paste your numbers into the prompt, and export to PowerPoint or Canva in 10 to 15 minutes.
 - [ChatGPT Free vs Paid: What CRE Firms Should Buy](https://creaistudio.com/use-cases/chatgpt-free-vs-paid-cre-firms): ChatGPT free vs paid for CRE firms: why free AI plans stall adoption, what Business and Enterprise tiers add, and how to roll out paid AI with a policy.
+- [AI Governance Framework for CRE Firms](https://creaistudio.com/use-cases/ai-governance-framework-commercial-real-estate): An AI governance framework for CRE firms in three tiers: the law, a one-page firm code, and personal judgment. What Claude's constitution teaches about each.
+- [AI Training for Employees in CRE: Close the Gap](https://creaistudio.com/use-cases/ai-training-for-employees-cre-professionals): AI training for employees hasn't reached many CRE firms. What the Harris Poll and Wharton data show, and a 30-day plan to build AI fluency on your own.
 
 ## Optional
 

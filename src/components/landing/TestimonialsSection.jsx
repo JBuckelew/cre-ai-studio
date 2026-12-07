@@ -15,6 +15,13 @@ export default function TestimonialsSection() {
       highlight: "reclaiming hours every single week"
     },
     {
+      name: "Blake Haggett, CCIM",
+      role: "Founder & Managing Broker @ KZB Commercial Real Estate",
+      image: "https://media.base44.com/images/public/68a7d83d574299e5af5ccbd3/9cc37459d76eb0f0bf840349e8646030_blake-haggett.jpg",
+      content: "CRE AI Studio is on the cutting edge of teaching CRE groups how to actually save time with AI in their business, not just talk about it. If you're in commercial real estate and want to get ahead of where this industry is going, they're the ones to learn from.",
+      highlight: "actually save time with AI"
+    },
+    {
       name: "Ben Nolte",
       role: "Senior Advisor @ NAI SunVista",
       image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68a7d83d574299e5af5ccbd3/6b5cee3a3_ben.jpg",

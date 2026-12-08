@@ -15,6 +15,7 @@ import Newsletter from './pages/Newsletter';
 import Speaking from './pages/Speaking';
 import Training from './pages/Training';
 import About from './pages/About';
+import Membership from './pages/Membership';
 import Workshops from './pages/Workshops';
 import WorkshopDashboard from './pages/WorkshopDashboard';
 import UseCases from './pages/UseCases';
@@ -109,6 +110,11 @@ const AuthenticatedApp = () => {
       <Route path="/training" element={
         <LayoutWrapper currentPageName="Training">
           <Training />
+        </LayoutWrapper>
+      } />
+      <Route path="/membership" element={
+        <LayoutWrapper currentPageName="Membership">
+          <Membership />
         </LayoutWrapper>
       } />
       <Route path="/about" element={

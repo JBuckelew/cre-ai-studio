@@ -189,7 +189,7 @@ function Hero() {
         {/* Featured in: text wordmarks only, all verified */}
         <div className="mt-8 border-t border-white/10 pt-5">
           <p className="text-center text-xs font-semibold uppercase tracking-widest text-slate-400">
-            The founders have taught AI for CRE at
+            Where you've seen the founders
           </p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             {FEATURED.map((group) =>

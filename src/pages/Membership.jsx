@@ -433,7 +433,8 @@ function OutcomeBlock({ o }) {
   return (
     <div id={o.id} className="scroll-mt-24 py-12 lg:py-16 border-t border-slate-200 first:border-t-0">
       <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
-        {/* Image left */}
+        {/* Image left, matching testimonial under it */}
+        <div className="order-2 lg:order-1 space-y-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -449,9 +450,12 @@ function OutcomeBlock({ o }) {
             <img src={o.image} alt={o.imageAlt} loading="lazy" className="aspect-video w-full object-cover object-top" />
           )}
         </motion.div>
+          <TestimonialCard {...o.testimonial} />
+          {o.testimonial.draft && <DraftNote>{o.testimonial.draft}</DraftNote>}
+        </div>
 
-        {/* Outcome, features, matching testimonial */}
-        <div>
+        {/* Outcome with its features */}
+        <div className="order-1 lg:order-2">
           <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
               <Icon className="h-5 w-5" />
@@ -469,13 +473,8 @@ function OutcomeBlock({ o }) {
             ))}
           </ul>
           {o.draft && <div className="mt-4"><DraftNote>{o.draft}</DraftNote></div>}
-        </div>
-      </div>
-
-      <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-14">
-        <div className={o.testimonial.video ? "" : "hidden lg:block"}>
           {o.testimonial.video && (
-            <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-amber-400 bg-amber-50 p-6 text-center text-amber-900">
+            <div className="mt-6 flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-amber-400 bg-amber-50 p-6 text-center text-amber-900">
               <Video className="h-8 w-8" />
               <p className="text-sm font-semibold">
                 Draft note: Matt Cooper's member video embeds here (45 s, on-screen text, no voice; file
@@ -483,10 +482,6 @@ function OutcomeBlock({ o }) {
               </p>
             </div>
           )}
-        </div>
-        <div>
-          <TestimonialCard {...o.testimonial} />
-          {o.testimonial.draft && <div className="mt-3"><DraftNote>{o.testimonial.draft}</DraftNote></div>}
         </div>
       </div>
     </div>

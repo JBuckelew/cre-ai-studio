@@ -300,7 +300,7 @@ function Hero() {
                 >
                   win more deals
                 </span>{" "}
-                in commercial real estate with AI
+                in commercial real estate with{" "}AI
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
@@ -399,9 +399,9 @@ function Pains() {
         >
           <Eyebrow>Sound familiar?</Eyebrow>
           <h2 className="mt-3 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            AI is moving fast.{" "}
+            Most CRE pros are{" "}
             <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Most CRE pros are figuring it out alone.
+              figuring out AI alone
             </span>
           </h2>
         </motion.div>
@@ -702,7 +702,7 @@ function InsideTheStudio() {
         >
           <Eyebrow>Inside the Studio</Eyebrow>
           <h2 className="mt-3 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Four outcomes. Everything inside is built to get you there.
+            Everything inside is built around four outcomes
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
             Real screens from the private CRE AI Studio community. Pick an outcome to see what gets you there.

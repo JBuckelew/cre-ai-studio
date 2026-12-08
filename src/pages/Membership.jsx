@@ -838,9 +838,9 @@ function ProofBand() {
           <div className="lg:col-span-2">
             <Eyebrow dark>Results</Eyebrow>
             <p className="mt-3 text-3xl font-black leading-tight tracking-tight sm:text-4xl">
-              Fewer people.{" "}
+              A smaller team,{" "}
               <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-orange-300 bg-clip-text text-transparent">
-                More output.
+                and more output
               </span>
             </p>
           </div>

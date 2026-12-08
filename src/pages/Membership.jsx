@@ -30,6 +30,7 @@ const IMAGES = {
   daniel: "https://media.base44.com/images/public/68a7d83d574299e5af5ccbd3/63884ca7619f498f80f7b2331b4385ff_daniel-levison-creda.jpg",
   matt: "https://media.base44.com/images/public/68a7d83d574299e5af5ccbd3/b428412eb_1776045540808.png",
   sam: "https://media.base44.com/images/public/68a7d83d574299e5af5ccbd3/1a0d11481d4c44510dfe311abde11817_sam-harrell.png",
+  mark: "https://media.base44.com/images/public/68a7d83d574299e5af5ccbd3/e425a26c95c8a05bf20a95504a3997e0_mark-robinson.jpg",
 };
 
 function goTo(id) {
@@ -177,11 +178,11 @@ function Hero() {
           >
             <TestimonialCard
               dark
-              quote="Since joining the platform, I'm reclaiming hours every single week. What once took me hours to compile and format now gets done in a fraction of the time using the step-by-step workflows and automation templates CREai is providing."
-              name="Daniel Levison"
-              role="CEO, CRE Holdings USA"
-              image={IMAGES.daniel}
-              tag="Studio member"
+              quote="The cohort completely changed how we run our acquisitions business among many other parts of our business. With Cohort's direction, we've built our own Claude skills for scoring sites, screening deals, sourcing off-market properties and drafting LOIs, so work that used to take me days of grinding now comes back in a fraction of the time and in our format."
+              name="Mark Robinson, CCIM"
+              role="Principal, PrimeSite"
+              image={IMAGES.mark}
+              tag="Claude Cohort member"
             />
           </motion.div>
         </div>
@@ -274,10 +275,11 @@ function Answer() {
           </a>
         </div>
         <TestimonialCard
-          quote="CRE Studio is the best resource I have found for real estate professionals who want to bring AI into their business. Topher and Jonathan show you live what works, where it works, and when it doesn't. No slop about automating your business overnight. Real use cases, real examples, in real time. There's so much garbage out there, and it is a breath of fresh air to learn from CRE professionals about what actually works."
-          name="Zev Nagel"
-          role="Qemach Capital; Former COO, Decron Properties"
-          tag="Claude Cohort member"
+          quote="Since joining the platform, I'm reclaiming hours every single week. What once took me hours to compile and format now gets done in a fraction of the time using the step-by-step workflows and automation templates CREai is providing."
+          name="Daniel Levison"
+          role="CEO, CRE Holdings USA"
+          image={IMAGES.daniel}
+          tag="Studio member"
         />
       </div>
     </section>
@@ -419,11 +421,10 @@ const OUTCOMES = [
     ],
     visual: "cohort",
     testimonial: {
-      quote: "The cohort completely changed how we run our acquisitions business among many other parts of our business. With Cohort's direction, we've built our own Claude skills for scoring sites, screening deals, sourcing off-market properties and drafting LOIs, so work that used to take me days of grinding now comes back in a fraction of the time and in our format. They break it down into easy to follow and replicate steps that were very approachable. I'd recommend it to any CRE operator who wants to actually use AI instead of just reading about it.",
-      name: "Mark Robinson, CCIM",
-      role: "Principal, PrimeSite",
+      quote: "CRE Studio is the best resource I have found for real estate professionals who want to bring AI into their business. Topher and Jonathan show you live what works, where it works, and when it doesn't. No slop about automating your business overnight. Real use cases, real examples, in real time. There's so much garbage out there, and it is a breath of fresh air to learn from CRE professionals about what actually works.",
+      name: "Zev Nagel",
+      role: "Qemach Capital; Former COO, Decron Properties",
       tag: "Claude Cohort member",
-      draft: "Add Mark's headshot (permission given 12/3; graphics/mockup-assets/mark-robinson-clean.png).",
     },
   },
 ];

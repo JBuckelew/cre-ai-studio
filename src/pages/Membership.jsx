@@ -191,15 +191,18 @@ function Hero() {
           <p className="text-center text-xs font-semibold uppercase tracking-widest text-slate-400">
             Where you've seen the founders
           </p>
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            {FEATURED.map((group) =>
-              group.items.map((item) => (
-                <span key={`${group.label}-${item}`} className="flex items-baseline gap-2">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">{group.label}</span>
-                  <span className="text-sm sm:text-base font-bold text-white/90">{item}</span>
-                </span>
-              ))
-            )}
+          <div className="mt-3 flex flex-wrap items-baseline justify-center gap-x-8 gap-y-2">
+            {FEATURED.map((group) => (
+              <span key={group.label} className="flex flex-wrap items-baseline gap-x-3">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">{group.label}</span>
+                {group.items.map((item, i) => (
+                  <span key={item} className="text-sm sm:text-base font-bold text-white/90">
+                    {item}
+                    {i < group.items.length - 1 && <span className="ml-3 text-slate-600">/</span>}
+                  </span>
+                ))}
+              </span>
+            ))}
           </div>
         </div>
       </div>

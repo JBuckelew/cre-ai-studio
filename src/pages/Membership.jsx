@@ -51,8 +51,11 @@ function goTo(id) {
   };
 }
 
-// Visible on the draft only. Marks anything that still needs a source or a decision.
+// Draft notes mark anything that still needs a source or a decision. Hidden while the page is shared by link;
+// set SHOW_DRAFT_NOTES to true to see them again.
+const SHOW_DRAFT_NOTES = false;
 function DraftNote({ children, dark = false }) {
+  if (!SHOW_DRAFT_NOTES) return null;
   return (
     <div
       className={`rounded-xl border-2 border-dashed px-4 py-3 text-sm font-medium ${
@@ -487,9 +490,8 @@ const INSIDE = [
       "Use-Case Tutorials: step-by-step videos organized by workflow and by role",
       "The Claude for CRE six-part course, on replay, from beginner to running Claude across your work",
       "New lessons added every week",
-      "A Foundations course for new members",
     ],
-    draft: "The Foundations course is built in staging only (12/8). Confirm launch timing before this goes live, or cut the line.",
+    draft: "Foundations course line cut for the link-only launch (built in staging only, 12/8). Add it back when it launches.",
     image: SHOTS.tutorials,
     alt: "The Use-Case Tutorials space inside CRE AI Studio, with tabs by workflow",
   },
@@ -1001,9 +1003,11 @@ export default function Membership() {
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="bg-amber-400 px-4 py-2 text-center text-sm font-bold text-black">
-        DRAFT: community-first landing page for review. Not live. Yellow boxes mark items that still need a source or a decision.
-      </div>
+      {SHOW_DRAFT_NOTES && (
+        <div className="bg-amber-400 px-4 py-2 text-center text-sm font-bold text-black">
+          DRAFT: community-first landing page for review. Not live. Yellow boxes mark items that still need a source or a decision.
+        </div>
+      )}
       <Hero />
       <Features />
       <Pain />

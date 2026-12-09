@@ -358,7 +358,7 @@ function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl"
+            className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-slate-300 sm:text-xl"
           >
             CRE AI Studio is the community for commercial real estate professionals who want to save time, win more deals,
             execute work, and accomplish their goals with AI.

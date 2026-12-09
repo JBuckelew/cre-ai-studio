@@ -809,9 +809,10 @@ const WALL = [
   },
   {
     quote:
-      "I came into the cohort using Claude like a search engine. I left building custom reports that show my clients where their portfolios are leaking performance. Just as valuable is the network of CRE professionals I've met who are leaning into AI the same way.",
-    name: "Tricia Walthorn",
-    role: "Founder, OnwardCRE",
+      "For the first half of the year, I used Claude at a basic level. Since completing the Cohort, I'm a power user. The coursework is direct and focused. The results speak for themselves. A junior team member left earlier this year, yet my team's output, including my own, has only increased.",
+    name: "Jack Holuba",
+    role: "Private Family Office CRE Platform Executive",
+    image: P("jack"),
   },
   {
     quote:
@@ -829,9 +830,10 @@ const WALL = [
   },
   {
     quote:
-      "The Claude cohort was well worth the time. I came away with practical tools that I put to work in my brokerage right away. They've cut the time I spend on routine tasks and made me noticeably more productive day to day.",
-    name: "Michael Coretz",
-    role: "Commercial Real Estate Group of Tucson",
+      "We'd already built most of our systems at Stride before the cohort, from inbox triage and morning briefs to landlord reports and deal follow-up, all tied into Monday.com. The cohort filled in a lot of knowledge gaps we'd left figuring things out on our own.",
+    name: "Matt Cooper, CCIM",
+    role: "Principal Broker, Stride Commercial",
+    image: P("matt"),
   },
 ];
 
@@ -865,8 +867,7 @@ function Wall() {
         </div>
         <div className="mt-4">
           <DraftNote>
-            No photos on file for Tricia Walthorn or Michael Coretz (initials shown). Sarra's Circle email is now @zamias.net;
-            confirm her current firm before this goes live. Lauren OBreza's title (carousel) is from her Circle bio.
+            Sarra's Circle email is now @zamias.net; confirm her current firm before this goes live. Lauren OBreza's title (carousel) is from her Circle bio.
           </DraftNote>
         </div>
       </div>

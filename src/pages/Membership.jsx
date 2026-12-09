@@ -484,7 +484,7 @@ function MemberVideo() {
             Three members, <Scribble>40 seconds</Scribble>
           </h2>
           <p className="mt-5 text-lg text-slate-600">
-            A broker, an investor and an owner on what the Studio and its community have done for their business.
+            Matt, Shawn and Milo on what the Studio and its community have done for their business.
           </p>
         </motion.div>
 
@@ -576,7 +576,7 @@ function MemberVideo() {
         </motion.div>
 
         <div className="mt-10 flex flex-col items-center gap-6 sm:flex-row sm:justify-center">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left">
             <div className="flex -space-x-3">
               {STRIP.map((src) => (
                 <img key={src} src={src} alt="" className="h-11 w-11 rounded-full border-2 border-white object-cover shadow" />

@@ -254,7 +254,7 @@ function FlowingCarousel() {
     </div>
   );
   return (
-    <div className="relative mt-14 overflow-hidden motion-reduce:overflow-x-auto">
+    <div className="relative mt-10 overflow-hidden motion-reduce:overflow-x-auto">
       <style>{`
         @keyframes lp-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
         .lp-track { animation: lp-marquee 110s linear infinite; }
@@ -337,7 +337,7 @@ function Hero() {
     <section className="relative overflow-hidden rounded-b-[2.5rem] bg-slate-950 pb-20 text-white lg:rounded-b-[4rem] lg:pb-28">
       <GlowBackdrop reduceMotion={reduceMotion} />
       <div className="relative z-10">
-        <div className="mx-auto max-w-4xl px-6 pt-16 text-center sm:pt-20 lg:pt-24">
+        <div className="mx-auto max-w-6xl px-6 pt-12 text-center sm:pt-14 lg:pt-16">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -350,7 +350,7 @@ function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="mt-5 text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
+            className="mx-auto mt-4 max-w-5xl text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.6rem]"
           >
             Save time and <Scribble>win more deals</Scribble> in commercial real estate with AI
           </motion.h1>
@@ -358,7 +358,7 @@ function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl"
+            className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl"
           >
             CRE AI Studio is the community for commercial real estate professionals who want to save time, win more deals,
             execute work, and accomplish their goals with AI.
@@ -367,7 +367,7 @@ function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="mt-9 flex flex-col items-center gap-3"
+            className="mt-7 flex flex-col items-center gap-3"
           >
             <CtaButton size="lg" />
             <p className="text-sm text-slate-400">7 days free, then $100/month. Cancel anytime.</p>
@@ -377,7 +377,7 @@ function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.45 }}
-            className="mx-auto mt-12 w-fit rounded-2xl border border-white/10 px-8 pb-5 pt-3 sm:px-12"
+            className="mx-auto mt-10"
           >
             <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-slate-500">Featured in</p>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 sm:gap-x-14">

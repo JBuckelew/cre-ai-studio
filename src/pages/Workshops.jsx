@@ -6,6 +6,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ArrowRight, CheckCircle, Sparkles, Zap, Code2 } from "lucide-react";
 import { goToPricing } from "@/lib/goToPricing";
 import { base44 } from "@/api/base44Client";
+import { trackLeadSubmit, getLeadAttribution } from "@/lib/leadTracking";
 import VibeCodeWorkshopCard from "@/components/workshops/VibeCodeWorkshopCard";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
@@ -28,8 +29,11 @@ export default function Workshops() {
     if (!waitlistEmail) return;
 
     await base44.entities.WorkshopWaitlist.create({
-      email: waitlistEmail
+      email: waitlistEmail,
+      ...getLeadAttribution(),
     });
+    // Record saved — fire the lead event.
+    trackLeadSubmit("workshop_waitlist");
 
     setWaitlistSubmitted(true);
     setWaitlistEmail("");

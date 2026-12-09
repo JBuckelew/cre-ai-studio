@@ -470,7 +470,7 @@ function MemberVideo() {
   const play = (t) => {
     const v = ref.current;
     if (!v) return;
-    if (typeof t === "number") v.currentTime = t;
+    if (typeof t === "number") v.currentTime = t > 0 ? t + 0.1 : 0; // +0.1 s so the first frame is the speaker, not the previous cut
     setStarted(true);
     v.play();
   };

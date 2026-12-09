@@ -47,7 +47,7 @@ const PEOPLE = {
   zev: `${MEDIA}/1226b1e77cc7a79918e36224fdd1fde6_zev-nagel.jpg`,
   jack: `${MEDIA}/4138deafe1d12c5602bef4cd5c39d8d5_jack-holuba.jpg`,
   milo: `${MEDIA}/ae79b88ee2f04426bee88d96c8cc14c5_milo-spector.jpg`,
-  topher: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/ea324b7b8_Topher.png",
+  topher: `${MEDIA}/322d838439ba3ed8783d0a7047f8b9f8_topher-stephenson-headshot.jpg`,
   jonathan: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/fc8bc390b_Jonathan-Copy.jpg",
 };
 const LOGOS = [
@@ -521,8 +521,8 @@ function Pain() {
           Figuring out AI on your own is <Scribble>harder</Scribble> than it looks
         </motion.h2>
         <div className="mt-14 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <motion.div {...fade} className="rounded-[2rem] bg-gradient-to-br from-blue-50 to-purple-50 p-6 sm:p-8">
-            <img src={SHOTS.pain} alt="A CRE professional overwhelmed by chat windows, documents and new tools" className="w-full rounded-2xl" loading="lazy" />
+          <motion.div {...fade} className="overflow-hidden rounded-[2rem] bg-[#EEF0F8] ring-1 ring-blue-100">
+            <img src={SHOTS.pain} alt="A CRE professional overwhelmed by chat windows, documents and new tools" className="w-full" loading="lazy" />
           </motion.div>
           <motion.div {...fade} className="space-y-5 text-lg leading-relaxed text-slate-700">
             <p>
@@ -631,7 +631,7 @@ function InsideRow({ item, flip }) {
         </div>
         {item.founders && (
           <div className="absolute -bottom-6 left-6 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl ring-1 ring-slate-100">
-            <div className="flex -space-x-3">
+            <div className="flex flex-none -space-x-3">
               <img src={PEOPLE.topher} alt="Topher Stephenson" className="h-14 w-14 rounded-full border-2 border-white object-cover" />
               <img src={PEOPLE.jonathan} alt="Jonathan Buckelew" className="h-14 w-14 rounded-full border-2 border-white object-cover" />
             </div>
@@ -667,7 +667,7 @@ function InsideRow({ item, flip }) {
         )}
       </div>
       {item.testimonial && (
-        <div className="lg:col-span-2 lg:mx-auto lg:max-w-4xl lg:pt-4">
+        <div className="lg:order-3 lg:col-span-2 lg:mx-auto lg:max-w-4xl lg:pt-4">
           <StoryCard {...item.testimonial} className="bg-white" />
         </div>
       )}
@@ -813,7 +813,7 @@ function Faqs() {
               You might be <Scribble>wondering</Scribble>
             </h2>
             <div className="mt-8 flex items-center gap-4 rounded-3xl bg-white p-5 shadow-sm">
-              <div className="flex -space-x-3">
+              <div className="flex flex-none -space-x-3">
                 <img src={PEOPLE.topher} alt="Topher Stephenson" className="h-14 w-14 rounded-full border-2 border-white object-cover" />
                 <img src={PEOPLE.jonathan} alt="Jonathan Buckelew" className="h-14 w-14 rounded-full border-2 border-white object-cover" />
               </div>

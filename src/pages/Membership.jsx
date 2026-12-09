@@ -289,7 +289,7 @@ function Hero() {
               >
                 <CtaButton />
                 <div className="text-sm text-slate-400">
-                  <p className="font-semibold text-slate-200">Join 200+ CRE professionals</p>
+                  <p className="font-semibold text-slate-200">Join hundreds of CRE professionals</p>
                   <p>7 days free, then $100/month. Cancel anytime.</p>
                 </div>
               </motion.div>
@@ -449,7 +449,7 @@ function MemberVideo() {
             ))}
           </div>
           <p className="text-center text-slate-600 sm:text-left">
-            <span className="font-bold text-slate-900">Join 200+ CRE professionals</span> putting AI to work
+            <span className="font-bold text-slate-900">Join hundreds of CRE professionals</span> putting AI to work
           </p>
         </div>
         <div className="mt-6">

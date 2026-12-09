@@ -36,8 +36,8 @@ const SHOTS = {
   pain: `${MEDIA}/35282f81325ba7293531422628c32cf7_studio-landing-pain.webp`,
 };
 const VIDEO = {
-  src: "https://media.base44.com/videos/public/68a7d83d574299e5af5ccbd3/08e7bbfde34612443c430fb7642e92b0_studio-member-testimonials-v3.mp4",
-  poster: `${MEDIA}/340e3d3379227df11a0161f1dbe2d496_studio-member-testimonials-v3-poster.jpg`,
+  src: "https://media.base44.com/videos/public/68a7d83d574299e5af5ccbd3/4c14f2db4a4e4483d011a712f0f8ec08_studio-member-testimonials-v5.mp4",
+  poster: `${MEDIA}/596af32c94f67db5f05c470cec9e94af_studio-member-testimonials-v5-poster.jpg`,
 };
 const PEOPLE = {
   daniel: `${MEDIA}/63884ca7619f498f80f7b2331b4385ff_daniel-levison-creda.jpg`,
@@ -454,8 +454,9 @@ function MemberVideo() {
         </div>
         <div className="mt-6">
           <DraftNote>
-            v3 (48 s): nine soundbites from Matt Cooper, Milo Spector and Shawn Johanson. Shawn's thanks to Nadine is not
-            used. Shawn identified from his Circle photo; confirm.
+            v5 (40 s): eight beats from Matt Cooper, Milo Spector and Shawn Johanson, recut from a Fable review. Matt says
+            "give me a shout"; confirm he is fine with that running on a public page. Shawn identified from his Circle
+            photo; confirm.
           </DraftNote>
         </div>
       </div>

@@ -13,7 +13,6 @@ import {
   Plus,
   Minus,
   Play,
-  X,
 } from "lucide-react";
 import { usePageMeta, setMeta } from "@/hooks/usePageMeta";
 import MembershipPricing from "@/components/pricing/MembershipPricing";
@@ -841,7 +840,7 @@ function Wall() {
     <section className="bg-slate-50 py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.h2 {...fade} className="mx-auto max-w-3xl text-center text-3xl font-black tracking-tight text-slate-900 sm:text-5xl">
-          What members have <Scribble>built</Scribble> with it
+          Straight from <Scribble>the members</Scribble>
         </motion.h2>
         <div className="mt-14 gap-5 md:columns-2 lg:columns-3">
           {WALL.map((t) => (

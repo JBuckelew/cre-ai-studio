@@ -36,8 +36,8 @@ const SHOTS = {
   pain: `${MEDIA}/35282f81325ba7293531422628c32cf7_studio-landing-pain.webp`,
 };
 const VIDEO = {
-  src: "https://media.base44.com/videos/public/68a7d83d574299e5af5ccbd3/7067531ce3ec08887936520568a32320_studio-member-testimonials-v2.mp4",
-  poster: `${MEDIA}/1a34e07a82a498b9a342b53cae84edb8_studio-member-testimonials-v2-poster.jpg`,
+  src: "https://media.base44.com/videos/public/68a7d83d574299e5af5ccbd3/08e7bbfde34612443c430fb7642e92b0_studio-member-testimonials-v3.mp4",
+  poster: `${MEDIA}/340e3d3379227df11a0161f1dbe2d496_studio-member-testimonials-v3-poster.jpg`,
 };
 const PEOPLE = {
   daniel: `${MEDIA}/63884ca7619f498f80f7b2331b4385ff_daniel-levison-creda.jpg`,
@@ -454,7 +454,7 @@ function MemberVideo() {
         </div>
         <div className="mt-6">
           <DraftNote>
-            v2 (44 s): nine soundbites from Matt Cooper, Milo Spector and Shawn Johanson. Shawn's thanks to Nadine is not
+            v3 (48 s): nine soundbites from Matt Cooper, Milo Spector and Shawn Johanson. Shawn's thanks to Nadine is not
             used. Shawn identified from his Circle photo; confirm.
           </DraftNote>
         </div>

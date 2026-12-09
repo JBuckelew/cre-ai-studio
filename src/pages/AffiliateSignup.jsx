@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { base44 } from "@/api/base44Client";
+import { trackLeadSubmit } from "@/lib/leadTracking";
 import { CheckCircle2, DollarSign, TrendingUp, Gift, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -22,6 +23,10 @@ export default function AffiliateSignup() {
       alert("Please fill in all fields");
       return;
     }
+
+    // Validation passed and the applicant is being handed off to Rewardful —
+    // this is the successful completion of the affiliate application form.
+    trackLeadSubmit("affiliate_application");
 
     // Redirect to Rewardful signup page
     window.location.href = 'https://cre-ai-studio.getrewardful.com/signup';

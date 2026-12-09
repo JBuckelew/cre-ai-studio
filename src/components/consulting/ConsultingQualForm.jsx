@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { notifyConsultingApplication } from "@/functions/notifyConsultingApplication";
+import { trackLeadSubmit, getLeadAttribution } from "@/lib/leadTracking";
 
 const FIRM_TYPES = ["Law Firm", "Brokerage", "Investment / PE", "Asset Management", "Developer", "REIT", "Other"];
 const TEAM_SIZES = ["Just me", "2–5", "6–20", "21–50", "50+"];
@@ -45,7 +46,9 @@ export default function ConsultingQualForm() {
 
   const handleSubmit = async () => {
     setIsSubmitting(true);
-    const application = await base44.entities.ConsultingApplication.create(form);
+    const application = await base44.entities.ConsultingApplication.create({ ...form, ...getLeadAttribution() });
+    // Record saved — fire the lead event (notify is best-effort below).
+    trackLeadSubmit("consulting_application");
     // Fire notification but don't block success on it
     notifyConsultingApplication({ application: { ...form, id: application.id } }).catch(console.error);
     setIsSuccess(true);

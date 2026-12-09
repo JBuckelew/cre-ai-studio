@@ -36,8 +36,8 @@ const SHOTS = {
   pain: `${MEDIA}/35282f81325ba7293531422628c32cf7_studio-landing-pain.webp`,
 };
 const VIDEO = {
-  src: "https://media.base44.com/videos/public/68a7d83d574299e5af5ccbd3/c976bb80d106283196b2a83256ae0494_studio-member-testimonials.mp4",
-  poster: `${MEDIA}/776dd4940979a945db825d7c679066c9_studio-member-testimonials-poster.jpg`,
+  src: "https://media.base44.com/videos/public/68a7d83d574299e5af5ccbd3/7067531ce3ec08887936520568a32320_studio-member-testimonials-v2.mp4",
+  poster: `${MEDIA}/1a34e07a82a498b9a342b53cae84edb8_studio-member-testimonials-v2-poster.jpg`,
 };
 const PEOPLE = {
   daniel: `${MEDIA}/63884ca7619f498f80f7b2331b4385ff_daniel-levison-creda.jpg`,
@@ -359,7 +359,7 @@ const CAROUSEL = [
     quote:
       "CRE AI Studio is great for people in the CRE space of all different levels. It has tutorials, skills, and even a community board. One of the biggest wins for me personally is that they are testing several different platforms for use cases, which saves me a lot of time when I am considering my tech stack. I would highly recommend.",
     name: "Milo Spector",
-    role: "Net Lease & Education/Childcare Property Sales",
+    role: "Pathway Capital Group",
     image: PEOPLE.milo,
   },
   {
@@ -408,8 +408,8 @@ function Carousel() {
       </div>
       <div className="mx-auto mt-4 max-w-7xl space-y-2 px-4 sm:px-6 lg:px-8">
         <DraftNote>
-          Milo's quote is from Topher's 11/27 note to self; confirm it against his video. No photo for Tricia Walthorn
-          yet (initials shown).
+          Milo's written quote is from Topher's 11/27 note to self and is not in his video; confirm where it came from.
+          No photo for Tricia Walthorn yet (initials shown).
         </DraftNote>
       </div>
     </section>
@@ -454,9 +454,8 @@ function MemberVideo() {
         </div>
         <div className="mt-6">
           <DraftNote>
-            v1 has Matt Cooper and Shawn Johanson. Milo's clip goes in once his video is on the Mac (it came over AirDrop
-            to Topher's phone 11/27). Shawn's opening thanks Nadine, so it is cut. Shawn identified from his Circle photo;
-            confirm.
+            v2 (44 s): nine soundbites from Matt Cooper, Milo Spector and Shawn Johanson. Shawn's thanks to Nadine is not
+            used. Shawn identified from his Circle photo; confirm.
           </DraftNote>
         </div>
       </div>

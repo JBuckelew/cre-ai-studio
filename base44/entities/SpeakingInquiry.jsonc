@@ -36,6 +36,34 @@
       ],
       "default": "pending",
       "description": "Inquiry status"
+    },
+    "first_touch_source": {
+      "type": "string",
+      "description": "First-touch utm_source / referrer host"
+    },
+    "first_touch_medium": {
+      "type": "string",
+      "description": "First-touch utm_medium"
+    },
+    "first_touch_campaign": {
+      "type": "string",
+      "description": "First-touch utm_campaign"
+    },
+    "first_touch_content": {
+      "type": "string",
+      "description": "First-touch utm_content"
+    },
+    "first_touch_referrer": {
+      "type": "string",
+      "description": "First-touch document referrer"
+    },
+    "first_touch_landing_page": {
+      "type": "string",
+      "description": "First-touch landing page path"
+    },
+    "visitor_id": {
+      "type": "string",
+      "description": "First-party visitor id (v-...)"
     }
   },
   "required": [

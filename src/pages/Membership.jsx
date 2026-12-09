@@ -490,8 +490,8 @@ function MemberVideo() {
 
         <motion.div {...fade} className="mt-12">
           <DarkCard>
-            <div className="grid gap-8 p-4 sm:p-6 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-10">
-              <div className="lg:col-span-8">
+            <div className="p-4 sm:p-6 lg:p-10">
+              <div className="mx-auto max-w-5xl">
                 <div className="relative overflow-hidden rounded-2xl bg-black shadow-2xl shadow-black/40 ring-1 ring-white/10">
                   <video
                     ref={ref}
@@ -525,10 +525,12 @@ function MemberVideo() {
                 </div>
               </div>
 
-              <div className="flex flex-col lg:col-span-4">
-                <p className="text-xs font-bold uppercase tracking-[0.25em] text-blue-300">In their words</p>
-                <p className="mt-1 text-sm text-slate-400">Tap a line to jump to it.</p>
-                <div className="mt-5 space-y-4">
+              <div className="mt-8 lg:mt-10">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="text-xs font-bold uppercase tracking-[0.25em] text-blue-300">In their words</p>
+                  <p className="text-sm text-slate-400">Tap a line to jump to it.</p>
+                </div>
+                <div className="mt-4 grid gap-4 md:grid-cols-3">
                   {SPEAKERS.map((s) => {
                     const speaking = active?.speaker === s.key;
                     return (

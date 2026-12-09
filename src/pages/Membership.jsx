@@ -10,22 +10,21 @@ import {
   GraduationCap,
   MessageCircle,
   Users,
-  ChevronLeft,
-  ChevronRight,
   Plus,
   Minus,
   Play,
+  X,
 } from "lucide-react";
 import { usePageMeta, setMeta } from "@/hooks/usePageMeta";
 import MembershipPricing from "@/components/pricing/MembershipPricing";
 
 // DRAFT community-first landing page (branch "membership-landing-draft").
-// Round 2 (12/8): rebuilt section by section on the pattern of Tom Ross's learn.community page:
-// logo row + photo testimonial carousel under the hero, member video, 6 icon feature cards,
-// illustrated pain story, stacked "everything you get inside" panel, founder story, FAQ accordion.
-// Every CTA scrolls to the one pricing box. Checkout links live in src/lib/membershipPricing.js.
-// Member video source: Projects/Tom Coaching/community-revamp-2026-11/graphics/member-video/
-// Pain illustration: graphics/landing-illustrations/pain.png (Gemini, Studio palette)
+// Round 3 (12/9): laid out on Tom Ross's learn.community page, section for section:
+// full-width dark hero (no box) -> "Featured in" (3 logos) -> flowing photo testimonial carousel -> member video
+// -> 6 feature cards -> pain story (text) -> "An AI community built for CRE" + everything inside -> one big quote
+// -> Is this for you? -> founders with background bullets -> testimonial wall -> ONE pricing box -> FAQs -> final CTA.
+// Every CTA scrolls to #pricing. Headshots in public/people/ are one framing (face-detected, side = 1.75x face height).
+// Sources: Projects/Tom Coaching/community-revamp-2026-11/ and Projects/CRE AI Studio General/testimonials.md
 
 const MEDIA = "https://media.base44.com/images/public/68a7d83d574299e5af5ccbd3";
 const SHOTS = {
@@ -34,29 +33,16 @@ const SHOTS = {
   live: `${MEDIA}/f4837d49cde9ac11f8b1a3b05ce2ac7e_studio-landing-outcome-3-live.webp`,
   calls: `${MEDIA}/9998b778f7a991e4f95c56d61702c797_studio-landing-outcome-4-calls.webp`,
   cohort: `${MEDIA}/c1f527fb51d5d6519a2059b4f8ac12fa_studio-landing-cohort-claude-course.webp`,
-  pain: `${MEDIA}/35282f81325ba7293531422628c32cf7_studio-landing-pain.webp`,
 };
 const VIDEO = {
   src: "https://media.base44.com/videos/public/68a7d83d574299e5af5ccbd3/0f140a262c482fc90d677f7ccf994e66_studio-member-testimonials-v6.mp4",
   poster: `${MEDIA}/aa3db1f153e472e750ea5f147c018412_studio-member-testimonials-v6-poster.jpg`,
 };
-const PEOPLE = {
-  daniel: `${MEDIA}/63884ca7619f498f80f7b2331b4385ff_daniel-levison-creda.jpg`,
-  matt: `${MEDIA}/b428412eb_1776045540808.png`,
-  sam: `${MEDIA}/1a0d11481d4c44510dfe311abde11817_sam-harrell.png`,
-  mark: `${MEDIA}/e425a26c95c8a05bf20a95504a3997e0_mark-robinson.jpg`,
-  zev: `${MEDIA}/1226b1e77cc7a79918e36224fdd1fde6_zev-nagel.jpg`,
-  jack: `${MEDIA}/4138deafe1d12c5602bef4cd5c39d8d5_jack-holuba.jpg`,
-  milo: `${MEDIA}/ae79b88ee2f04426bee88d96c8cc14c5_milo-spector.jpg`,
-  shawn: `${MEDIA}/607cd60ceddc1433aa6569a762b613bf_shawn-johanson.jpg`,
-  topher: `${MEDIA}/322d838439ba3ed8783d0a7047f8b9f8_topher-stephenson-headshot.jpg`,
-  jonathan: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/fc8bc390b_Jonathan-Copy.jpg",
-};
+const P = (n) => `/people/${n}.jpg`;
 const LOGOS = [
-  { name: "CREDA", src: `${MEDIA}/5ea5b3647062ae796297d4cc6598bce2_logo-creda-white.png`, h: "h-9 sm:h-11" },
-  { name: "RE/MAX Commercial", src: `${MEDIA}/c150c8953acf95b2d398114cdd48b7ca_logo-remax-white.png`, h: "h-9 sm:h-11" },
-  { name: "CORFAC International", src: `${MEDIA}/438ea72c65ac5922521f8ababab233b3_logo-corfac-white.png`, h: "h-10 sm:h-12" },
-  { name: "SVN International", src: "/logos/svn-white.svg", h: "h-10 sm:h-12" },
+  { name: "CREDA", src: `${MEDIA}/5ea5b3647062ae796297d4cc6598bce2_logo-creda-white.png`, h: "h-8 sm:h-10" },
+  { name: "CRE Daily", src: "/logos/credaily-white.svg", h: "h-8 sm:h-10" },
+  { name: "Multifamily Media Network", src: "/logos/mmn-white.svg", h: "h-8 sm:h-10" },
 ];
 
 function goTo(id) {
@@ -102,7 +88,7 @@ function Eyebrow({ children, dark = false, className = "" }) {
   );
 }
 
-// Hand-drawn underline under one word of a headline, as on Tom's page.
+// Hand-drawn underline under one phrase of a headline, as on Tom's page.
 function Scribble({ children, color = "#f59e0b" }) {
   return (
     <span className="relative inline-block whitespace-nowrap">
@@ -115,26 +101,9 @@ function Scribble({ children, color = "#f59e0b" }) {
   );
 }
 
-function Initials({ name, className = "" }) {
-  const initials = name
-    .split(" ")
-    .filter((w) => /^[A-Z]/.test(w))
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("");
+function Stars({ className = "" }) {
   return (
-    <div
-      className={`flex flex-none items-center justify-center bg-gradient-to-br from-blue-500 to-purple-600 text-2xl font-black text-white ${className}`}
-      aria-hidden="true"
-    >
-      {initials}
-    </div>
-  );
-}
-
-function Stars() {
-  return (
-    <div className="flex gap-0.5" aria-label="5 out of 5 stars">
+    <div className={`flex gap-0.5 ${className}`} aria-label="5 out of 5 stars">
       {[...Array(5)].map((_, i) => (
         <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
       ))}
@@ -142,39 +111,10 @@ function Stars() {
   );
 }
 
-// Tom's testimonial card: large rounded-square photo on the left, quote, bold name, small role.
-function StoryCard({ quote, name, role, image, dark = false, className = "" }) {
-  const photo = "h-24 w-24 rounded-2xl sm:h-32 sm:w-32";
-  return (
-    <figure
-      className={`flex h-full flex-col gap-5 rounded-3xl p-5 sm:flex-row sm:p-6 ${
-        dark ? "border border-white/10 bg-white/[0.07] backdrop-blur" : "border border-blue-100 bg-blue-50/70"
-      } ${className}`}
-    >
-      {image ? (
-        <img src={image} alt={name} loading="lazy" className={`${photo} flex-none object-cover`} />
-      ) : (
-        <Initials name={name} className={photo} />
-      )}
-      <div className="flex flex-col">
-        <Stars />
-        <blockquote className={`mt-3 text-base leading-relaxed sm:text-[1.05rem] ${dark ? "text-slate-100" : "text-slate-800"}`}>
-          "{quote}"
-        </blockquote>
-        <figcaption className="mt-auto pt-4">
-          <p className={`font-bold ${dark ? "text-white" : "text-slate-900"}`}>{name}</p>
-          <p className={`text-sm ${dark ? "text-slate-400" : "text-slate-500"}`}>{role}</p>
-        </figcaption>
-      </div>
-    </figure>
-  );
-}
-
 function GlowBackdrop({ reduceMotion }) {
   const orbs = [
-    { className: "-top-32 -left-24 h-[26rem] w-[26rem] bg-blue-600/35", x: [0, 70, -20, 0], y: [0, 40, -30, 0], duration: 22 },
-    { className: "top-10 -right-32 h-[24rem] w-[24rem] bg-purple-600/30", x: [0, -60, 30, 0], y: [0, 50, -20, 0], duration: 26 },
-    { className: "bottom-0 left-1/3 h-[20rem] w-[20rem] bg-orange-500/15", x: [0, 40, -50, 0], y: [0, -40, 20, 0], duration: 30 },
+    { className: "-top-32 -left-24 h-[26rem] w-[26rem] bg-blue-600/30", x: [0, 70, -20, 0], y: [0, 40, -30, 0], duration: 22 },
+    { className: "top-10 -right-32 h-[24rem] w-[24rem] bg-purple-600/25", x: [0, -60, 30, 0], y: [0, 50, -20, 0], duration: 26 },
   ];
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -186,27 +126,6 @@ function GlowBackdrop({ reduceMotion }) {
           transition={{ duration: o.duration, repeat: Infinity, ease: "easeInOut" }}
         />
       ))}
-      <div
-        className="absolute inset-0 opacity-40"
-        style={{
-          backgroundImage: "radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-          maskImage: "radial-gradient(ellipse 70% 60% at 50% 35%, black 30%, transparent 75%)",
-          WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 35%, black 30%, transparent 75%)",
-        }}
-      />
-    </div>
-  );
-}
-
-function DarkCard({ children, className = "" }) {
-  const reduceMotion = useReducedMotion();
-  return (
-    <div
-      className={`relative overflow-hidden rounded-3xl lg:rounded-[2.5rem] border-2 border-white/10 bg-slate-900 text-white shadow-2xl shadow-blue-500/20 ${className}`}
-    >
-      <GlowBackdrop reduceMotion={reduceMotion} />
-      <div className="relative z-10">{children}</div>
     </div>
   );
 }
@@ -218,392 +137,266 @@ const fade = {
   transition: { duration: 0.5 },
 };
 
-// ---------- 1. Hero: who it's for, outcome, CTA, broad community testimonial, featured-at logos ----------
-
-function Hero() {
-  const reduceMotion = useReducedMotion();
-  return (
-    <section className="bg-slate-50 px-3 pt-3 pb-6 sm:px-4 sm:pt-4">
-      <DarkCard className="mx-auto max-w-screen-2xl">
-        <style>{`@keyframes hero-sheen { 0% { background-position: 0% center; } 100% { background-position: 100% center; } }`}</style>
-        <div className="px-6 pt-10 pb-10 sm:px-10 sm:pt-14 lg:px-16 lg:pt-16">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <motion.p
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-blue-200 sm:text-sm"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-amber-400" aria-hidden="true" />
-                For CRE brokers, investors, asset managers and operators
-              </motion.p>
-              <motion.h1
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                className="mt-6 text-4xl font-black leading-[1.07] tracking-tight sm:text-5xl lg:text-[3.6rem]"
-              >
-                <span className="relative inline-block text-blue-400">
-                  Save time
-                  <svg aria-hidden="true" viewBox="0 0 120 12" preserveAspectRatio="none" className="absolute -bottom-1.5 left-0 h-2.5 w-full sm:-bottom-2 sm:h-3">
-                    <motion.path
-                      d="M3 9 C 30 3, 70 2, 117 6"
-                      fill="none"
-                      stroke="url(#membership-underline)"
-                      strokeWidth="4"
-                      strokeLinecap="round"
-                      initial={{ pathLength: reduceMotion ? 1 : 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 0.9, delay: 0.7, ease: "easeInOut" }}
-                    />
-                    <defs>
-                      <linearGradient id="membership-underline" x1="0" x2="1" y1="0" y2="0">
-                        <stop offset="0%" stopColor="#3b82f6" />
-                        <stop offset="100%" stopColor="#a855f7" />
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                </span>{" "}
-                and{" "}
-                <span
-                  className="bg-clip-text text-transparent animate-[hero-sheen_4s_ease-in-out_infinite_alternate] motion-reduce:animate-none"
-                  style={{ backgroundImage: "linear-gradient(90deg, #a855f7, #ec4899, #f97316, #ec4899, #a855f7)", backgroundSize: "300% auto" }}
-                >
-                  win more deals
-                </span>{" "}
-                in commercial real estate with AI
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl"
-              >
-                CRE AI Studio is the community for commercial real estate professionals who want to save time, win more
-                deals, execute work, and accomplish their goals with AI.
-              </motion.p>
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6"
-              >
-                <CtaButton />
-                <div className="text-sm text-slate-400">
-                  <p className="font-semibold text-slate-200">Join hundreds of CRE professionals</p>
-                  <p>7 days free, then $100/month. Cancel anytime.</p>
-                </div>
-              </motion.div>
-            </div>
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.35 }}
-              className="lg:col-span-5"
-            >
-              <StoryCard
-                dark
-                quote="CRE Studio is the best resource I have found for real estate professionals who want to bring AI into their business. Topher and Jonathan show you live what works, where it works, and when it doesn't. No slop about automating your business overnight. Real use cases, real examples, in real time."
-                name="Zev Nagel"
-                role="Qemach Capital; Former COO, Decron Properties"
-                image={PEOPLE.zev}
-              />
-            </motion.div>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="mt-14 border-t border-white/10 pt-8"
-          >
-            <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-slate-400">Featured at</p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 sm:gap-x-16">
-              {LOGOS.map((l) => (
-                <img key={l.name} src={l.src} alt={l.name} className={`${l.h} w-auto opacity-70 transition-opacity hover:opacity-100`} />
-              ))}
-            </div>
-            <p className="mt-6 text-center text-sm text-slate-400">
-              Also on Multifamily Media, Social Surge with Mo Regalado and CRE Daily
-            </p>
-          </motion.div>
-        </div>
-      </DarkCard>
-    </section>
-  );
-}
-
-// ---------- 2. Photo testimonial carousel, straight under the hero ----------
+// ---------- Testimonials (verbatim from testimonials.md and the homepage; `pull` is the bold line) ----------
 
 const CAROUSEL = [
   {
-    quote:
-      "Since joining the platform, I'm reclaiming hours every single week. What once took me hours to compile and format now gets done in a fraction of the time using the step-by-step workflows and automation templates CREai is providing.",
+    pull: "The monthly cost is an absolute no-brainer for anyone trying to improve.",
+    rest: "That could be as an individual or a company, crazy value.",
+    name: "Matt Cooper, CCIM",
+    role: "Principal Broker, Stride Commercial",
+    image: P("matt"),
+  },
+  {
+    pull: "If you have not signed up for this course and you work in commercial real estate, you should!",
+    rest: "So far, I've learned how to create custom GPT's for our Coldwell Banker Commercial Atlantic company marketing and brand consistency.",
+    name: "Sarra Hochberg",
+    role: "Marketing Manager, Coldwell Banker Commercial Atlantic",
+    image: P("sarra"),
+  },
+  {
+    pull: "CRE Studio is the best resource I have found for real estate professionals who want to bring AI into their business.",
+    rest: "Topher and Jonathan show you live what works, where it works, and when it doesn't. No slop about automating your business overnight.",
+    name: "Zev Nagel",
+    role: "Qemach Capital; Former COO, Decron Properties",
+    image: P("zev"),
+  },
+  {
+    pull: "Since joining the platform, I'm reclaiming hours every single week.",
+    rest: "What once took me hours to compile and format now gets done in a fraction of the time.",
     name: "Daniel Levison",
     role: "CEO, CRE Holdings USA",
-    image: PEOPLE.daniel,
+    image: P("daniel"),
   },
   {
-    quote: "I ran your Prospecting Pipeline Claude skill against one I built myself. Yours was much better!",
-    name: "Sam Harrell",
-    role: "Industrial Broker",
-    image: PEOPLE.sam,
+    pull: "GREAT session.",
+    rest: "So excited to bring this use to my team!",
+    name: "Lauren OBreza",
+    role: "Marketing and Operations Coordinator, Foresite CRE",
+    image: P("lauren"),
   },
   {
-    quote:
-      "The results speak for themselves. A junior team member left earlier this year, yet my team's output, including my own, has only increased.",
+    pull: "This group is VASTLY underpriced for the value you are all bringing.",
+    rest: "I have spent thousands of dollars on AI classes over the past three years.",
+    name: "Ben Nolte",
+    role: "Senior Advisor, NAI SunVista",
+    image: P("ben"),
+  },
+  {
+    pull: "A junior team member left earlier this year, yet my team's output, including my own, has only increased.",
+    rest: "For the first half of the year, I used Claude at a basic level. Since completing the Cohort, I'm a power user.",
     name: "Jack Holuba",
     role: "Private Family Office CRE Platform Executive",
-    image: PEOPLE.jack,
+    image: P("jack"),
   },
   {
-    quote:
-      "CRE AI Studio is great for people in the CRE space of all different levels. It has tutorials, skills, and even a community board. One of the biggest wins for me personally is that they are testing several different platforms for use cases, which saves me a lot of time when I am considering my tech stack. I would highly recommend.",
+    pull: "Easily one of the most practical AI resources in CRE.",
+    rest: "Instead of abstract AI talk, it delivers real, industry-specific workflows that actually work in production.",
+    name: "Isaac Herrera",
+    role: "CEO, Cobroker.AI",
+    image: P("isaac"),
+  },
+  {
+    pull: "Yours was much better!",
+    rest: "I ran your Prospecting Pipeline Claude skill against one I built myself.",
+    name: "Sam Harrell",
+    role: "Industrial Broker",
+    image: P("sam"),
+  },
+  {
+    pull: "It has really enhanced my business.",
+    rest: "Incredible mastermind group. This is the place to come.",
+    name: "Shawn Johanson",
+    role: "Owner, Sona Investments",
+    image: P("shawn"),
+  },
+  {
+    pull: "They're the ones to learn from.",
+    rest: "CRE AI Studio is on the cutting edge of teaching CRE groups how to actually save time with AI in their business, not just talk about it.",
+    name: "Blake Haggett, CCIM",
+    role: "Founder & Managing Broker, KZB Commercial Real Estate",
+    image: P("blake"),
+  },
+  {
+    pull: "They are testing several different platforms for use cases, which saves me a lot of time.",
+    rest: "CRE AI Studio is great for people in the CRE space of all different levels. I would highly recommend.",
     name: "Milo Spector",
     role: "Pathway Capital Group",
-    image: PEOPLE.milo,
-  },
-  {
-    quote:
-      "I came into the cohort using Claude like a search engine. I left building custom reports that show my clients where their portfolios are leaking performance. Just as valuable is the network of CRE professionals I've met who are leaning into AI the same way.",
-    name: "Tricia Walthorn",
-    role: "Founder, OnwardCRE",
+    image: P("milo"),
   },
 ];
 
-function Carousel() {
-  const track = useRef(null);
-  const scroll = (dir) => track.current?.scrollBy({ left: dir * Math.min(track.current.clientWidth * 0.85, 620), behavior: "smooth" });
+function CarouselCard({ t }) {
   return (
-    <section className="bg-slate-50 pt-10 pb-16 lg:pt-14 lg:pb-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <Eyebrow>From the community</Eyebrow>
-            <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">Kind words from members</h2>
-          </div>
-          <div className="hidden gap-2 sm:flex">
-            {[-1, 1].map((d) => (
-              <button
-                key={d}
-                type="button"
-                onClick={() => scroll(d)}
-                aria-label={d < 0 ? "Previous testimonials" : "Next testimonials"}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-600"
-              >
-                {d < 0 ? <ChevronLeft className="h-5 w-5" /> : <ChevronRight className="h-5 w-5" />}
-              </button>
-            ))}
-          </div>
-        </div>
+    <figure className="flex h-full w-[84vw] flex-none gap-4 rounded-3xl border border-white/10 bg-white/[0.06] p-4 sm:w-[540px] sm:gap-5 sm:p-5">
+      <img src={t.image} alt={t.name} loading="lazy" className="h-24 w-24 flex-none rounded-2xl object-cover sm:h-40 sm:w-40" />
+      <div className="flex min-w-0 flex-col">
+        <Stars />
+        <blockquote className="mt-3">
+          <p className="text-base font-bold leading-snug text-white sm:text-lg">"{t.pull}</p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-300">{t.rest}"</p>
+        </blockquote>
+        <figcaption className="mt-auto pt-4 text-xs">
+          <span className="font-bold uppercase tracking-wider text-white">{t.name}</span>
+          <span className="block text-slate-400">{t.role}</span>
+        </figcaption>
       </div>
-      <div
-        ref={track}
-        className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-4 pb-4 sm:px-6 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {CAROUSEL.map((t) => (
-          <div key={t.name} className="w-[86vw] flex-none snap-start sm:w-[540px]">
-            <StoryCard {...t} className="bg-white" />
-          </div>
-        ))}
-      </div>
-      <div className="mx-auto mt-4 max-w-7xl space-y-2 px-4 sm:px-6 lg:px-8">
-        <DraftNote>
-          Milo's written quote is from Topher's 11/27 note to self and is not in his video; confirm where it came from.
-          No photo for Tricia Walthorn yet (initials shown).
-        </DraftNote>
-      </div>
-    </section>
+    </figure>
   );
 }
 
-// ---------- 3. Member video ----------
+// Flowing carousel, as on Tom's page: scrolls on its own, pauses on hover, stops for reduced motion.
+function FlowingCarousel() {
+  const group = (hidden) => (
+    <div className="flex flex-none items-stretch gap-5 pr-5" aria-hidden={hidden || undefined}>
+      {CAROUSEL.map((t) => (
+        <CarouselCard key={t.name} t={t} />
+      ))}
+    </div>
+  );
+  return (
+    <div className="relative mt-14 overflow-hidden motion-reduce:overflow-x-auto">
+      <style>{`
+        @keyframes lp-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .lp-track { animation: lp-marquee 110s linear infinite; }
+        .lp-track:hover { animation-play-state: paused; }
+        @media (prefers-reduced-motion: reduce) { .lp-track { animation: none; } .lp-track > div:last-child { display: none; } }
+      `}</style>
+      <div className="lp-track flex w-max">
+        {group(false)}
+        {group(true)}
+      </div>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-slate-950 sm:w-24" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-slate-950 sm:w-24" />
+    </div>
+  );
+}
 
-const STRIP = [PEOPLE.daniel, PEOPLE.sam, PEOPLE.matt, PEOPLE.mark, PEOPLE.zev, PEOPLE.jack, PEOPLE.milo];
-
-// Each line is quoted word for word from the video; t = second it starts in the cut (from the build cutlog).
-
-const SPEAKERS = [
-  {
-    key: "shawn",
-    name: "Shawn Johanson",
-    role: "Owner, Sona Investments",
-    image: PEOPLE.shawn,
-    lines: [
-      { t: 0, text: "It has really enhanced my business." },
-      { t: 16.37, text: "Incredible mastermind group." },
-      { t: 33.32, text: "This is the place to come." },
-    ],
-  },
-  {
-    key: "matt",
-    name: "Matt Cooper, CCIM",
-    role: "Principal Broker, Stride Commercial",
-    image: PEOPLE.matt,
-    lines: [
-      { t: 2.62, text: "They've helped us build something that I think is pretty unique." },
-      { t: 7.82, text: "I talked to Topher and Jonathan on a few different occasions and give them a lot of credit in terms of where we are now, eight months into the business." },
-      { t: 29.77, text: "If you are considering joining the Studio, you're welcome to give me a shout." },
-    ],
-  },
-  {
-    key: "milo",
-    name: "Milo Spector",
-    role: "Pathway Capital Group",
-    image: PEOPLE.milo,
-    lines: [
-      { t: 6.56, text: "There's a big community in there." },
-      { t: 19.1, text: "Whenever we have questions about something that may be a little bit more niche, or want to get an actual broker's opinion on something, and that's also another really good resource for it." },
-    ],
-  },
-];
-const BEATS = SPEAKERS.flatMap((s) => s.lines.map((l) => ({ ...l, speaker: s.key }))).sort((a, b) => a.t - b.t);
-const END_CARD = 36.22;
+const STRIP = ["daniel", "matt", "sarra", "mark", "lauren", "zev", "jack"].map(P);
 
 function MemberVideo() {
   const ref = useRef(null);
   const [started, setStarted] = useState(false);
-  const [now, setNow] = useState(0);
-  const active = !started || now >= END_CARD ? null : [...BEATS].reverse().find((b) => now >= b.t - 0.05);
-
-  const play = (t) => {
-    const v = ref.current;
-    if (!v) return;
-    if (typeof t === "number") v.currentTime = t > 0 ? t + 0.1 : 0; // +0.1 s so the first frame is the speaker, not the previous cut
+  const play = () => {
     setStarted(true);
-    v.play();
+    ref.current?.play();
   };
-
   return (
-    <section className="bg-white px-3 py-16 sm:px-4 lg:py-24">
-      <div className="mx-auto max-w-7xl px-1 sm:px-4 lg:px-6">
-        <motion.div {...fade} className="mx-auto max-w-3xl text-center">
-          <Eyebrow>Hear it from members</Eyebrow>
-          <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-5xl">
-            Three members, <Scribble>40 seconds</Scribble>
-          </h2>
-          <p className="mt-5 text-lg text-slate-600">
-            Matt, Shawn and Milo on what the Studio and its community have done for their business.
-          </p>
-        </motion.div>
+    <div className="mx-auto mt-16 max-w-5xl px-4 sm:px-6">
+      <div className="relative overflow-hidden rounded-3xl bg-black shadow-2xl shadow-black/50 ring-1 ring-white/10">
+        <video
+          ref={ref}
+          src={VIDEO.src}
+          poster={VIDEO.poster}
+          controls={started}
+          playsInline
+          preload="metadata"
+          onPlay={() => setStarted(true)}
+          className="aspect-video w-full"
+        >
+          Your browser does not play this video.
+        </video>
+        {!started && (
+          <button
+            type="button"
+            onClick={play}
+            aria-label="Play the member video"
+            className="group absolute inset-0 flex items-center justify-center bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"
+          >
+            <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white/95 shadow-2xl transition-transform duration-300 group-hover:scale-110 sm:h-24 sm:w-24">
+              <Play className="ml-1 h-8 w-8 fill-blue-600 text-blue-600 sm:h-10 sm:w-10" />
+            </span>
+          </button>
+        )}
+      </div>
+      <div className="mx-auto -mt-6 flex w-fit items-center gap-3 rounded-full bg-slate-900/95 py-2 pl-2 pr-5 shadow-xl ring-1 ring-white/10 backdrop-blur">
+        <div className="flex -space-x-2.5">
+          {STRIP.map((src) => (
+            <img key={src} src={src} alt="" className="h-9 w-9 rounded-full border-2 border-slate-900 object-cover" />
+          ))}
+        </div>
+        <p className="text-sm leading-tight text-slate-200">
+          <span className="font-bold text-white">Hundreds of CRE pros</span>
+          <span className="hidden sm:inline"> putting AI to work in their business</span>
+        </p>
+      </div>
+      <div className="mt-6">
+        <DraftNote dark>
+          Member video v6 (40 s, Matt, Shawn, Milo) holds this spot until the new recording. Matt says "give me a shout" in it;
+          confirm he is fine with that on a public page.
+        </DraftNote>
+      </div>
+    </div>
+  );
+}
 
-        <motion.div {...fade} className="mt-12">
-          <DarkCard>
-            <div className="p-4 sm:p-6 lg:p-10">
-              <div className="mx-auto max-w-5xl">
-                <div className="relative overflow-hidden rounded-2xl bg-black shadow-2xl shadow-black/40 ring-1 ring-white/10">
-                  <video
-                    ref={ref}
-                    src={VIDEO.src}
-                    poster={VIDEO.poster}
-                    controls={started}
-                    playsInline
-                    preload="metadata"
-                    onPlay={() => setStarted(true)}
-                    onTimeUpdate={(e) => setNow(e.currentTarget.currentTime)}
-                    className="aspect-video w-full"
-                  >
-                    Your browser does not play this video.
-                  </video>
-                  {!started && (
-                    <button
-                      type="button"
-                      onClick={() => play(0)}
-                      aria-label="Play the member video"
-                      className="group absolute inset-0 flex items-center justify-center bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"
-                    >
-                      <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white/95 shadow-2xl transition-transform duration-300 group-hover:scale-110 sm:h-24 sm:w-24">
-                        <span className="absolute inset-0 animate-ping rounded-full bg-white/30 motion-reduce:animate-none" aria-hidden="true" />
-                        <Play className="ml-1 h-8 w-8 fill-blue-600 text-blue-600 sm:h-10 sm:w-10" />
-                      </span>
-                      <span className="absolute bottom-4 left-4 rounded-full bg-slate-950/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur sm:bottom-6 sm:left-6 sm:text-sm">
-                        0:40 &middot; sound on
-                      </span>
-                    </button>
-                  )}
-                </div>
-              </div>
+// ---------- 1. Hero band: full width, no box. Headline, one line, one CTA, Featured in, carousel, video ----------
 
-              <div className="mt-8 lg:mt-10">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="text-xs font-bold uppercase tracking-[0.25em] text-blue-300">In their words</p>
-                  <p className="text-sm text-slate-400">Tap a line to jump to it.</p>
-                </div>
-                <div className="mt-4 grid gap-4 md:grid-cols-3">
-                  {SPEAKERS.map((s) => {
-                    const speaking = active?.speaker === s.key;
-                    return (
-                      <div
-                        key={s.key}
-                        className={`rounded-2xl border p-4 transition-colors duration-300 ${
-                          speaking ? "border-amber-400/60 bg-white/10" : "border-white/10 bg-white/[0.04]"
-                        }`}
-                      >
-                        <div className="flex items-center gap-3">
-                          <img src={s.image} alt={s.name} loading="lazy" className="h-12 w-12 flex-none rounded-full object-cover ring-2 ring-white/20" />
-                          <div className="min-w-0">
-                            <p className="font-bold text-white">{s.name}</p>
-                            <p className="truncate text-sm text-slate-400">{s.role}</p>
-                          </div>
-                        </div>
-                        <ul className="mt-3 space-y-1">
-                          {s.lines.map((l) => {
-                            const on = active?.t === l.t;
-                            return (
-                              <li key={l.t}>
-                                <button
-                                  type="button"
-                                  onClick={() => play(l.t)}
-                                  className={`flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left text-sm leading-snug transition-colors ${
-                                    on ? "bg-amber-400/15 text-white" : "text-slate-300 hover:bg-white/5 hover:text-white"
-                                  }`}
-                                >
-                                  <span className={`mt-0.5 flex-none font-mono text-xs ${on ? "text-amber-300" : "text-blue-300"}`}>
-                                    {`0:${String(Math.floor(l.t)).padStart(2, "0")}`}
-                                  </span>
-                                  <span>"{l.text}"</span>
-                                </button>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </DarkCard>
-        </motion.div>
+function Hero() {
+  const reduceMotion = useReducedMotion();
+  return (
+    <section className="relative overflow-hidden rounded-b-[2.5rem] bg-slate-950 pb-20 text-white lg:rounded-b-[4rem] lg:pb-28">
+      <GlowBackdrop reduceMotion={reduceMotion} />
+      <div className="relative z-10">
+        <div className="mx-auto max-w-4xl px-6 pt-16 text-center sm:pt-20 lg:pt-24">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="text-xs font-bold uppercase tracking-[0.2em] text-blue-300 sm:text-sm"
+          >
+            For CRE brokers, investors, asset managers and operators
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="mt-5 text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
+          >
+            Save time and <Scribble>win more deals</Scribble> in commercial real estate with AI
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl"
+          >
+            CRE AI Studio is the community for commercial real estate professionals who want to save time, win more deals,
+            execute work, and accomplish their goals with AI.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="mt-9 flex flex-col items-center gap-3"
+          >
+            <CtaButton size="lg" />
+            <p className="text-sm text-slate-400">7 days free, then $100/month. Cancel anytime.</p>
+          </motion.div>
 
-        <div className="mt-10 flex flex-col items-center gap-6 sm:flex-row sm:justify-center">
-          <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left">
-            <div className="flex -space-x-3">
-              {STRIP.map((src) => (
-                <img key={src} src={src} alt="" className="h-11 w-11 rounded-full border-2 border-white object-cover shadow" />
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.45 }}
+            className="mx-auto mt-12 w-fit rounded-2xl border border-white/10 px-8 pb-5 pt-3 sm:px-12"
+          >
+            <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-slate-500">Featured in</p>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 sm:gap-x-14">
+              {LOGOS.map((l) => (
+                <img key={l.name} src={l.src} alt={l.name} title={l.name} className={`${l.h} w-auto opacity-75`} />
               ))}
             </div>
-            <p className="text-slate-600">
-              <span className="font-bold text-slate-900">Join hundreds of CRE professionals</span>
-              <br className="hidden sm:block" /> putting AI to work
-            </p>
-          </div>
-          <CtaButton />
+          </motion.div>
         </div>
-        <div className="mt-8">
-          <DraftNote>
-            v6 (40 s): eight beats from Matt Cooper, Milo Spector and Shawn Johanson, recut from a Fable review. Matt says
-            "give me a shout"; confirm he is fine with that running on a public page. Shawn identified from his Circle
-            photo; confirm.
-          </DraftNote>
-        </div>
+
+        <FlowingCarousel />
+        <MemberVideo />
       </div>
     </section>
   );
 }
 
-// ---------- 4. Feature cards (what you get) ----------
+// ---------- 2. Feature cards (what you get) ----------
 
 const FEATURES = [
   { icon: GraduationCap, title: "Use-Case Tutorials", body: "Step-by-step video lessons built around real CRE tasks. New lessons every week." },
@@ -616,21 +409,15 @@ const FEATURES = [
 
 function Features() {
   return (
-    <section className="bg-slate-50 py-16 lg:py-24">
+    <section className="bg-white py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <motion.div {...fade} className="mx-auto max-w-3xl text-center">
-          <Eyebrow>What's included</Eyebrow>
-          <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-5xl">
-            Everything you need to <Scribble>put AI to work</Scribble>
-          </h2>
-        </motion.div>
-        <div className="mt-14 grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2">
           {FEATURES.map(({ icon: Icon, title, body }, i) => (
             <motion.div
               key={title}
               {...fade}
               transition={{ duration: 0.45, delay: (i % 2) * 0.08 }}
-              className="flex items-start gap-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-lg sm:p-7"
+              className="flex items-start gap-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7"
             >
               <div className="flex h-14 w-14 flex-none items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 text-white shadow-md shadow-blue-500/30">
                 <Icon className="h-7 w-7" />
@@ -642,49 +429,56 @@ function Features() {
             </motion.div>
           ))}
         </div>
-        <div className="mt-12 text-center">
-          <CtaButton />
-        </div>
       </div>
     </section>
   );
 }
 
-// ---------- 5. The problem, told as a story ----------
+// ---------- 3. The problem, told as a story (text only, as on Tom's page) ----------
 
 function Pain() {
   return (
-    <section className="bg-white py-16 lg:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <motion.h2 {...fade} className="mx-auto max-w-4xl text-center text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl">
+    <section className="bg-slate-50 py-16 lg:py-28">
+      <div className="mx-auto max-w-3xl px-6">
+        <motion.h2 {...fade} className="text-center text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl">
           Figuring out AI on your own is <Scribble>harder</Scribble> than it looks
         </motion.h2>
-        <div className="mt-14 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <motion.div {...fade} className="overflow-hidden rounded-[2rem] bg-[#EEF0F8] ring-1 ring-blue-100">
-            <img src={SHOTS.pain} alt="A CRE professional overwhelmed by chat windows, documents and new tools" className="w-full" loading="lazy" />
-          </motion.div>
-          <motion.div {...fade} className="space-y-5 text-lg leading-relaxed text-slate-700">
-            <p>
-              You know <strong className="text-slate-900">AI is changing how CRE work gets done</strong>, and you feel behind.
-            </p>
-            <p>
-              You use ChatGPT or Claude like a search engine and <strong className="text-slate-900">get generic answers back</strong>.
-              New tools ship every week, and you don't have time to test them all to find the ones worth using.
-            </p>
-            <p>
-              Generic AI courses <strong className="text-slate-900">don't know what an OM, a rent roll or a BOV is</strong>. And when
-              you get stuck, <strong className="text-slate-900">there's no one in your corner</strong> who knows both AI and your
-              business.
-            </p>
-            <p className="text-xl font-bold text-slate-900">That's why we built CRE AI Studio.</p>
-          </motion.div>
-        </div>
+        <motion.div {...fade} className="mt-12 space-y-6 text-lg leading-relaxed text-slate-700 sm:text-xl">
+          <p>
+            You know <strong className="text-slate-900">AI is changing how CRE work gets done</strong>, and you feel behind.
+          </p>
+          <p>
+            You use ChatGPT or Claude like a search engine and <strong className="text-slate-900">get generic answers back</strong>.
+            New tools ship every week, and you don't have time to test them all to find the ones worth using.
+          </p>
+          <p>
+            Generic AI courses <strong className="text-slate-900">don't know what an OM, a rent roll or a BOV is</strong>. And when you
+            get stuck, <strong className="text-slate-900">there's no one in your corner</strong> who knows both AI and your business.
+          </p>
+          <p className="text-xl font-bold text-slate-900 sm:text-2xl">That's why we built CRE AI Studio.</p>
+        </motion.div>
       </div>
     </section>
   );
 }
 
-// ---------- 6. Everything you get inside (stacked, full width) ----------
+// ---------- 4. An AI community built for CRE: everything you get inside ----------
+
+function StoryCard({ quote, name, role, image }) {
+  return (
+    <figure className="flex flex-col gap-5 rounded-3xl border border-blue-100 bg-white p-5 sm:flex-row sm:p-6">
+      <img src={image} alt={name} loading="lazy" className="h-24 w-24 flex-none rounded-2xl object-cover sm:h-28 sm:w-28" />
+      <div className="flex flex-col">
+        <Stars />
+        <blockquote className="mt-3 text-base leading-relaxed text-slate-800 sm:text-[1.05rem]">"{quote}"</blockquote>
+        <figcaption className="mt-auto pt-4">
+          <p className="font-bold text-slate-900">{name}</p>
+          <p className="text-sm text-slate-500">{role}</p>
+        </figcaption>
+      </div>
+    </figure>
+  );
+}
 
 const INSIDE = [
   {
@@ -737,7 +531,7 @@ const INSIDE = [
       quote: "I've been building my own brokerage, and I owe them a ton of credit for the guidance they've provided.",
       name: "Matt Cooper, CCIM",
       role: "Principal Broker, Stride Commercial",
-      image: PEOPLE.matt,
+      image: P("matt"),
     },
   },
   {
@@ -756,7 +550,7 @@ const INSIDE = [
         "With the Cohort's direction, we've built our own Claude skills for scoring sites, screening deals, sourcing off-market properties and drafting LOIs, so work that used to take me days of grinding now comes back in a fraction of the time and in our format.",
       name: "Mark Robinson, CCIM",
       role: "Principal, PrimeSite",
-      image: PEOPLE.mark,
+      image: P("mark"),
     },
   },
 ];
@@ -771,8 +565,8 @@ function InsideRow({ item, flip }) {
         {item.founders && (
           <div className="absolute -bottom-6 left-6 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl ring-1 ring-slate-100">
             <div className="flex flex-none -space-x-3">
-              <img src={PEOPLE.topher} alt="Topher Stephenson" className="h-14 w-14 rounded-full border-2 border-white object-cover" />
-              <img src={PEOPLE.jonathan} alt="Jonathan Buckelew" className="h-14 w-14 rounded-full border-2 border-white object-cover" />
+              <img src={P("topher")} alt="Topher Stephenson" className="h-14 w-14 rounded-full border-2 border-white object-cover" />
+              <img src={P("jonathan")} alt="Jonathan Buckelew" className="h-14 w-14 rounded-full border-2 border-white object-cover" />
             </div>
             <p className="text-sm font-bold leading-tight text-slate-900">
               Topher and Jonathan
@@ -807,7 +601,7 @@ function InsideRow({ item, flip }) {
       </div>
       {item.testimonial && (
         <div className="lg:order-3 lg:col-span-2 lg:mx-auto lg:max-w-4xl lg:pt-4">
-          <StoryCard {...item.testimonial} className="bg-white" />
+          <StoryCard {...item.testimonial} />
         </div>
       )}
     </motion.div>
@@ -816,16 +610,16 @@ function InsideRow({ item, flip }) {
 
 function Inside() {
   return (
-    <section id="inside" className="bg-white px-3 pb-16 sm:px-4 lg:pb-24">
-      <div className="mx-auto max-w-3xl px-4 pt-4 text-center">
+    <section id="inside" className="bg-white pb-16 pt-16 lg:pb-24 lg:pt-24">
+      <div className="mx-auto max-w-3xl px-6 text-center">
         <motion.div {...fade}>
-          <Eyebrow>The fix</Eyebrow>
+          <Eyebrow>CRE AI Studio</Eyebrow>
           <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-5xl">
-            A community built only for <Scribble>commercial real estate</Scribble>
+            An AI community built for <Scribble>commercial real estate</Scribble>
           </h2>
-          <p className="mt-6 text-lg leading-relaxed text-slate-600">
-            CRE AI Studio is run by commercial real estate professionals who use these tools on real work. We teach what
-            works, show you what doesn't, and help you apply it to your own deals.
+          <p className="mt-7 text-lg leading-relaxed text-slate-600">
+            CRE AI Studio is run by commercial real estate professionals who use these tools on real work. We teach what works,
+            show you what doesn't, and help you apply it to your own deals.
           </p>
           <p className="mt-4 text-lg leading-relaxed text-slate-600">
             Every lesson, skill and live session starts from a CRE task: screening OMs, cleaning rent rolls, underwriting,
@@ -833,7 +627,7 @@ function Inside() {
           </p>
         </motion.div>
       </div>
-      <div className="mx-auto mt-14 max-w-screen-2xl rounded-[2rem] bg-gradient-to-b from-blue-50 to-indigo-50/60 px-5 py-14 sm:px-10 lg:rounded-[3rem] lg:px-16 lg:py-20">
+      <div className="mx-3 mt-14 rounded-[2rem] bg-gradient-to-b from-blue-50 to-indigo-50/60 px-5 py-14 sm:mx-4 sm:px-10 lg:rounded-[3rem] lg:px-16 lg:py-20">
         <p className="text-center text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">Everything you get inside:</p>
         <div className="mx-auto mt-14 max-w-6xl space-y-20 lg:space-y-28">
           {INSIDE.map((item, i) => (
@@ -848,24 +642,106 @@ function Inside() {
   );
 }
 
-// ---------- 7. Founders ----------
+// ---------- 5. One big quote (Tom puts a single strong endorsement here) ----------
+
+function BigQuote() {
+  return (
+    <section className="bg-white pb-16 lg:pb-24">
+      <motion.figure {...fade} className="mx-auto max-w-4xl px-6 text-center">
+        <Stars className="justify-center" />
+        <blockquote className="mt-6 text-2xl font-bold leading-snug tracking-tight text-slate-900 sm:text-3xl">
+          "The CRE AI Studio team came in and trained over 50 of our brokers on Microsoft Co-Pilot in a single session. I'm also
+          personally a member of the CRE AI Studio and can't recommend it enough."
+        </blockquote>
+        <figcaption className="mt-8 flex items-center justify-center gap-4 text-left">
+          <img src={P("angelo")} alt="Angelo Pavanello" className="h-16 w-16 rounded-2xl object-cover" />
+          <div>
+            <p className="font-bold text-slate-900">Angelo Pavanello</p>
+            <p className="text-sm text-slate-500">Vice President, CBRE Canada</p>
+          </div>
+        </figcaption>
+      </motion.figure>
+    </section>
+  );
+}
+
+// ---------- 6. Is this for you? ----------
+
+const FIT_YES = [
+  "You work in commercial real estate: brokerage, investment, asset management, development or property management.",
+  "You know AI can save you hours, but you're not sure where to start.",
+  "You've tried ChatGPT or Claude and gotten generic answers back.",
+  "You'd rather learn from CRE pros using these tools on real deals than from a generic AI course.",
+  "You want somewhere to bring your questions and get a real answer.",
+];
+const FIT_ANYWAY = [
+  "You've never used AI beyond a chat box. Start with the beginner lessons and your 1:1 call.",
+  "You already use AI every day. New skills and lessons land every week.",
+  "You're not technical. Every lesson starts from a CRE task, not the tech.",
+  "You use ChatGPT, Gemini or Copilot instead of Claude. We cover all four.",
+];
+
+function FitCheck() {
+  return (
+    <section className="bg-slate-50 py-16 lg:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <motion.h2 {...fade} className="text-center text-3xl font-black tracking-tight text-slate-900 sm:text-5xl">
+          Is this <Scribble>for you?</Scribble>
+        </motion.h2>
+        <div className="mt-14 grid gap-6 md:grid-cols-2">
+          {[
+            { title: "Yes, if:", items: FIT_YES },
+            { title: "It doesn't matter if:", items: FIT_ANYWAY },
+          ].map((col) => (
+            <motion.div key={col.title} {...fade} className="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200 sm:p-9">
+              <h3 className="text-2xl font-black text-slate-900">{col.title}</h3>
+              <ul className="mt-6 space-y-4">
+                {col.items.map((t) => (
+                  <li key={t} className="flex gap-3 text-lg leading-relaxed text-slate-700">
+                    <span className="mt-1 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-blue-600 text-white">
+                      <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                    </span>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+        </div>
+        <div className="mt-12 text-center">
+          <CtaButton />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ---------- 7. Founders, with background bullets (from the proposal deck configs) ----------
 
 const FOUNDERS = [
   {
     name: "Topher Stephenson",
-    image: PEOPLE.topher,
-    bio: "11+ years applying tech in CRE across marketing, leasing and brokerage management. Former Managing Director of The Boulos Company. Keynote speaker at the CREDA Annual Conference, RE/MAX Commercial Global Symposium, CORFAC International Summit and SVN International.",
+    image: P("topher"),
+    bullets: [
+      "11+ years applying tech in CRE across marketing, leasing and brokerage management",
+      "Former Managing Director of The Boulos Company",
+      "Keynote speaker at the CREDA Annual Conference, RE/MAX Commercial Global Symposium, CORFAC International Summit and SVN International",
+    ],
   },
   {
     name: "Jonathan Buckelew",
-    image: PEOPLE.jonathan,
-    bio: "10+ years in real estate private equity and multifamily asset management.",
+    image: P("jonathan"),
+    bullets: [
+      "11+ years in real estate private equity and multifamily asset management",
+      "Industry leader in AI applications for asset management",
+      "AI contributor for CRE Daily",
+    ],
   },
 ];
 
 function Founders() {
   return (
-    <section className="bg-slate-50 py-16 lg:py-24">
+    <section className="bg-white py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div {...fade} className="mx-auto max-w-3xl text-center">
           <Eyebrow>Who you'll learn from</Eyebrow>
@@ -873,27 +749,41 @@ function Founders() {
             Hey, we're <Scribble>Topher and Jonathan</Scribble>
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-slate-600">
-            We live in your world, marketing properties, pushing deals across the finish line, managing portfolios. We'll
-            teach you to streamline your CRE workflows using the same tools we're using in the field every single day.
+            We live in your world, marketing properties, pushing deals across the finish line, managing portfolios. We'll teach
+            you to streamline your CRE workflows using the same tools we're using in the field every single day.
           </p>
         </motion.div>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {FOUNDERS.map((f) => (
-            <motion.div key={f.name} {...fade} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-              <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-blue-100 to-purple-100">
-                <img src={f.image} alt={f.name} loading="lazy" className="h-full w-full object-cover object-top" />
+            <motion.div key={f.name} {...fade} className="rounded-3xl border border-slate-200 bg-slate-50/60 p-6 sm:p-8">
+              <div className="flex items-center gap-5">
+                <img src={f.image} alt={f.name} loading="lazy" className="h-24 w-24 flex-none rounded-2xl object-cover sm:h-28 sm:w-28" />
+                <div>
+                  <h3 className="text-2xl font-black text-slate-900">{f.name}</h3>
+                  <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">Co-founder</p>
+                </div>
               </div>
-              <div className="p-6 sm:p-7">
-                <h3 className="text-2xl font-black text-slate-900">{f.name}</h3>
-                <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">Co-founder</p>
-                <p className="mt-3 leading-relaxed text-slate-600">{f.bio}</p>
-              </div>
+              <ul className="mt-6 space-y-3">
+                {f.bullets.map((b) => (
+                  <li key={b} className="flex gap-3 leading-relaxed text-slate-700">
+                    <span className="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-blue-600 text-white">
+                      <Check className="h-3 w-3" strokeWidth={3} />
+                    </span>
+                    {b}
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           ))}
         </div>
+        <motion.p {...fade} className="mx-auto mt-8 max-w-3xl text-center text-lg text-slate-700">
+          Together they've trained brokerage teams at <strong className="text-slate-900">CBRE Canada, KLNB and The Stubblebine Company</strong>,
+          and they answer member questions in the Studio themselves.
+        </motion.p>
         <div className="mt-6">
           <DraftNote>
-            Jonathan's bio is from the homepage founder card and the consulting reference. Jonathan to confirm or extend.
+            Bullets are the founder bullets from the proposal decks (klnb.js and the other configs) plus Topher's speaking bio.
+            Jonathan to confirm his.
           </DraftNote>
         </div>
       </div>
@@ -901,7 +791,91 @@ function Founders() {
   );
 }
 
-// ---------- 8. FAQ (heading left, accordion cards right) ----------
+// ---------- 8. Testimonial wall, right before pricing (as on Tom's page) ----------
+
+const WALL = [
+  {
+    quote:
+      "Using what I learned, I built a bespoke investor portal for a family office client in a few hours. They needed one place to aggregate distribution information and track performance across multiple managers. Now they have a clear visual picture of manager and deal performance, something that would have taken an analyst weeks to put together.",
+    name: "Zev Nagel",
+    role: "Qemach Capital; Former COO, Decron Properties",
+    image: P("zev"),
+  },
+  {
+    quote:
+      "CREAI Studio is the real deal, it actually delivers what it promises. As a one man team doing development, buying existing industrial property and brokerage focused on industrial across the Southeast, my days are consumed by market analysis, financial modeling, investor presentations, and lease reviews. Since joining the platform, I'm reclaiming hours every single week.",
+    name: "Daniel Levison",
+    role: "CEO, CRE Holdings USA",
+    image: P("daniel"),
+  },
+  {
+    quote:
+      "I came into the cohort using Claude like a search engine. I left building custom reports that show my clients where their portfolios are leaking performance. Just as valuable is the network of CRE professionals I've met who are leaning into AI the same way.",
+    name: "Tricia Walthorn",
+    role: "Founder, OnwardCRE",
+  },
+  {
+    quote:
+      "Month 1 complete of the CRE AI Studio! So far, I've learned how to create custom GPT's for our Coldwell Banker Commercial Atlantic company marketing and brand consistency & building custom prompts for those GPT's. If you have not signed up for this course and you work in commercial real estate, you should!",
+    name: "Sarra Hochberg",
+    role: "Marketing Manager, Coldwell Banker Commercial Atlantic",
+    image: P("sarra"),
+  },
+  {
+    quote:
+      "CRE AI Studio cuts through the noise. Instead of abstract AI talk, it delivers real, industry-specific workflows that actually work in production. As a proptech founder, this helped me sharpen our product thinking, move faster, and better understand how real estate teams are adopting AI today.",
+    name: "Isaac Herrera",
+    role: "CEO, Cobroker.AI",
+    image: P("isaac"),
+  },
+  {
+    quote:
+      "The Claude cohort was well worth the time. I came away with practical tools that I put to work in my brokerage right away. They've cut the time I spend on routine tasks and made me noticeably more productive day to day.",
+    name: "Michael Coretz",
+    role: "Commercial Real Estate Group of Tucson",
+  },
+];
+
+function Wall() {
+  return (
+    <section className="bg-slate-50 py-16 lg:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <motion.h2 {...fade} className="mx-auto max-w-3xl text-center text-3xl font-black tracking-tight text-slate-900 sm:text-5xl">
+          What members have <Scribble>built</Scribble> with it
+        </motion.h2>
+        <div className="mt-14 gap-5 md:columns-2 lg:columns-3">
+          {WALL.map((t) => (
+            <motion.figure key={t.name} {...fade} className="mb-5 break-inside-avoid rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+              <div className="flex items-center gap-3">
+                {t.image ? (
+                  <img src={t.image} alt={t.name} loading="lazy" className="h-12 w-12 flex-none rounded-xl object-cover" />
+                ) : (
+                  <div className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 font-black text-white" aria-hidden="true">
+                    {t.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}
+                  </div>
+                )}
+                <figcaption className="min-w-0">
+                  <p className="font-bold text-slate-900">{t.name}</p>
+                  <p className="text-sm text-slate-500">{t.role}</p>
+                </figcaption>
+              </div>
+              <Stars className="mt-4" />
+              <blockquote className="mt-3 leading-relaxed text-slate-700">"{t.quote}"</blockquote>
+            </motion.figure>
+          ))}
+        </div>
+        <div className="mt-4">
+          <DraftNote>
+            No photos on file for Tricia Walthorn or Michael Coretz (initials shown). Sarra's Circle email is now @zamias.net;
+            confirm her current firm before this goes live. Lauren OBreza's title (carousel) is from her Circle bio.
+          </DraftNote>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ---------- 10. FAQ ----------
 
 const FAQS = [
   {
@@ -943,18 +917,17 @@ const FAQS = [
 function Faqs() {
   const [open, setOpen] = useState(0);
   return (
-    <section className="bg-slate-100 py-16 lg:py-24">
+    <section className="bg-white py-16 lg:py-24">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-24">
-            <Eyebrow>FAQs</Eyebrow>
-            <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-5xl">
+            <h2 className="text-3xl font-black tracking-tight text-slate-900 sm:text-5xl">
               You might be <Scribble>wondering</Scribble>
             </h2>
-            <div className="mt-8 flex items-center gap-4 rounded-3xl bg-white p-5 shadow-sm">
+            <div className="mt-8 flex items-center gap-4 rounded-3xl bg-slate-50 p-5">
               <div className="flex flex-none -space-x-3">
-                <img src={PEOPLE.topher} alt="Topher Stephenson" className="h-14 w-14 rounded-full border-2 border-white object-cover" />
-                <img src={PEOPLE.jonathan} alt="Jonathan Buckelew" className="h-14 w-14 rounded-full border-2 border-white object-cover" />
+                <img src={P("topher")} alt="Topher Stephenson" className="h-14 w-14 rounded-full border-2 border-white object-cover" />
+                <img src={P("jonathan")} alt="Jonathan Buckelew" className="h-14 w-14 rounded-full border-2 border-white object-cover" />
               </div>
               <p className="text-slate-600">
                 <span className="font-bold text-slate-900">Still have a question?</span> Members get answers from the founders
@@ -967,7 +940,7 @@ function Faqs() {
           {FAQS.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.q} className="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70">
+              <div key={f.q} className="rounded-2xl bg-slate-50 ring-1 ring-slate-200/70">
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? -1 : i)}
@@ -977,7 +950,7 @@ function Faqs() {
                   <span className="text-lg font-bold text-slate-900">{f.q}</span>
                   <span
                     className={`flex h-9 w-9 flex-none items-center justify-center rounded-full transition-colors ${
-                      isOpen ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-700"
+                      isOpen ? "bg-blue-600 text-white" : "bg-white text-slate-700"
                     }`}
                   >
                     {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
@@ -993,21 +966,20 @@ function Faqs() {
   );
 }
 
-// ---------- 9. Final CTA ----------
+// ---------- 11. Final CTA: full width, no box ----------
 
 function FinalCta() {
+  const reduceMotion = useReducedMotion();
   return (
-    <section className="bg-slate-100 px-3 pb-6 sm:px-4">
-      <DarkCard className="mx-auto max-w-screen-2xl">
-        <div className="mx-auto max-w-3xl px-6 py-20 text-center lg:py-28">
-          <h2 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">
-            Put AI to work in your CRE business{" "}
-            <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-orange-300 bg-clip-text text-transparent">this week</span>
-          </h2>
-          <p className="mt-5 text-lg text-slate-300">7 days free. Then $100/month or $960/year. Cancel anytime.</p>
-          <CtaButton size="lg" className="mt-9" />
-        </div>
-      </DarkCard>
+    <section className="relative overflow-hidden rounded-t-[2.5rem] bg-slate-950 text-white lg:rounded-t-[4rem]">
+      <GlowBackdrop reduceMotion={reduceMotion} />
+      <div className="relative z-10 mx-auto max-w-3xl px-6 py-20 text-center lg:py-28">
+        <h2 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">
+          Put AI to work in your CRE business <Scribble>this week</Scribble>
+        </h2>
+        <p className="mt-6 text-lg text-slate-300">7 days free. Then $100/month or $960/year. Cancel anytime.</p>
+        <CtaButton size="lg" className="mt-9" />
+      </div>
     </section>
   );
 }
@@ -1028,18 +1000,19 @@ export default function Membership() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-white">
       <div className="bg-amber-400 px-4 py-2 text-center text-sm font-bold text-black">
         DRAFT: community-first landing page for review. Not live. Yellow boxes mark items that still need a source or a decision.
       </div>
       <Hero />
-      <Carousel />
-      <MemberVideo />
       <Features />
       <Pain />
       <Inside />
+      <BigQuote />
+      <FitCheck />
       <Founders />
-      <div className="bg-slate-50 py-16 lg:py-24">
+      <Wall />
+      <div className="bg-white py-16 lg:py-24">
         <MembershipPricing id="pricing" />
       </div>
       <Faqs />

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import { trackLeadSubmit, getLeadAttribution } from "@/lib/leadTracking";
 import { CheckCircle, Loader2 } from "lucide-react";
 
 const FORMAT_OPTIONS = [
@@ -54,7 +55,10 @@ export default function BookingForm({ scarcity, selectedFormat, formImage }) {
         format: formData.format,
         message: formData.message,
       };
-      await base44.entities.SpeakingInquiry.create(inquiry);
+      await base44.entities.SpeakingInquiry.create({ ...inquiry, ...getLeadAttribution() });
+      // Record saved — fire the lead event before the notify email, so a notify
+      // failure can never suppress it.
+      trackLeadSubmit("speaking_inquiry");
       await base44.functions.invoke("notifySpeakingInquiry", { inquiry });
       setSuccess(true);
     } catch (err) {

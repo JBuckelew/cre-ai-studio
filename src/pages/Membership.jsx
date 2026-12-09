@@ -14,6 +14,7 @@ import {
   ChevronRight,
   Plus,
   Minus,
+  Play,
 } from "lucide-react";
 import { usePageMeta, setMeta } from "@/hooks/usePageMeta";
 import MembershipPricing from "@/components/pricing/MembershipPricing";
@@ -36,8 +37,8 @@ const SHOTS = {
   pain: `${MEDIA}/35282f81325ba7293531422628c32cf7_studio-landing-pain.webp`,
 };
 const VIDEO = {
-  src: "https://media.base44.com/videos/public/68a7d83d574299e5af5ccbd3/4c14f2db4a4e4483d011a712f0f8ec08_studio-member-testimonials-v5.mp4",
-  poster: `${MEDIA}/596af32c94f67db5f05c470cec9e94af_studio-member-testimonials-v5-poster.jpg`,
+  src: "https://media.base44.com/videos/public/68a7d83d574299e5af5ccbd3/0f140a262c482fc90d677f7ccf994e66_studio-member-testimonials-v6.mp4",
+  poster: `${MEDIA}/aa3db1f153e472e750ea5f147c018412_studio-member-testimonials-v6-poster.jpg`,
 };
 const PEOPLE = {
   daniel: `${MEDIA}/63884ca7619f498f80f7b2331b4385ff_daniel-levison-creda.jpg`,
@@ -47,6 +48,7 @@ const PEOPLE = {
   zev: `${MEDIA}/1226b1e77cc7a79918e36224fdd1fde6_zev-nagel.jpg`,
   jack: `${MEDIA}/4138deafe1d12c5602bef4cd5c39d8d5_jack-holuba.jpg`,
   milo: `${MEDIA}/ae79b88ee2f04426bee88d96c8cc14c5_milo-spector.jpg`,
+  shawn: `${MEDIA}/607cd60ceddc1433aa6569a762b613bf_shawn-johanson.jpg`,
   topher: `${MEDIA}/322d838439ba3ed8783d0a7047f8b9f8_topher-stephenson-headshot.jpg`,
   jonathan: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/fc8bc390b_Jonathan-Copy.jpg",
 };
@@ -420,41 +422,176 @@ function Carousel() {
 
 const STRIP = [PEOPLE.daniel, PEOPLE.sam, PEOPLE.matt, PEOPLE.mark, PEOPLE.zev, PEOPLE.jack, PEOPLE.milo];
 
+// Each line is quoted word for word from the video; t = second it starts in the cut (from the build cutlog).
+
+const SPEAKERS = [
+  {
+    key: "shawn",
+    name: "Shawn Johanson",
+    role: "Owner, Sona Investments",
+    image: PEOPLE.shawn,
+    lines: [
+      { t: 0, text: "It has really enhanced my business." },
+      { t: 16.37, text: "Incredible mastermind group." },
+      { t: 33.32, text: "This is the place to come." },
+    ],
+  },
+  {
+    key: "matt",
+    name: "Matt Cooper, CCIM",
+    role: "Principal Broker, Stride Commercial",
+    image: PEOPLE.matt,
+    lines: [
+      { t: 2.62, text: "They've helped us build something that I think is pretty unique." },
+      { t: 7.82, text: "I talked to Topher and Jonathan on a few different occasions and give them a lot of credit in terms of where we are now, eight months into the business." },
+      { t: 29.77, text: "If you are considering joining the Studio, you're welcome to give me a shout." },
+    ],
+  },
+  {
+    key: "milo",
+    name: "Milo Spector",
+    role: "Pathway Capital Group",
+    image: PEOPLE.milo,
+    lines: [
+      { t: 6.56, text: "There's a big community in there." },
+      { t: 19.1, text: "Whenever we have questions about something that may be a little bit more niche, or want to get an actual broker's opinion on something, and that's also another really good resource for it." },
+    ],
+  },
+];
+const BEATS = SPEAKERS.flatMap((s) => s.lines.map((l) => ({ ...l, speaker: s.key }))).sort((a, b) => a.t - b.t);
+const END_CARD = 36.22;
+
 function MemberVideo() {
+  const ref = useRef(null);
+  const [started, setStarted] = useState(false);
+  const [now, setNow] = useState(0);
+  const active = !started || now >= END_CARD ? null : [...BEATS].reverse().find((b) => now >= b.t - 0.05);
+
+  const play = (t) => {
+    const v = ref.current;
+    if (!v) return;
+    if (typeof t === "number") v.currentTime = t;
+    setStarted(true);
+    v.play();
+  };
+
   return (
-    <section className="bg-white py-16 lg:py-24">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <motion.div {...fade} className="text-center">
+    <section className="bg-white px-3 py-16 sm:px-4 lg:py-24">
+      <div className="mx-auto max-w-7xl px-1 sm:px-4 lg:px-6">
+        <motion.div {...fade} className="mx-auto max-w-3xl text-center">
           <Eyebrow>Hear it from members</Eyebrow>
           <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-5xl">
-            What members say about <span className="text-blue-600">CRE AI Studio</span>
+            Three members, <Scribble>40 seconds</Scribble>
           </h2>
-        </motion.div>
-        <motion.div {...fade} className="mt-10 overflow-hidden rounded-3xl border-4 border-white bg-slate-900 shadow-2xl shadow-blue-900/20 ring-1 ring-slate-200">
-          <video
-            src={VIDEO.src}
-            poster={VIDEO.poster}
-            controls
-            playsInline
-            preload="metadata"
-            className="aspect-video w-full"
-          >
-            Your browser does not play this video.
-          </video>
-        </motion.div>
-        <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-          <div className="flex -space-x-3">
-            {STRIP.map((src) => (
-              <img key={src} src={src} alt="" className="h-11 w-11 rounded-full border-2 border-white object-cover shadow" />
-            ))}
-          </div>
-          <p className="text-center text-slate-600 sm:text-left">
-            <span className="font-bold text-slate-900">Join hundreds of CRE professionals</span> putting AI to work
+          <p className="mt-5 text-lg text-slate-600">
+            A broker, an investor and an owner on what the Studio and its community have done for their business.
           </p>
+        </motion.div>
+
+        <motion.div {...fade} className="mt-12">
+          <DarkCard>
+            <div className="grid gap-8 p-4 sm:p-6 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-10">
+              <div className="lg:col-span-8">
+                <div className="relative overflow-hidden rounded-2xl bg-black shadow-2xl shadow-black/40 ring-1 ring-white/10">
+                  <video
+                    ref={ref}
+                    src={VIDEO.src}
+                    poster={VIDEO.poster}
+                    controls={started}
+                    playsInline
+                    preload="metadata"
+                    onPlay={() => setStarted(true)}
+                    onTimeUpdate={(e) => setNow(e.currentTarget.currentTime)}
+                    className="aspect-video w-full"
+                  >
+                    Your browser does not play this video.
+                  </video>
+                  {!started && (
+                    <button
+                      type="button"
+                      onClick={() => play(0)}
+                      aria-label="Play the member video"
+                      className="group absolute inset-0 flex items-center justify-center bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"
+                    >
+                      <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white/95 shadow-2xl transition-transform duration-300 group-hover:scale-110 sm:h-24 sm:w-24">
+                        <span className="absolute inset-0 animate-ping rounded-full bg-white/30 motion-reduce:animate-none" aria-hidden="true" />
+                        <Play className="ml-1 h-8 w-8 fill-blue-600 text-blue-600 sm:h-10 sm:w-10" />
+                      </span>
+                      <span className="absolute bottom-4 left-4 rounded-full bg-slate-950/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur sm:bottom-6 sm:left-6 sm:text-sm">
+                        0:40 &middot; sound on
+                      </span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-col lg:col-span-4">
+                <p className="text-xs font-bold uppercase tracking-[0.25em] text-blue-300">In their words</p>
+                <p className="mt-1 text-sm text-slate-400">Tap a line to jump to it.</p>
+                <div className="mt-5 space-y-4">
+                  {SPEAKERS.map((s) => {
+                    const speaking = active?.speaker === s.key;
+                    return (
+                      <div
+                        key={s.key}
+                        className={`rounded-2xl border p-4 transition-colors duration-300 ${
+                          speaking ? "border-amber-400/60 bg-white/10" : "border-white/10 bg-white/[0.04]"
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <img src={s.image} alt={s.name} loading="lazy" className="h-12 w-12 flex-none rounded-full object-cover ring-2 ring-white/20" />
+                          <div className="min-w-0">
+                            <p className="font-bold text-white">{s.name}</p>
+                            <p className="truncate text-sm text-slate-400">{s.role}</p>
+                          </div>
+                        </div>
+                        <ul className="mt-3 space-y-1">
+                          {s.lines.map((l) => {
+                            const on = active?.t === l.t;
+                            return (
+                              <li key={l.t}>
+                                <button
+                                  type="button"
+                                  onClick={() => play(l.t)}
+                                  className={`flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left text-sm leading-snug transition-colors ${
+                                    on ? "bg-amber-400/15 text-white" : "text-slate-300 hover:bg-white/5 hover:text-white"
+                                  }`}
+                                >
+                                  <span className={`mt-0.5 flex-none font-mono text-xs ${on ? "text-amber-300" : "text-blue-300"}`}>
+                                    {`0:${String(Math.floor(l.t)).padStart(2, "0")}`}
+                                  </span>
+                                  <span>"{l.text}"</span>
+                                </button>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </DarkCard>
+        </motion.div>
+
+        <div className="mt-10 flex flex-col items-center gap-6 sm:flex-row sm:justify-center">
+          <div className="flex items-center gap-3">
+            <div className="flex -space-x-3">
+              {STRIP.map((src) => (
+                <img key={src} src={src} alt="" className="h-11 w-11 rounded-full border-2 border-white object-cover shadow" />
+              ))}
+            </div>
+            <p className="text-slate-600">
+              <span className="font-bold text-slate-900">Join hundreds of CRE professionals</span>
+              <br className="hidden sm:block" /> putting AI to work
+            </p>
+          </div>
+          <CtaButton />
         </div>
-        <div className="mt-6">
+        <div className="mt-8">
           <DraftNote>
-            v5 (40 s): eight beats from Matt Cooper, Milo Spector and Shawn Johanson, recut from a Fable review. Matt says
+            v6 (40 s): eight beats from Matt Cooper, Milo Spector and Shawn Johanson, recut from a Fable review. Matt says
             "give me a shout"; confirm he is fine with that running on a public page. Shawn identified from his Circle
             photo; confirm.
           </DraftNote>

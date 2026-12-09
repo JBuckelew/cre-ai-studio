@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
+import { trackLeadSubmit, getLeadAttribution } from "@/lib/leadTracking";
 import { CheckCircle, Loader2, Check } from "lucide-react";
 
 const TOPHER_HEADSHOT =
@@ -80,7 +81,10 @@ export default function TrainingForm() {
         timeline: formData.timeline || "TBD",
         message: formData.message,
       };
-      await base44.entities.TrainingInquiry.create(inquiry);
+      await base44.entities.TrainingInquiry.create({ ...inquiry, ...getLeadAttribution() });
+      // Record saved — fire the lead event before the (optional) notify email,
+      // so a notify failure can never suppress it.
+      trackLeadSubmit("training_inquiry");
       try {
         await base44.functions.invoke("notifyTrainingInquiry", { inquiry });
       } catch (notifyErr) {

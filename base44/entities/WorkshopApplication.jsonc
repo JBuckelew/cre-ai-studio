@@ -19,9 +19,14 @@
       "type": "string",
       "description": "Company"
     },
-    "title": {
+    "role": {
       "type": "string",
-      "description": "Job title"
+      "description": "Role at the firm (includes the vendor option)"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false,
+      "description": "True once step 2 is submitted. False means contact info only."
     },
     "firm_type": {
       "type": "string",
@@ -34,10 +39,6 @@
     "platform": {
       "type": "string",
       "description": "AI tool the firm has rolled out"
-    },
-    "goal": {
-      "type": "string",
-      "description": "Optional: what they want their team doing with AI"
     },
     "status": {
       "type": "string",
@@ -81,8 +82,7 @@
   "required": [
     "name",
     "email",
-    "company",
-    "firm_type"
+    "company"
   ],
   "rls": {
     "read": {

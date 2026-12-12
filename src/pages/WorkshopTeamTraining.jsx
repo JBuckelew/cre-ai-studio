@@ -160,13 +160,13 @@ function useDaysLeft() {
 
 const CAROUSEL = [
   {
-    pull: "They nailed it.",
-    rest: "Whether someone on our team was opening Copilot for the first time or already using it regularly, they walked away with practical ideas to save time, improve workflows, and work more efficiently.",
+    pull: "Whether someone on our team was opening Copilot for the first time or already using it regularly, they walked away with practical ideas to save time, improve workflows, and work more efficiently.",
+    rest: "That's exactly what we wanted out of the training. They nailed it.",
     name: "Josh Weiner",
     role: "Principal, KLNB",
   },
   {
-    pull: "The CRE AI Studio team came in and trained over 50 of our brokers on Microsoft Copilot in a single session.",
+    pull: "The CRE AI Studio team came in and trained over 50 of our brokers on Microsoft Co-Pilot in a single session.",
     rest: "The content was practical, immediately applicable, and tailored specifically to how we work in commercial real estate.",
     name: "Angelo Pavanello",
     role: "Vice President, CBRE Canada",

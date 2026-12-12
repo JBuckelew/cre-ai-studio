@@ -17,6 +17,7 @@ import Training from './pages/Training';
 import About from './pages/About';
 import Membership from './pages/Membership';
 import Workshops from './pages/Workshops';
+import WorkshopTeamTraining from './pages/WorkshopTeamTraining';
 import WorkshopDashboard from './pages/WorkshopDashboard';
 import UseCases from './pages/UseCases';
 import UseCaseArticle from './pages/UseCaseArticle';
@@ -125,6 +126,11 @@ const AuthenticatedApp = () => {
       <Route path="/Workshops" element={
         <LayoutWrapper currentPageName="Workshops">
           <Workshops />
+        </LayoutWrapper>
+      } />
+      <Route path="/workshops/team-training" element={
+        <LayoutWrapper currentPageName="WorkshopTeamTraining">
+          <WorkshopTeamTraining />
         </LayoutWrapper>
       } />
       <Route path="/WorkshopDashboard" element={

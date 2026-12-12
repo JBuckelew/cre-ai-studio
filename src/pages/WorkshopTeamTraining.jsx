@@ -13,6 +13,10 @@ import {
   Ticket,
   Loader2,
   CheckCircle2,
+  BookOpen,
+  PhoneCall,
+  PlayCircle,
+  Presentation,
 } from "lucide-react";
 import { usePageMeta, setMeta } from "@/hooks/usePageMeta";
 import { base44 } from "@/api/base44Client";
@@ -30,7 +34,7 @@ const EVENT = {
   slug: "team-training-2027-01-26",
   dateLong: "Tuesday, January 26, 2027",
   dateShort: "Tue, Jan 26",
-  time: "12:00 to 1:00 PM ET",
+  time: "12:00 to 12:45 PM ET",
   timeShort: "12:00 PM ET",
   where: "Live on Zoom",
   closesLong: "Friday, January 22 at 5 PM ET",
@@ -39,11 +43,20 @@ const EVENT = {
 
 const MEDIA = "https://media.base44.com/images/public/68a7d83d574299e5af5ccbd3";
 const P = (n) => `/people/${n}.jpg`;
-const LOGOS = [
-  { name: "CREDA", src: `${MEDIA}/5ea5b3647062ae796297d4cc6598bce2_logo-creda-white.png` },
-  { name: "CRE Daily", src: "/logos/credaily-white.svg" },
-  { name: "Multifamily Media Network", src: "/logos/mmn-white.svg" },
-  { name: "SVN", src: "/logos/svn-white.svg" },
+// Firms and groups we've trained or run workshops for. Text wordmarks until logo files are collected.
+// Spitzer Enterprises stays off until they approve.
+const TRAINED = [
+  "CBRE",
+  "KLNB",
+  "The Dermot Company",
+  "RE/MAX Commercial",
+  "SVN",
+  "CORFAC International",
+  "CREDA",
+  "Coldwell Banker Commercial",
+  "Sunstone Commercial",
+  "NewMark Merrill",
+  "The Stubblebine Company",
 ];
 
 function goTo(id) {
@@ -292,8 +305,8 @@ function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-slate-300 sm:text-xl"
           >
-            Your firm rolled out Copilot, ChatGPT, Claude or Gemini. A few people use it every day. Most opened it twice. In one
-            hour, we'll show you the exact process we use to train CRE teams, so you can run it at your firm.
+            Your firm rolled out Copilot, ChatGPT, Claude or Gemini. A few people use it every day. Most opened it twice. In 45
+            minutes, we'll show you the exact process we use to train CRE teams, so you can run it at your firm.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -317,10 +330,14 @@ function Hero() {
             transition={{ duration: 0.8, delay: 0.45 }}
             className="mx-auto mt-12"
           >
-            <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-slate-500">Where you've seen the hosts</p>
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 sm:gap-x-14">
-              {LOGOS.map((l) => (
-                <img key={l.name} src={l.src} alt={l.name} title={l.name} className="h-8 w-auto opacity-75 sm:h-10" />
+            <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-slate-500">
+              We've trained teams and led workshops for
+            </p>
+            <div className="mx-auto mt-5 flex max-w-4xl flex-wrap items-center justify-center gap-x-8 gap-y-3 sm:gap-x-10">
+              {TRAINED.map((n) => (
+                <span key={n} className="text-base font-black tracking-tight text-white/70 sm:text-lg">
+                  {n}
+                </span>
               ))}
             </div>
           </motion.div>
@@ -384,7 +401,8 @@ function Steps() {
             The process we use, <Scribble>step by step</Scribble>
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-slate-600">
-            The same six steps behind our trainings for brokerage teams. You'll leave knowing how to run each one at your firm.
+            This is not a tool demo. It's how we actually run trainings for CRE teams, plus what we've learned rolling AI out
+            across a firm. You'll leave knowing how to run each step at yours.
           </p>
         </motion.div>
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -405,6 +423,75 @@ function Steps() {
         </div>
         <div className="mt-14 text-center">
           <CtaButton />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ---------- 3b. What you get (offer stack). Playbook and 1:1 call are proposals pending Topher's OK. ----------
+
+const GET = [
+  {
+    icon: Presentation,
+    title: "The live workshop",
+    body: "45 minutes with Topher, including Q&A. Bring the questions your rollout is stuck on.",
+  },
+  {
+    icon: BookOpen,
+    title: "The training playbook",
+    tag: "Live attendees only",
+    body: "The templates we use to plan a team training: policy checklist, feature audit, team survey, cohort planner and session outline.",
+  },
+  {
+    icon: PhoneCall,
+    title: "A free 1:1 training plan call",
+    body: "30 minutes with Topher after the workshop to map out your firm's training plan.",
+  },
+  {
+    icon: PlayCircle,
+    title: "The replay",
+    body: "Can't make it live? Apply anyway. Approved applicants get the recording for a limited time.",
+  },
+];
+
+function WhatYouGet() {
+  return (
+    <section className="bg-white pb-16 lg:pb-24">
+      <div className="mx-3 rounded-[2rem] bg-slate-950 px-5 py-14 text-white sm:mx-4 sm:px-10 lg:rounded-[3rem] lg:px-16 lg:py-20">
+        <div className="mx-auto max-w-6xl">
+          <motion.div {...fade} className="mx-auto max-w-3xl text-center">
+            <Eyebrow dark>Free, by application</Eyebrow>
+            <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">
+              What you <Scribble>get</Scribble>
+            </h2>
+          </motion.div>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2">
+            {GET.map(({ icon: Icon, title, body, tag }, i) => (
+              <motion.div
+                key={title}
+                {...fade}
+                transition={{ duration: 0.45, delay: (i % 2) * 0.08 }}
+                className="flex items-start gap-5 rounded-3xl border border-white/10 bg-white/[0.06] p-6 sm:p-7"
+              >
+                <div className="flex h-14 w-14 flex-none items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 text-white shadow-md shadow-blue-500/30">
+                  <Icon className="h-7 w-7" />
+                </div>
+                <div>
+                  {tag && (
+                    <span className="mb-2 inline-block rounded-full bg-amber-400/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">
+                      {tag}
+                    </span>
+                  )}
+                  <h3 className="text-xl font-bold">{title}</h3>
+                  <p className="mt-1.5 leading-relaxed text-slate-300">{body}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+          <div className="mt-12 text-center">
+            <CtaButton size="lg" />
+          </div>
         </div>
       </div>
     </section>
@@ -541,8 +628,8 @@ function Hosts() {
             Hosted by <Scribble>Topher and Jonathan</Scribble>
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-slate-600">
-            We've trained brokerage teams at <strong className="text-slate-900">CBRE Canada, KLNB and The Stubblebine Company</strong>.
-            This workshop is that process, opened up.
+            We've trained teams at <strong className="text-slate-900">CBRE, KLNB, The Dermot Company and The Stubblebine Company</strong>,
+            and led workshops for RE/MAX Commercial, SVN, CORFAC and CREDA. This workshop is that process, opened up.
           </p>
         </motion.div>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -801,6 +888,10 @@ const FAQS = [
   },
   { q: "How do I join?", a: "Approved applicants get a calendar invite with the Zoom link." },
   {
+    q: "Will it be recorded?",
+    a: "Yes. Approved applicants get the replay for a limited time. The training playbook goes to people who attend live.",
+  },
+  {
     q: "Can you just train my team for us?",
     a: (
       <>
@@ -888,6 +979,7 @@ export default function WorkshopTeamTraining() {
       <Hero />
       <Pain />
       <Steps />
+      <WhatYouGet />
       <BigQuote />
       <FitCheck />
       <Hosts />

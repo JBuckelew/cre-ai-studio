@@ -41,7 +41,6 @@ const EVENT = {
   closesAt: new Date("2027-01-22T17:00:00-05:00"),
 };
 
-const MEDIA = "https://media.base44.com/images/public/68a7d83d574299e5af5ccbd3";
 const P = (n) => `/people/${n}.jpg`;
 // Firms and groups we've trained or run workshops for. Text wordmarks until logo files are collected.
 // Spitzer Enterprises stays off until they approve.
@@ -625,7 +624,7 @@ function Hosts() {
         <motion.div {...fade} className="mx-auto max-w-3xl text-center">
           <Eyebrow>Your hosts</Eyebrow>
           <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-5xl">
-            Hosted by <Scribble>Topher and Jonathan</Scribble>
+            Who you'll <Scribble>learn from</Scribble>
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-slate-600">
             We've trained teams at <strong className="text-slate-900">CBRE, KLNB, The Dermot Company and The Stubblebine Company</strong>,
@@ -662,25 +661,29 @@ function Hosts() {
 
 // ---------- 7. Application (native form) ----------
 
+const ROLES = [
+  "Owner, principal or managing partner",
+  "Managing director or broker of record",
+  "Operations, training or technology lead",
+  "Team lead or broker",
+  "Other role at a CRE firm",
+  "Vendor, consultant or proptech",
+];
 const FIRM_TYPES = [
   "Brokerage",
   "Investment or asset management",
   "Owner-operator or developer",
   "Property management",
   "Lender or capital markets",
-  "Other CRE firm",
-  "We sell products or services to CRE firms",
+  "Other",
 ];
 const TEAM_SIZES = ["1 to 10", "11 to 50", "51 to 200", "More than 200"];
 const PLATFORMS = ["Microsoft Copilot", "ChatGPT", "Claude", "Gemini", "More than one", "None yet"];
 
-function Field({ label, optional, children }) {
+function Field({ label, children }) {
   return (
     <label className="block">
-      <span className="text-sm font-semibold text-slate-800">
-        {label}
-        {optional && <span className="font-normal text-slate-400"> (optional)</span>}
-      </span>
+      <span className="text-sm font-semibold text-slate-800">{label}</span>
       <div className="mt-1.5">{children}</div>
     </label>
   );
@@ -689,20 +692,47 @@ function Field({ label, optional, children }) {
 const inputClass =
   "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 transition-all focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-100";
 
+function Choice({ options, value, onChange }) {
+  return (
+    <div className="grid gap-2 sm:grid-cols-2">
+      {options.map((o) => {
+        const on = value === o;
+        return (
+          <button
+            key={o}
+            type="button"
+            onClick={() => onChange(o)}
+            aria-pressed={on}
+            className={`rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all ${
+              on ? "border-blue-600 bg-blue-600 text-white shadow-md shadow-blue-600/20" : "border-slate-200 bg-white text-slate-700 hover:border-blue-300"
+            }`}
+          >
+            {o}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+// Two steps, as on Acquisition.com's workshop application: contact info first (saved right away, so a
+// half-finished application still reaches us), then four one-click questions. No long-text box.
 function ApplyForm() {
-  const [f, setF] = useState({ name: "", email: "", company: "", title: "", firm_type: "", team_size: "", platform: "", goal: "" });
+  const [step, setStep] = useState(1);
+  const [recordId, setRecordId] = useState(null);
+  const [f, setF] = useState({ name: "", email: "", company: "", role: "", firm_type: "", team_size: "", platform: "" });
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
   const set = (k) => (e) => setF((p) => ({ ...p, [k]: e.target.value }));
-  const isVendor = f.firm_type === FIRM_TYPES[FIRM_TYPES.length - 1];
+  const pick = (k) => (v) => setF((p) => ({ ...p, [k]: v }));
+  const isVendor = f.role === ROLES[ROLES.length - 1];
 
-  const submit = async (e) => {
+  const stepOne = async (e) => {
     e.preventDefault();
     setError("");
-    const required = ["name", "email", "company", "title", "firm_type", "team_size", "platform"];
-    if (required.some((k) => !f[k].trim())) {
-      setError("Please fill in every field except the last one.");
+    if (!f.name.trim() || !f.email.trim() || !f.company.trim()) {
+      setError("Please fill in all three fields.");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) {
@@ -711,8 +741,37 @@ function ApplyForm() {
     }
     setSubmitting(true);
     try {
-      const application = { workshop: EVENT.slug, ...f, goal: f.goal.trim() };
-      await base44.entities.WorkshopApplication.create({ ...application, ...getLeadAttribution() });
+      const rec = await base44.entities.WorkshopApplication.create({
+        workshop: EVENT.slug,
+        name: f.name.trim(),
+        email: f.email.trim(),
+        company: f.company.trim(),
+        completed: false,
+        ...getLeadAttribution(),
+      });
+      setRecordId(rec?.id || null);
+    } catch (err) {
+      console.error("Workshop step 1 save error:", err);
+    }
+    setSubmitting(false);
+    setStep(2);
+  };
+
+  const stepTwo = async (e) => {
+    e.preventDefault();
+    setError("");
+    if (!f.role || !f.firm_type || !f.team_size || !f.platform) {
+      setError("Please answer all four questions.");
+      return;
+    }
+    setSubmitting(true);
+    const application = { workshop: EVENT.slug, ...f, completed: true };
+    try {
+      if (recordId) {
+        await base44.entities.WorkshopApplication.update(recordId, application);
+      } else {
+        await base44.entities.WorkshopApplication.create({ ...application, ...getLeadAttribution() });
+      }
       trackLeadSubmit("workshop_application", { workshop: EVENT.slug });
       try {
         if (typeof window !== "undefined" && typeof window.fbq === "function") {
@@ -734,41 +793,73 @@ function ApplyForm() {
     setSubmitting(false);
   };
 
+  const card = "rounded-3xl bg-white p-6 shadow-xl shadow-blue-900/10 ring-1 ring-slate-200 sm:p-8";
+  const submitBtn = (label) => (
+    <button
+      type="submit"
+      disabled={submitting}
+      className="group mt-6 inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-amber-500 px-8 py-4 text-lg font-bold text-white shadow-lg shadow-blue-600/25 transition-all hover:opacity-90 disabled:opacity-60"
+    >
+      {submitting ? (
+        <Loader2 className="h-5 w-5 animate-spin" />
+      ) : (
+        <>
+          {label}
+          <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+        </>
+      )}
+    </button>
+  );
+  const progress = (
+    <div className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-slate-500">
+      <span>Step {step} of 2</span>
+      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
+        <div className="h-full rounded-full bg-gradient-to-r from-blue-600 to-amber-500 transition-all duration-500" style={{ width: step === 1 ? "50%" : "100%" }} />
+      </div>
+    </div>
+  );
+
   if (done) {
     return (
-      <div className="rounded-3xl bg-white p-8 text-center shadow-xl shadow-blue-900/10 ring-1 ring-slate-200 sm:p-10">
+      <div className={`${card} text-center sm:p-10`}>
         <CheckCircle2 className="mx-auto h-14 w-14 text-blue-600" />
         <h3 className="mt-5 text-2xl font-black text-slate-900">Application received</h3>
         <p className="mt-3 text-lg leading-relaxed text-slate-600">
-          Topher or Jonathan will review it and email you within one business day. If you're in, you'll get the calendar invite and
-          the Zoom link for {EVENT.dateShort} at {EVENT.timeShort}.
+          We'll review it and email you within one business day. If you're in, you'll get the calendar invite and the Zoom link for{" "}
+          {EVENT.dateShort} at {EVENT.timeShort}.
         </p>
       </div>
     );
   }
 
+  if (step === 1) {
+    return (
+      <form onSubmit={stepOne} noValidate className={card}>
+        {progress}
+        <div className="grid gap-5">
+          <Field label="Full name">
+            <input className={inputClass} value={f.name} onChange={set("name")} autoComplete="name" />
+          </Field>
+          <Field label="Work email">
+            <input className={inputClass} type="email" value={f.email} onChange={set("email")} autoComplete="email" />
+          </Field>
+          <Field label="Company">
+            <input className={inputClass} value={f.company} onChange={set("company")} autoComplete="organization" />
+          </Field>
+        </div>
+        {error && <p className="mt-4 text-sm font-semibold text-red-600">{error}</p>}
+        {submitBtn("Continue")}
+        <p className="mt-3 text-center text-sm text-slate-500">Two steps. Takes about a minute.</p>
+      </form>
+    );
+  }
+
   return (
-    <form onSubmit={submit} noValidate className="rounded-3xl bg-white p-6 shadow-xl shadow-blue-900/10 ring-1 ring-slate-200 sm:p-8">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Full name">
-          <input className={inputClass} value={f.name} onChange={set("name")} autoComplete="name" />
-        </Field>
-        <Field label="Work email">
-          <input className={inputClass} type="email" value={f.email} onChange={set("email")} autoComplete="email" />
-        </Field>
-        <Field label="Company">
-          <input className={inputClass} value={f.company} onChange={set("company")} autoComplete="organization" />
-        </Field>
-        <Field label="Your title">
-          <input className={inputClass} value={f.title} onChange={set("title")} autoComplete="organization-title" placeholder="Managing Partner, Team Lead..." />
-        </Field>
-      </div>
-      <div className="mt-5 grid gap-5">
-        <Field label="What kind of firm?">
-          <select className={inputClass} value={f.firm_type} onChange={set("firm_type")}>
-            <option value="" disabled>Choose one</option>
-            {FIRM_TYPES.map((o) => <option key={o}>{o}</option>)}
-          </select>
+    <form onSubmit={stepTwo} noValidate className={card}>
+      {progress}
+      <div className="space-y-6">
+        <Field label="Your role">
+          <Choice options={ROLES} value={f.role} onChange={pick("role")} />
         </Field>
         {isVendor && (
           <p className="-mt-2 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
@@ -776,6 +867,9 @@ function ApplyForm() {
             know either way.
           </p>
         )}
+        <Field label="What kind of firm?">
+          <Choice options={FIRM_TYPES} value={f.firm_type} onChange={pick("firm_type")} />
+        </Field>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="How many people would use AI at your firm?">
             <select className={inputClass} value={f.team_size} onChange={set("team_size")}>
@@ -790,24 +884,12 @@ function ApplyForm() {
             </select>
           </Field>
         </div>
-        <Field label="What do you most want your team doing with AI?" optional>
-          <textarea
-            className={`${inputClass} min-h-[96px]`}
-            value={f.goal}
-            onChange={set("goal")}
-            placeholder="For example: analysts running first passes on OMs and rent rolls, brokers drafting follow-ups"
-          />
-        </Field>
       </div>
       {error && <p className="mt-4 text-sm font-semibold text-red-600">{error}</p>}
-      <button
-        type="submit"
-        disabled={submitting}
-        className="group mt-6 inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-amber-500 px-8 py-4 text-lg font-bold text-white shadow-lg shadow-blue-600/25 transition-all hover:opacity-90 disabled:opacity-60"
-      >
-        {submitting ? <Loader2 className="h-5 w-5 animate-spin" /> : <>Apply for a free seat <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" /></>}
+      {submitBtn("Apply for a free seat")}
+      <button type="button" onClick={() => setStep(1)} className="mt-3 w-full text-center text-sm text-slate-500 hover:text-slate-700">
+        Back
       </button>
-      <p className="mt-3 text-center text-sm text-slate-500">Takes about a minute. We reply within one business day.</p>
     </form>
   );
 }
@@ -820,7 +902,7 @@ function Apply() {
     { icon: Ticket, label: "Free. Applications close " + EVENT.closesLong },
   ];
   const next = [
-    "Apply below. It takes about a minute.",
+    "Apply below. Two steps, about a minute.",
     "We read every application and reply within one business day.",
     "If you're in, you get the calendar invite and the Zoom link.",
   ];

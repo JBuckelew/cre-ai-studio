@@ -173,7 +173,7 @@ const CAROUSEL = [
     image: P("angelo"),
   },
   {
-    pull: "Instead of vague \"use AI for everything\" advice, we got concrete guidance on what to focus on.",
+    pull: "Instead of vague 'use AI for everything' advice, we got concrete guidance on what to focus on.",
     rest: "We left the sessions with a detailed outline of what we're doing now, and an executive summary on what to do next.",
     name: "David Murphy",
     role: "Vice Chairman, CBRE Central Florida",
@@ -610,9 +610,12 @@ const FOUNDERS = [
     name: "Jonathan Buckelew",
     image: P("jonathan"),
     bullets: [
-      "11+ years in real estate private equity and multifamily asset management",
+      "11+ years in real estate private equity and asset management",
+      "VP of Asset Management at PEAK; previously Carbon Real Estate Investments and DRA Advisors",
+      "CPA",
+      "Co-author of NAIOP's course on AI in Commercial Real Estate",
       "Industry leader in AI applications for asset management",
-      "AI contributor for CRE Daily",
+      "AI contributor for CRE Daily and founder of The IndustrAI newsletter",
     ],
   },
 ];
@@ -622,7 +625,7 @@ function Hosts() {
     <section className="bg-slate-50 py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div {...fade} className="mx-auto max-w-3xl text-center">
-          <Eyebrow>Your hosts</Eyebrow>
+          <Eyebrow>The team behind it</Eyebrow>
           <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-5xl">
             Who you'll <Scribble>learn from</Scribble>
           </h2>

@@ -19,11 +19,10 @@ Deno.serve(async (req) => {
       ['Name', a.name],
       ['Email', a.email],
       ['Company', a.company],
-      ['Title', a.title],
+      ['Role', a.role],
       ['Firm type', a.firm_type],
       ['Team size', a.team_size],
       ['AI tool', a.platform],
-      ['Goal', a.goal],
     ];
     const cell = 'padding:8px 12px;border:1px solid #e5e7eb;';
     const html = `
@@ -36,7 +35,7 @@ Deno.serve(async (req) => {
       <p style="margin-top:16px;color:#6b7280;font-size:13px;font-family:sans-serif;">Approve or decline in the WorkshopApplication table in the Base44 dashboard.</p>
     `;
 
-    const vendor = /sell/i.test(String(a.firm_type || ''));
+    const vendor = /sell|vendor/i.test(String(a.firm_type || '') + ' ' + String(a.role || ''));
     const subject = `${vendor ? '[VENDOR] ' : ''}Workshop application: ${a.name}${a.company ? ' (' + a.company + ')' : ''}`;
 
     const { data, error } = await resend.emails.send({

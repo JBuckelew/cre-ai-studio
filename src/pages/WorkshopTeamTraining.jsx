@@ -53,7 +53,7 @@ const TRAINED = [
   "CORFAC International",
   "CREDA",
   "Coldwell Banker Commercial",
-  "Sunstone Commercial",
+  "Sitings Realty",
   "NewMark Merrill",
   "The Stubblebine Company",
 ];
@@ -178,12 +178,7 @@ const CAROUSEL = [
     name: "David Murphy",
     role: "Vice Chairman, CBRE Central Florida",
   },
-  {
-    pull: "He has made our entire team more technologically savvy and confident.",
-    rest: "He worked alongside the team to map existing processes, find efficiencies, and revise our various tools and systems to make our lives easier.",
-    name: "Allison Weiss",
-    role: "Executive Vice President, Sunstone Commercial",
-  },
+
   {
     pull: "He taught the entire team how to build customized versions of AI tools for their specific use-cases.",
     rest: "His experience in the industry enables him to break down complex topics in a way that resonated with our audience.",
@@ -197,7 +192,7 @@ const CAROUSEL = [
     role: "Senior Director, Marketing & Technology, NewMark Merrill Companies",
   },
   {
-    pull: "He showed us how to use AI to move faster on marketing.",
+    pull: "He showed us how to use AI to move faster on marketing, and explored in detail how to build custom AI bots that can handle repetitive tasks in our business.",
     rest: "We brought Topher in to help our team get a better handle on how to use AI in commercial real estate.",
     name: "David Knight",
     role: "Partner, Sitings Realty Ltd",
@@ -355,7 +350,7 @@ function Pain() {
     <section className="bg-slate-50 py-16 lg:py-28">
       <div className="mx-auto max-w-3xl px-6">
         <motion.h2 {...fade} className="text-center text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl">
-          You bought the licenses, and most of your team <Scribble>opened it twice</Scribble>
+          Your firm bought the licenses, and most of the team <Scribble>opened them twice</Scribble>
         </motion.h2>
         <motion.div {...fade} className="mt-12 space-y-6 text-lg leading-relaxed text-slate-700 sm:text-xl">
           <p>
@@ -400,8 +395,8 @@ function Steps() {
             The process we use, <Scribble>step by step</Scribble>
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-slate-600">
-            This is not a tool demo. It's how we actually run trainings for CRE teams, plus what we've learned rolling AI out
-            across a firm. You'll leave knowing how to run each step at yours.
+            No tool demos. We walk through how we run trainings for CRE teams, and what we've learned rolling AI out across
+            a firm, so you can run each step at yours.
           </p>
         </motion.div>
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -513,7 +508,7 @@ function BigQuote() {
           <Initials name="Josh Weiner" className="h-16 w-16 rounded-2xl text-lg" />
           <div>
             <p className="font-bold text-slate-900">Josh Weiner</p>
-            <p className="text-sm text-slate-500">Principal, KLNB. Two-session Copilot training, November 2026</p>
+            <p className="text-sm text-slate-500">Principal, KLNB</p>
           </div>
         </figcaption>
       </motion.figure>
@@ -631,7 +626,7 @@ function Hosts() {
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-slate-600">
             We've trained teams at <strong className="text-slate-900">CBRE, KLNB, The Dermot Company and The Stubblebine Company</strong>,
-            and led workshops for RE/MAX Commercial, SVN, CORFAC and CREDA. This workshop is that process, opened up.
+            and led workshops for RE/MAX Commercial, SVN, CORFAC and CREDA. This workshop walks through that process.
           </p>
         </motion.div>
         <div className="mt-12 grid gap-6 md:grid-cols-2">

@@ -999,7 +999,7 @@ export default function Membership() {
     <div className="min-h-screen bg-white">
       {SHOW_DRAFT_NOTES && (
         <div className="bg-amber-400 px-4 py-2 text-center text-sm font-bold text-black">
-          DRAFT: community-first landing page for review. Not live. Yellow boxes mark items that still need a source or a decision.
+          DRAFT NOTES ON (?draft=1). Yellow boxes mark items that still need Topher. Without ?draft they never show.
         </div>
       )}
       <Hero />

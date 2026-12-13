@@ -362,9 +362,10 @@ const FEATURES = [
   { icon: Users, title: "A community of CRE pros", body: "Hundreds of CRE pros putting AI to work and sharing what works." },
 ];
 
+// Round 4: sits inside "An AI community built for CRE" (the membership as the answer), right before the outcome rows.
 function Features() {
   return (
-    <section className="bg-white py-16 lg:py-24">
+    <div className="mt-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-5 sm:grid-cols-2">
           {FEATURES.map(({ icon: Icon, title, body }, i) => (
@@ -385,7 +386,7 @@ function Features() {
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -422,7 +423,16 @@ function Pain() {
 function StoryCard({ quote, name, role, image }) {
   return (
     <figure className="flex flex-col gap-5 rounded-3xl border border-blue-100 bg-white p-5 sm:flex-row sm:p-6">
-      <img src={image} alt={name} loading="lazy" className="h-24 w-24 flex-none rounded-2xl object-cover sm:h-28 sm:w-28" />
+      {image ? (
+        <img src={image} alt={name} loading="lazy" className="h-24 w-24 flex-none rounded-2xl object-cover sm:h-28 sm:w-28" />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="flex h-24 w-24 flex-none items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 text-3xl font-black text-white sm:h-28 sm:w-28"
+        >
+          {name.split(" ").map((w) => w[0]).join("").slice(0, 2)}
+        </div>
+      )}
       <div className="flex flex-col">
         <Stars />
         <blockquote className="mt-3 text-base leading-relaxed text-slate-800 sm:text-[1.05rem]">"{quote}"</blockquote>
@@ -444,9 +454,15 @@ const INSIDE = [
       "The Claude for CRE six-part course, on replay, from beginner to running Claude across your work",
       "New lessons added every week",
     ],
-    draft: "Foundations course line cut for the link-only launch (built in staging only, 12/8). Add it back when it launches.",
+    draft: "Foundations course line cut for the link-only launch (built in staging only, 12/8). Confirm launch timing, then add it back or leave it out.",
     image: SHOTS.tutorials,
     alt: "The Use-Case Tutorials space inside CRE AI Studio, with tabs by workflow",
+    testimonial: {
+      quote:
+        "I came into the cohort using Claude like a search engine. I left building custom reports that show my clients where their portfolios are leaking performance. Just as valuable is the network of CRE professionals I've met who are leaning into AI the same way. I'm glad to have a seat at the table!",
+      name: "Tricia Walthorn",
+      role: "Founder, OnwardCRE",
+    },
   },
   {
     title: "Put AI to work on your deals",
@@ -458,6 +474,13 @@ const INSIDE = [
     ],
     image: SHOTS.skills,
     alt: "Claude skills in the CRE AI Studio Resource Library",
+    testimonial: {
+      quote: "I ran your Prospecting Pipeline Claude skill against one I built myself. Yours was much better!",
+      name: "Sam Harrell",
+      role: "Industrial Broker",
+      image: P("sam"),
+    },
+    caseStudySlot: true,
   },
   {
     title: "Stay current without doing it alone",
@@ -469,6 +492,13 @@ const INSIDE = [
     ],
     image: SHOTS.live,
     alt: "The Live Events calendar inside CRE AI Studio",
+    testimonial: {
+      quote:
+        "CRE AI Studio is great for people in the CRE space of all different levels. It has tutorials, skills, and even a community board. One of the biggest wins for me personally is that they are testing several different platforms for use cases, which saves me a lot of time when I am considering my tech stack. I would highly recommend.",
+      name: "Milo Spector",
+      role: "Pathway Capital Group",
+      image: P("milo"),
+    },
   },
   {
     title: "Map AI to your own business with Topher and Jonathan",
@@ -581,11 +611,24 @@ function Inside() {
           </p>
         </motion.div>
       </div>
+      <Features />
       <div className="mx-3 mt-14 rounded-[2rem] bg-gradient-to-b from-blue-50 to-indigo-50/60 px-5 py-14 sm:mx-4 sm:px-10 lg:rounded-[3rem] lg:px-16 lg:py-20">
         <p className="text-center text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">Everything you get inside:</p>
         <div className="mx-auto mt-14 max-w-6xl space-y-20 lg:space-y-28">
-          {INSIDE.map((item, i) => (
-            <InsideRow key={item.title} item={item} flip={i % 2 === 1} />
+          {INSIDE.map((item) => (
+            <div key={item.title}>
+              {/* Tom: supportive image on the left, matching testimonial under it. */}
+              <InsideRow item={item} flip={false} />
+              {item.caseStudySlot && SHOW_DRAFT_NOTES && (
+                <div className="mt-14">
+                  <DraftNote>
+                    Case study slot. Sean's video testimonial not found. When a case study is recorded in Tom's format (where they
+                    started, what they learned, the breakthrough, where they are now), it goes here as a full-width video plus a short
+                    written story.
+                  </DraftNote>
+                </div>
+              )}
+            </div>
           ))}
         </div>
         <div className="mt-16 text-center">

@@ -313,7 +313,7 @@ function Hero() {
               <p className="text-sm text-slate-400">
                 {days === 0
                   ? "Applications are closed."
-                  : `Applications close ${EVENT.closesLong}${days ? ` (${days} day${days === 1 ? "" : "s"} left)` : ""}.`}
+                  : `75 seats maximum. Applications close ${EVENT.closesLong}${days ? ` (${days} day${days === 1 ? "" : "s"} left)` : ""}.`}
               </p>
             </div>
           </motion.div>
@@ -435,7 +435,7 @@ const GET = [
     icon: BookOpen,
     title: "The training playbook",
     tag: "Live attendees only",
-    body: "The templates we use to plan a team training: policy checklist, feature audit, team survey, cohort planner and session outline.",
+    body: "The templates we use to plan a team training: policy checklist, feature audit, team survey, cohort planner and session outline. Firms pay us $6,850 to build their training roadmap. These are the 5 templates we build it with.",
   },
   {
     icon: PhoneCall,
@@ -532,6 +532,9 @@ function FitCheck() {
         <motion.h2 {...fade} className="text-center text-3xl font-black tracking-tight text-slate-900 sm:text-5xl">
           Is this <Scribble>for you?</Scribble>
         </motion.h2>
+        <motion.p {...fade} className="mx-auto mt-5 max-w-2xl text-center text-lg font-semibold text-slate-700">
+          This workshop is only for people who lead a team or a company. No vendors.
+        </motion.p>
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           <motion.div {...fade} className="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200 sm:p-9">
             <h3 className="text-2xl font-black text-slate-900">Yes, if:</h3>
@@ -959,8 +962,8 @@ function Apply() {
 const FAQS = [
   { q: "What does it cost?", a: "Nothing. The workshop is free." },
   {
-    q: "Why do I have to apply?",
-    a: "We keep the room to people who run CRE teams, so the examples fit your work. We read every application and reply within one business day.",
+    q: "Why is there an application?",
+    a: "75 seats maximum. It's part of our training protocol: the room has to be small enough for everyone to ask their questions. So this one is only for people who lead a team or a company. No vendors.",
   },
   {
     q: "Which AI tools does this cover?",
@@ -1034,6 +1037,7 @@ function FinalCta() {
           Free. {EVENT.dateLong}, {EVENT.timeShort}. Applications close {EVENT.closesLong}.
         </p>
         <CtaButton size="lg" className="mt-9" />
+        <p className="mt-4 text-sm text-slate-400">75 seats maximum.</p>
       </div>
     </section>
   );

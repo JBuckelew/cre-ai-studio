@@ -777,12 +777,6 @@ function Founders() {
           Together they've trained brokerage teams at <strong className="text-slate-900">CBRE Canada, KLNB and The Stubblebine Company</strong>,
           and they answer member questions in the Studio themselves.
         </motion.p>
-        <div className="mt-6">
-          <DraftNote>
-            Bullets are the founder bullets from the proposal decks (klnb.js and the other configs) plus Topher's speaking bio.
-            Jonathan to confirm his.
-          </DraftNote>
-        </div>
       </div>
     </section>
   );
@@ -865,7 +859,8 @@ function Wall() {
         </div>
         <div className="mt-4">
           <DraftNote>
-            Sarra's Circle email is now @zamias.net; confirm her current firm before this goes live. Lauren OBreza's title (carousel) is from her Circle bio.
+            Testimonial permissions: Zev's OK is pending. Milo's quote is from Topher's 11/27 note to self; confirm it against his
+            video. Sarra's Circle email is now @zamias.net; confirm her current firm before her quote stays.
           </DraftNote>
         </div>
       </div>
@@ -901,10 +896,13 @@ const FAQS = [
     q: "Which AI tools do you cover?",
     a: "Claude, ChatGPT, Gemini and Microsoft Copilot, plus Zapier, Make and n8n, and which tool fits which job.",
   },
-  { q: "How does the free trial work?", a: "The first 7 days are free, then $100 a month or $960 a year. Cancel anytime." },
+  {
+    q: "How does the free trial work?",
+    a: "The monthly plan starts with 7 days free, then $100 a month. Cancel anytime. The annual plan is $960 a year.",
+  },
   {
     q: "Monthly or annual?",
-    a: "Annual is $960 a year, 20% less than monthly, and includes a seat in the January 2027 Claude Cohort.",
+    a: "Annual is $960 a year, 20% less than monthly, and includes a seat in the January 2027 Claude Cohort. Monthly is $100 a month and starts with a 7-day free trial.",
   },
   {
     q: "How do the 1:1 calls work?",
@@ -975,7 +973,7 @@ function FinalCta() {
         <h2 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">
           Put AI to work in your CRE business <Scribble>this week</Scribble>
         </h2>
-        <p className="mt-6 text-lg text-slate-300">7 days free. Then $100/month or $960/year. Cancel anytime.</p>
+        <p className="mt-6 text-lg text-slate-300">Monthly: 7 days free, then $100/month. Annual: $960/year. Cancel anytime.</p>
         <CtaButton size="lg" className="mt-9" />
       </div>
     </section>
@@ -1005,7 +1003,7 @@ export default function Membership() {
         </div>
       )}
       <Hero />
-      <Features />
+      <ProofRow />
       <Pain />
       <Inside />
       <BigQuote />
@@ -1013,7 +1011,7 @@ export default function Membership() {
       <Founders />
       <Wall />
       <div className="bg-white py-16 lg:py-24">
-        <MembershipPricing id="pricing" />
+        <MembershipPricing id="pricing" checkout={CIRCLE_CHECKOUT} defaultCycle="monthly" />
       </div>
       <Faqs />
       <FinalCta />

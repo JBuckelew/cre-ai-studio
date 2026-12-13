@@ -144,43 +144,36 @@ const fade = {
 };
 
 // ---------- Testimonials (verbatim from testimonials.md and the homepage; `pull` is the bold line) ----------
+// Round 4: no carousel. One standout quote under the hero, three proof cards after the video, one matching
+// testimonial per outcome row, one big quote, and the wall before pricing.
 
-const CAROUSEL = [
-  {
-    pull: "The monthly cost is an absolute no-brainer for anyone trying to improve.",
-    rest: "That could be as an individual or a company, crazy value.",
-    name: "Matt Cooper, CCIM",
-    role: "Principal Broker, Stride Commercial",
-    image: P("matt"),
-  },
-  {
-    pull: "If you have not signed up for this course and you work in commercial real estate, you should!",
-    rest: "So far, I've learned how to create custom GPT's for our Coldwell Banker Commercial Atlantic company marketing and brand consistency.",
-    name: "Sarra Hochberg",
-    role: "Marketing Manager, Coldwell Banker Commercial Atlantic",
-    image: P("sarra"),
-  },
-  {
-    pull: "CRE Studio is the best resource I have found for real estate professionals who want to bring AI into their business.",
-    rest: "Topher and Jonathan show you live what works, where it works, and when it doesn't. No slop about automating your business overnight.",
-    name: "Zev Nagel",
-    role: "Qemach Capital; Former COO, Decron Properties",
-    image: P("zev"),
-  },
-  {
-    pull: "Since joining the platform, I'm reclaiming hours every single week.",
-    rest: "What once took me hours to compile and format now gets done in a fraction of the time.",
-    name: "Daniel Levison",
-    role: "CEO, CRE Holdings USA",
-    image: P("daniel"),
-  },
-  {
-    pull: "GREAT session.",
-    rest: "So excited to bring this use to my team!",
-    name: "Lauren OBreza",
-    role: "Marketing and Operations Coordinator, Foresite CRE",
-    image: P("lauren"),
-  },
+// Standout testimonial under the hero. Same trimmed wording as the Circle paywall checkout (12/8, Topher approved).
+const STANDOUT = {
+  quote:
+    "The cohort completely changed how we run our acquisitions business. Work that used to take me days of grinding now comes back in a fraction of the time and in our format.",
+  name: "Mark Robinson, CCIM",
+  role: "Principal, PrimeSite",
+  image: P("mark"),
+};
+
+function StandoutQuote() {
+  return (
+    <figure className="mx-auto mt-8 flex max-w-3xl items-center gap-4 rounded-3xl border border-white/10 bg-white/[0.06] p-4 text-left sm:gap-5 sm:p-5">
+      <img src={STANDOUT.image} alt={STANDOUT.name} className="h-16 w-16 flex-none rounded-2xl object-cover sm:h-20 sm:w-20" />
+      <div className="min-w-0">
+        <Stars />
+        <blockquote className="mt-2 text-sm font-semibold leading-snug text-white sm:text-base">"{STANDOUT.quote}"</blockquote>
+        <figcaption className="mt-2 text-xs">
+          <span className="font-bold uppercase tracking-wider text-white">{STANDOUT.name}</span>
+          <span className="text-slate-400"> · {STANDOUT.role}</span>
+        </figcaption>
+      </div>
+    </figure>
+  );
+}
+
+// Proof row after the member video.
+const PROOF = [
   {
     pull: "This group is VASTLY underpriced for the value you are all bringing.",
     rest: "I have spent thousands of dollars on AI classes over the past three years.",
@@ -189,32 +182,11 @@ const CAROUSEL = [
     image: P("ben"),
   },
   {
-    pull: "A junior team member left earlier this year, yet my team's output, including my own, has only increased.",
-    rest: "For the first half of the year, I used Claude at a basic level. Since completing the Cohort, I'm a power user.",
-    name: "Jack Holuba",
-    role: "Private Family Office CRE Platform Executive",
-    image: P("jack"),
-  },
-  {
-    pull: "Easily one of the most practical AI resources in CRE.",
-    rest: "Instead of abstract AI talk, it delivers real, industry-specific workflows that actually work in production.",
-    name: "Isaac Herrera",
-    role: "CEO, Cobroker.AI",
-    image: P("isaac"),
-  },
-  {
-    pull: "Yours was much better!",
-    rest: "I ran your Prospecting Pipeline Claude skill against one I built myself.",
-    name: "Sam Harrell",
-    role: "Industrial Broker",
-    image: P("sam"),
-  },
-  {
-    pull: "It has really enhanced my business.",
-    rest: "Incredible mastermind group. This is the place to come.",
-    name: "Shawn Johanson",
-    role: "Owner, Sona Investments",
-    image: P("shawn"),
+    pull: "The monthly cost is an absolute no-brainer for anyone trying to improve.",
+    rest: "That could be as an individual or a company, crazy value.",
+    name: "Matt Cooper, CCIM",
+    role: "Principal Broker, Stride Commercial",
+    image: P("matt"),
   },
   {
     pull: "They're the ones to learn from.",
@@ -223,58 +195,35 @@ const CAROUSEL = [
     role: "Founder & Managing Broker, KZB Commercial Real Estate",
     image: P("blake"),
   },
-  {
-    pull: "They are testing several different platforms for use cases, which saves me a lot of time.",
-    rest: "CRE AI Studio is great for people in the CRE space of all different levels. I would highly recommend.",
-    name: "Milo Spector",
-    role: "Pathway Capital Group",
-    image: P("milo"),
-  },
 ];
 
-function CarouselCard({ t }) {
+function ProofRow() {
   return (
-    <figure className="flex h-full w-[84vw] flex-none gap-4 rounded-3xl border border-white/10 bg-white/[0.06] p-4 sm:w-[540px] sm:gap-5 sm:p-5">
-      <img src={t.image} alt={t.name} loading="lazy" className="h-24 w-24 flex-none rounded-2xl object-cover sm:h-40 sm:w-40" />
-      <div className="flex min-w-0 flex-col">
-        <Stars />
-        <blockquote className="mt-3">
-          <p className="text-base font-bold leading-snug text-white sm:text-lg">"{t.pull}</p>
-          <p className="mt-2 text-sm leading-relaxed text-slate-300">{t.rest}"</p>
-        </blockquote>
-        <figcaption className="mt-auto pt-4 text-xs">
-          <span className="font-bold uppercase tracking-wider text-white">{t.name}</span>
-          <span className="block text-slate-400">{t.role}</span>
-        </figcaption>
+    <section className="bg-white py-16 lg:py-20">
+      <div className="mx-auto grid max-w-6xl gap-5 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
+        {PROOF.map((t, i) => (
+          <motion.figure
+            key={t.name}
+            {...fade}
+            transition={{ duration: 0.45, delay: i * 0.08 }}
+            className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
+          >
+            <Stars />
+            <blockquote className="mt-3">
+              <p className="text-lg font-bold leading-snug text-slate-900">"{t.pull}</p>
+              <p className="mt-2 leading-relaxed text-slate-600">{t.rest}"</p>
+            </blockquote>
+            <figcaption className="mt-auto flex items-center gap-3 pt-5">
+              <img src={t.image} alt={t.name} loading="lazy" className="h-12 w-12 flex-none rounded-xl object-cover" />
+              <span className="text-sm">
+                <span className="block font-bold text-slate-900">{t.name}</span>
+                <span className="block text-slate-500">{t.role}</span>
+              </span>
+            </figcaption>
+          </motion.figure>
+        ))}
       </div>
-    </figure>
-  );
-}
-
-// Flowing carousel, as on Tom's page: scrolls on its own, pauses on hover, stops for reduced motion.
-function FlowingCarousel() {
-  const group = (hidden) => (
-    <div className="flex flex-none items-stretch gap-5 pr-5" aria-hidden={hidden || undefined}>
-      {CAROUSEL.map((t) => (
-        <CarouselCard key={t.name} t={t} />
-      ))}
-    </div>
-  );
-  return (
-    <div className="relative mt-10 overflow-hidden motion-reduce:overflow-x-auto">
-      <style>{`
-        @keyframes lp-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        .lp-track { animation: lp-marquee 110s linear infinite; }
-        .lp-track:hover { animation-play-state: paused; }
-        @media (prefers-reduced-motion: reduce) { .lp-track { animation: none; } .lp-track > div:last-child { display: none; } }
-      `}</style>
-      <div className="lp-track flex w-max">
-        {group(false)}
-        {group(true)}
-      </div>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-slate-950 sm:w-24" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-slate-950 sm:w-24" />
-    </div>
+    </section>
   );
 }
 

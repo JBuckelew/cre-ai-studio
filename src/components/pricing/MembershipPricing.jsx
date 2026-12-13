@@ -48,7 +48,7 @@ function goToStripe(baseUrl) {
 // checkout (e.g. Circle Paywalls on /membership) and the trial copy follows `checkout.trial`.
 // Without it (homepage, /FreeTrialPayment) the component behaves exactly as before: Stripe links from
 // src/lib/membershipPricing.js, 7-day trial on both plans.
-// Shape: { annual: url, monthly: url, trial: { annual: bool, monthly: bool }, source: "label for tracking" }
+// Shape: { annual: url, monthly: url, trial: { annual: bool, monthly: bool } } (see CIRCLE_CHECKOUT).
 function withUtm(baseUrl) {
   const url = new URL(baseUrl);
   const pageParams = new URLSearchParams(window.location.search);

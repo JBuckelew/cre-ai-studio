@@ -277,8 +277,8 @@ function MemberVideo() {
       </div>
       <div className="mt-6">
         <DraftNote dark>
-          Member video v6 (40 s, Matt, Shawn, Milo) holds this spot until the new recording. Matt says "give me a shout" in it;
-          confirm he is fine with that on a public page.
+          Member video v6 (40 s, Matt, Shawn, Milo) holds this spot. Matt says "give me a shout" in it: confirm he is fine with
+          that on a public page, or re-cut. His 45 s solo cut is on-screen text only and says "three founders"; re-cut before using it.
         </DraftNote>
       </div>
     </div>
@@ -326,14 +326,14 @@ function Hero() {
             className="mt-7 flex flex-col items-center gap-3"
           >
             <CtaButton size="lg" />
-            <p className="text-sm text-slate-400">7 days free, then $100/month. Cancel anytime.</p>
+            <p className="text-sm text-slate-400">Join hundreds of CRE professionals. 7 days free, then $100/month. Cancel anytime.</p>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.45 }}
-            className="mx-auto mt-10"
+            className="mx-auto mt-8"
           >
             <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-slate-500">Featured in</p>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 sm:gap-x-14">
@@ -341,10 +341,10 @@ function Hero() {
                 <img key={l.name} src={l.src} alt={l.name} title={l.name} className={`${l.h} w-auto opacity-75`} />
               ))}
             </div>
+            <StandoutQuote />
           </motion.div>
         </div>
 
-        <FlowingCarousel />
         <MemberVideo />
       </div>
     </section>

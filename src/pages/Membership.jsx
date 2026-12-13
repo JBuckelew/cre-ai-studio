@@ -16,8 +16,12 @@ import {
 } from "lucide-react";
 import { usePageMeta, setMeta } from "@/hooks/usePageMeta";
 import MembershipPricing from "@/components/pricing/MembershipPricing";
+import { CIRCLE_CHECKOUT } from "@/lib/membershipPricing";
 
-// DRAFT community-first landing page (branch "membership-landing-draft").
+// Community-first landing page. Live link-only since 12/9 (noindex). Round 4 on branch "membership-landing-draft-2" (12/12):
+// Circle Paywalls checkout, flowing carousel replaced by one standout testimonial under the hero plus testimonials
+// spread through the page (Tom: "don't stick them all in a carousel"), outcome rows image-left with a matching testimonial.
+// Earlier notes (round 3, branch "membership-landing-draft"):
 // Round 3 (12/9): laid out on Tom Ross's learn.community page, section for section:
 // full-width dark hero (no box) -> "Featured in" (3 logos) -> flowing photo testimonial carousel -> member video
 // -> 6 feature cards -> pain story (text) -> "An AI community built for CRE" + everything inside -> one big quote
@@ -51,9 +55,9 @@ function goTo(id) {
   };
 }
 
-// Draft notes mark anything that still needs a source or a decision. Hidden while the page is shared by link;
-// set SHOW_DRAFT_NOTES to true to see them again.
-const SHOW_DRAFT_NOTES = false;
+// Draft notes mark anything that still needs Topher. Hidden by default, so the link-only page never shows them;
+// add ?draft=1 to the URL to see them.
+const SHOW_DRAFT_NOTES = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("draft");
 function DraftNote({ children, dark = false }) {
   if (!SHOW_DRAFT_NOTES) return null;
   return (

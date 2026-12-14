@@ -1,5 +1,5 @@
 {
-  "name": "CRE | AI Studio",
+  "name": "CRE AI Studio",
   "site": {
     "installCommand": "npm install",
     "buildCommand": "npm run build",

@@ -5,7 +5,8 @@ import { queryClientInstance } from '@/lib/query-client'
 import VisualEditAgent from '@/lib/VisualEditAgent'
 import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig } from './pages.config'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import NotFound from './pages/NotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
@@ -74,6 +75,25 @@ const MainPage = mainPageKey ? Pages[mainPageKey] : <></>;
 const LayoutWrapper = ({ children, currentPageName }) => Layout ?
   <Layout currentPageName={currentPageName}>{children}</Layout>
   : <>{children}</>;
+
+const AdminGuard = ({ children }) => {
+  const { user, isAuthenticated, isLoadingAuth, navigateToLogin } = useAuth();
+  const needsLogin = !isLoadingAuth && !isAuthenticated;
+  useEffect(() => {
+    if (needsLogin) navigateToLogin();
+  }, [needsLogin]);
+  if (isLoadingAuth || needsLogin) {
+    return (
+      <div className="fixed inset-0 flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
+      </div>
+    );
+  }
+  if (user?.role !== 'admin') {
+    return <Navigate to="/" replace />;
+  }
+  return children;
+};
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, isAuthenticated, navigateToLogin } = useAuth();
@@ -378,7 +398,17 @@ const AuthenticatedApp = () => {
           <MainPage />
         </LayoutWrapper>
       } />
-      {Object.entries(Pages).map(([path, Page]) => (
+      <Route
+        path="/Admin"
+        element={
+          <AdminGuard>
+            <LayoutWrapper currentPageName="Admin">
+              <Pages.Admin />
+            </LayoutWrapper>
+          </AdminGuard>
+        }
+      />
+      {Object.entries(Pages).filter(([path]) => path !== 'Admin').map(([path, Page]) => (
         <Route
           key={path}
           path={`/${path}`}

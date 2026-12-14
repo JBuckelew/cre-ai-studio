@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const SITE_NAME = "CRE | AI Studio";
+const SITE_NAME = "CRE AI Studio";
 const BASE_URL = "https://creaistudio.com";
 
 function upsertMeta(selector, keyAttr, keyValue) {

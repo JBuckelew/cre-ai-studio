@@ -287,6 +287,38 @@ function MemberVideo() {
   );
 }
 
+// ---------- 1b. Newsletter-style nav pills under the hero sentence (12/15). Same pills as the 12/10 newsletter header:
+// equal width, fully rounded, uppercase, stepped navy #0B2545 / #1F3B5B / #3A5673. Thin white ring added for the dark hero.
+
+const NAV_PILLS = [
+  { label: "Community", href: "#inside", bg: "#0B2545", onClick: goTo("inside") },
+  { label: "Team Trainings", href: "/training", bg: "#1F3B5B" },
+  { label: "Consulting", href: "/Consulting", bg: "#3A5673" },
+];
+
+function NavPills() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.25 }}
+      className="mx-auto mt-6 grid max-w-xl grid-cols-3 gap-2 sm:gap-3"
+    >
+      {NAV_PILLS.map(({ label, href, bg, onClick }) => (
+        <a
+          key={label}
+          href={href}
+          onClick={onClick}
+          style={{ backgroundColor: bg }}
+          className="block whitespace-nowrap rounded-full px-2 py-3 text-center text-[11px] font-semibold uppercase leading-tight tracking-[0.08em] text-white ring-1 ring-inset ring-white/25 transition-all duration-300 hover:-translate-y-0.5 hover:ring-white/60 sm:text-[13px]"
+        >
+          {label}
+        </a>
+      ))}
+    </motion.div>
+  );
+}
+
 // ---------- 1a. Firm panel under the hero CTA (12/15): team training + consulting, visible but second to the trial ----------
 
 function FirmPanel() {
@@ -361,6 +393,7 @@ function Hero() {
             CRE AI Studio is the community for commercial real estate professionals who want to save time, win more deals,
             execute work, and accomplish their goals with AI.
           </motion.p>
+          <NavPills />
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}

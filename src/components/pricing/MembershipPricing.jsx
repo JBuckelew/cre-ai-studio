@@ -44,13 +44,37 @@ function goToStripe(baseUrl) {
   window.location.href = url.toString();
 }
 
-export default function MembershipPricing({ id = "pricing", showHeading = true, className = "" }) {
+// Optional per-page checkout. When `checkout` is passed, the button becomes a plain link to that page's
+// checkout (e.g. Circle Paywalls on /membership) and the trial copy follows `checkout.trial`.
+// Without it (homepage, /FreeTrialPayment) the component behaves exactly as before: Stripe links from
+// src/lib/membershipPricing.js, 7-day trial on both plans.
+// Shape: { annual: url, monthly: url, trial: { annual: bool, monthly: bool } } (see CIRCLE_CHECKOUT).
+function withUtm(baseUrl) {
+  const url = new URL(baseUrl);
+  const pageParams = new URLSearchParams(window.location.search);
+  ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach((key) => {
+    const value = pageParams.get(key);
+    if (value) url.searchParams.set(key, value);
+  });
+  return url.toString();
+}
+
+export default function MembershipPricing({
+  id = "pricing",
+  showHeading = true,
+  className = "",
+  checkout = null,
+  defaultCycle = "annual",
+}) {
   const pricing = getPricing();
   const { promo } = pricing;
-  const [cycle, setCycle] = useState("annual");
+  const [cycle, setCycle] = useState(defaultCycle);
   const [isProcessing, setIsProcessing] = useState(false);
   const isAnnual = cycle === "annual";
   const plan = isAnnual ? pricing.annual : pricing.monthly;
+  const checkoutUrl = checkout ? (isAnnual ? checkout.annual : checkout.monthly) : null;
+  const hasTrial = checkout ? !!(isAnnual ? checkout.trial?.annual : checkout.trial?.monthly) : true;
+  const trialOnMonthlyOnly = !!checkout && !checkout.trial?.annual && !!checkout.trial?.monthly;
 
   const handleCheckout = () => {
     if (!plan.stripe_url) return;
@@ -76,7 +100,9 @@ export default function MembershipPricing({ id = "pricing", showHeading = true, 
               One membership. Everything in the Studio.
             </h2>
             <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
-              Start with a {pricing.trialDays}-day free trial. Cancel anytime.
+              {trialOnMonthlyOnly
+                ? `Monthly starts with a ${pricing.trialDays}-day free trial. Cancel anytime.`
+                : `Start with a ${pricing.trialDays}-day free trial. Cancel anytime.`}
             </p>
           </div>
         )}
@@ -169,6 +195,28 @@ export default function MembershipPricing({ id = "pricing", showHeading = true, 
                 )}
               </div>
 
+              {checkout ? (
+                <a
+                  href={checkoutUrl}
+                  data-checkout={isAnnual ? "annual" : "monthly"}
+                  onClick={(e) => {
+                    try {
+                      trackBeginCheckout(isAnnual ? "annual" : "monthly");
+                      e.currentTarget.href = withUtm(checkoutUrl);
+                    } catch (err) {
+                      console.error("Checkout link error:", err);
+                    }
+                  }}
+                  className={`mt-7 inline-flex h-14 w-full items-center justify-center rounded-full text-base sm:text-lg font-bold group ${
+                    isAnnual
+                      ? "bg-yellow-400 text-black hover:bg-yellow-300"
+                      : "bg-gradient-to-r from-purple-600 via-blue-600 to-blue-500 text-white hover:opacity-90"
+                  }`}
+                >
+                  {hasTrial ? `Start My ${pricing.trialDays}-Day Free Trial` : "Join Annual Membership"}
+                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                </a>
+              ) : (
               <Button
                 size="lg"
                 onClick={handleCheckout}
@@ -193,10 +241,13 @@ export default function MembershipPricing({ id = "pricing", showHeading = true, 
                   </>
                 )}
               </Button>
+              )}
               <p className="mt-3 text-center text-sm text-slate-400">
-                {pricing.trialDays} days free, then{" "}
+                {hasTrial ? `${pricing.trialDays} days free, then ` : ""}
                 {isAnnual
-                  ? `$${pricing.annual.yearlyTotal.toLocaleString()} for your first year.`
+                  ? hasTrial
+                    ? `$${pricing.annual.yearlyTotal.toLocaleString()} for your first year.`
+                    : `$${pricing.annual.yearlyTotal.toLocaleString()} billed once a year.`
                   : `$${pricing.monthly.price}/month.`}
               </p>
             </div>

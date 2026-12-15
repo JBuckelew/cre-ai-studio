@@ -18,6 +18,16 @@ export const BASE_PLAN = {
   trialDays: 7,
 };
 
+// Circle Paywalls checkout (paywall 163597 "CRE AI Studio Membership"). Used ONLY by /membership
+// (src/pages/Membership.jsx passes it to MembershipPricing as `checkout`). The homepage and
+// /FreeTrialPayment keep the Stripe links in BASE_PLAN above until they are switched on purpose.
+// Trial: 7 days on monthly. Annual shows no trial (not confirmed on the paywall).
+export const CIRCLE_CHECKOUT = {
+  annual: "https://cre-ai-studio.circle.so/checkout/membership?price_id=347814", // $960/yr
+  monthly: "https://cre-ai-studio.circle.so/checkout/membership?price_id=347813", // $100/mo, 7-day free trial
+  trial: { annual: false, monthly: true },
+};
+
 // Promo windows. Set enabled: true and fill in the Stripe links to turn one on.
 // starts/ends are ISO timestamps (ET offset). The promo shows only inside the window.
 export const PROMOS = [

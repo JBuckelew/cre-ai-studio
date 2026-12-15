@@ -18,7 +18,8 @@ export default function Layout({ children, currentPageName }) {
   // Set robots in one place on every route change.
   useEffect(() => {
     const isPreviewHost = !["creaistudio.com", "www.creaistudio.com"].includes(window.location.hostname);
-    const NOINDEX_PATHS = ["/workshopdashboard","/paymentsuccess","/workshopthankyou","/admin"];
+    // /membership and /workshops/team-training are link-only drafts: their own noindex effect runs before this one.
+    const NOINDEX_PATHS = ["/workshopdashboard","/paymentsuccess","/workshopthankyou","/admin","/membership","/workshops/team-training"];
     const isPrivatePage = NOINDEX_PATHS.includes(location.pathname.toLowerCase().replace(/\/+$/, ""));
     setMeta("robots", isPreviewHost || isPrivatePage || getNotFoundFlag() ? "noindex, nofollow" : "index, follow");
   }, [location.pathname]);

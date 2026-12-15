@@ -13,6 +13,8 @@ import {
   Plus,
   Minus,
   Play,
+  Presentation,
+  Compass,
 } from "lucide-react";
 import { usePageMeta, setMeta } from "@/hooks/usePageMeta";
 import MembershipPricing from "@/components/pricing/MembershipPricing";
@@ -327,6 +329,16 @@ function Hero() {
           >
             <CtaButton size="lg" />
             <p className="text-sm text-slate-400">Join hundreds of CRE professionals. 7 days free, then $100/month. Cancel anytime.</p>
+            <p className="mt-2 text-sm text-slate-300">
+              Looking to bring AI to your firm?{" "}
+              <a href="/training" className="font-semibold text-blue-300 underline underline-offset-4 hover:text-white">
+                Team Training
+              </a>
+              <span className="mx-2 text-slate-500">|</span>
+              <a href="/Consulting" className="font-semibold text-blue-300 underline underline-offset-4 hover:text-white">
+                AI Consulting
+              </a>
+            </p>
           </motion.div>
 
           <motion.div
@@ -658,6 +670,67 @@ function BigQuote() {
           </div>
         </figcaption>
       </motion.figure>
+    </section>
+  );
+}
+
+// ---------- 5b. For teams and firms (12/15, from ChatGPT's 12/15 notes: keep team training and consulting visible) ----------
+// Copy reuses the homepage HeroPaths lines and the About page ("separate service, delivered by Jonathan and Topher").
+
+const FIRM_PATHS = [
+  {
+    title: "Team Training",
+    icon: Presentation,
+    detail: "Private AI workshops built for your company.",
+    href: "/training",
+    cta: "See team training",
+  },
+  {
+    title: "AI Consulting",
+    icon: Compass,
+    detail: "AI built into the way your firm already works.",
+    href: "/Consulting",
+    cta: "See consulting",
+  },
+];
+
+function ForFirms() {
+  return (
+    <section id="firms" className="bg-white pb-16 lg:pb-24">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <motion.div {...fade} className="mx-auto max-w-3xl text-center">
+          <Eyebrow>For teams and firms</Eyebrow>
+          <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-5xl">
+            Bringing AI to your <Scribble>whole firm?</Scribble>
+          </h2>
+          <p className="mt-6 text-lg leading-relaxed text-slate-600">
+            Jonathan and Topher have trained brokerage teams at CBRE Canada, KLNB and The Stubblebine Company. Team training
+            and consulting are separate from the membership.
+          </p>
+        </motion.div>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {FIRM_PATHS.map(({ title, icon: Icon, detail, href, cta }) => (
+            <motion.a
+              key={title}
+              {...fade}
+              href={href}
+              className="group flex flex-col justify-between gap-6 rounded-3xl border border-slate-200 bg-slate-50/60 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg sm:p-8"
+            >
+              <div>
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white">
+                  <Icon className="h-6 w-6" />
+                </span>
+                <h3 className="mt-5 text-2xl font-black text-slate-900">{title}</h3>
+                <p className="mt-2 text-lg leading-relaxed text-slate-600">{detail}</p>
+              </div>
+              <span className="inline-flex items-center font-bold text-blue-600">
+                {cta}
+                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </span>
+            </motion.a>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
@@ -1007,6 +1080,7 @@ export default function Membership() {
       <Pain />
       <Inside />
       <BigQuote />
+      <ForFirms />
       <FitCheck />
       <Founders />
       <Wall />

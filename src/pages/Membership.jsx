@@ -302,7 +302,7 @@ function NavPills() {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.25 }}
-      className="mx-auto mt-6 grid max-w-xl grid-cols-3 gap-2 sm:gap-3"
+      className="mx-auto mt-6 grid max-w-xl grid-cols-3 gap-1.5 sm:gap-3"
     >
       {NAV_PILLS.map(({ label, href, bg, onClick }) => (
         <a
@@ -310,7 +310,7 @@ function NavPills() {
           href={href}
           onClick={onClick}
           style={{ backgroundColor: bg }}
-          className="block whitespace-nowrap rounded-full px-2 py-3 text-center text-[11px] font-semibold uppercase leading-tight tracking-[0.08em] text-white ring-1 ring-inset ring-white/25 transition-all duration-300 hover:-translate-y-0.5 hover:ring-white/60 sm:text-[13px]"
+          className="block whitespace-nowrap rounded-full px-1 py-3 text-center text-[10px] font-semibold uppercase leading-tight tracking-[0.02em] text-white sm:px-2 sm:tracking-[0.08em] ring-1 ring-inset ring-white/25 transition-all duration-300 hover:-translate-y-0.5 hover:ring-white/60 sm:text-[13px]"
         >
           {label}
         </a>

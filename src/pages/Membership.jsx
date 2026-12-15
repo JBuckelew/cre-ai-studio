@@ -295,7 +295,7 @@ function FirmPanel() {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.38 }}
-      className="mx-auto mt-10 max-w-3xl rounded-3xl border border-white/15 bg-white/[0.06] p-5 text-left shadow-[0_20px_60px_-30px_rgba(59,130,246,0.6)] backdrop-blur-md sm:p-6"
+      className="mx-auto mt-10 max-w-4xl rounded-3xl border border-white/15 bg-white/[0.06] p-5 text-left shadow-[0_20px_60px_-30px_rgba(59,130,246,0.6)] backdrop-blur-md sm:p-6"
     >
       <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div className="md:max-w-xs">

@@ -297,27 +297,27 @@ function FirmPanel() {
       transition={{ duration: 0.6, delay: 0.38 }}
       className="mx-auto mt-10 max-w-4xl rounded-3xl border border-white/15 bg-white/[0.06] p-5 text-left shadow-[0_20px_60px_-30px_rgba(59,130,246,0.6)] backdrop-blur-md sm:p-6"
     >
-      <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-        <div className="md:max-w-xs">
+      <div>
+        <div className="text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">For teams and firms</p>
           <p className="mt-1.5 text-xl font-black leading-snug text-white sm:text-2xl">Bringing AI to your whole firm?</p>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 md:flex-none">
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {FIRM_PATHS.map(({ title, icon: Icon, detail, href }) => (
             <a
               key={title}
               href={href}
-              className="group flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300/70 hover:bg-white/15"
+              className="group flex items-center gap-4 rounded-2xl border border-white/20 bg-white/10 px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300/70 hover:bg-white/15"
             >
-              <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-blue-500/25 text-blue-200 ring-1 ring-inset ring-blue-300/30 group-hover:text-white">
+              <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-blue-500/25 text-blue-200 ring-1 ring-inset ring-blue-300/30 group-hover:text-white">
                 <Icon className="h-5 w-5" />
               </span>
               <span className="min-w-0">
-                <span className="flex items-center gap-1.5 text-base font-bold text-white">
+                <span className="flex items-center gap-1.5 text-lg font-bold text-white">
                   {title}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
-                <span className="block text-sm leading-snug text-slate-300">{detail}</span>
+                <span className="mt-0.5 block text-sm leading-snug text-slate-300">{detail}</span>
               </span>
             </a>
           ))}

@@ -149,10 +149,10 @@ const fade = {
 // Round 4: no carousel. One standout quote under the hero, three proof cards after the video, one matching
 // testimonial per outcome row, one big quote, and the wall before pricing.
 
-// Standout testimonial under the hero. Same trimmed wording as the Circle paywall checkout (12/8, Topher approved).
+// Standout testimonial under the hero.
 const STANDOUT = {
   quote:
-    "The cohort completely changed how we run our acquisitions business. Work that used to take me days of grinding now comes back in a fraction of the time and in our format.",
+    "We've built our own Claude skills for scoring sites, screening deals, sourcing off-market properties and drafting LOIs, so work that used to take me days of grinding now comes back in a fraction of the time and in our format. They break it down into easy to follow and replicate steps that were very approachable. I'd recommend it to any CRE operator who wants to actually use AI instead of just reading about it.",
   name: "Mark Robinson, CCIM",
   role: "Principal, PrimeSite",
   image: P("mark"),
@@ -572,13 +572,6 @@ const INSIDE = [
     ],
     image: SHOTS.cohort,
     alt: "The Claude Six-Part Course inside CRE AI Studio",
-    testimonial: {
-      quote:
-        "With the Cohort's direction, we've built our own Claude skills for scoring sites, screening deals, sourcing off-market properties and drafting LOIs, so work that used to take me days of grinding now comes back in a fraction of the time and in our format.",
-      name: "Mark Robinson, CCIM",
-      role: "Principal, PrimeSite",
-      image: P("mark"),
-    },
   },
 ];
 

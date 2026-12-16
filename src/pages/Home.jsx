@@ -32,6 +32,18 @@ export default function Home() {
   });
   return (
     <>
+      <style>{`
+        @media (max-width: 374px) {
+          #inside h2 .whitespace-nowrap { font-size: 7.6vw; }
+          main .gap-5 > img.h-24 { width: 4.25rem; height: 4.25rem; }
+        }
+        @media (min-width: 768px) and (max-width: 910px) {
+          nav > div { padding-inline: .5rem; }
+          nav > div > div:first-child { gap: .625rem; white-space: nowrap; }
+          nav > div > div:first-child a { padding-inline: .3rem; font-size: .8rem; }
+          nav > div > div:first-child button { margin-left: .25rem; padding-inline: .5rem; font-size: .8rem; }
+        }
+      `}</style>
       <MembershipContent additionalFaqs={additionalFaqs} />
       <script type="application/ld+json" id="creaistudio-home-faqpage">{JSON.stringify(homeFaqJsonLd)}</script>
     </>

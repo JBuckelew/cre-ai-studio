@@ -287,38 +287,6 @@ function MemberVideo() {
   );
 }
 
-// ---------- 1b. Newsletter-style nav pills under the hero sentence (12/15). Same pills as the 12/10 newsletter header:
-// equal width, fully rounded, uppercase, stepped navy #0B2545 / #1F3B5B / #3A5673. Thin white ring added for the dark hero.
-
-const NAV_PILLS = [
-  { label: "Community", href: "#inside", bg: "#0B2545", onClick: goTo("inside") },
-  { label: "Team Trainings", href: "/training", bg: "#1F3B5B" },
-  { label: "Consulting", href: "/Consulting", bg: "#3A5673" },
-];
-
-function NavPills() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.25 }}
-      className="mx-auto mt-6 grid max-w-xl grid-cols-3 gap-1.5 sm:gap-3"
-    >
-      {NAV_PILLS.map(({ label, href, bg, onClick }) => (
-        <a
-          key={label}
-          href={href}
-          onClick={onClick}
-          style={{ backgroundColor: bg }}
-          className="block whitespace-nowrap rounded-full px-1 py-3 text-center text-[10px] font-semibold uppercase leading-tight tracking-[0.02em] text-white sm:px-2 sm:tracking-[0.08em] ring-1 ring-inset ring-white/25 transition-all duration-300 hover:-translate-y-0.5 hover:ring-white/60 sm:text-[13px]"
-        >
-          {label}
-        </a>
-      ))}
-    </motion.div>
-  );
-}
-
 // ---------- 1a. Firm panel under the hero CTA (12/15): team training + consulting, visible but second to the trial ----------
 
 function FirmPanel() {
@@ -327,29 +295,28 @@ function FirmPanel() {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.38 }}
-      className="mx-auto mt-10 max-w-3xl rounded-3xl border border-white/15 bg-white/[0.06] p-5 text-left shadow-[0_20px_60px_-30px_rgba(59,130,246,0.6)] backdrop-blur-md sm:p-6"
+      className="mx-auto mt-5 max-w-3xl rounded-3xl border border-white/15 bg-white/[0.06] p-3.5 text-left shadow-[0_20px_60px_-30px_rgba(59,130,246,0.6)] backdrop-blur-md sm:mt-8 sm:px-5 sm:pb-5 sm:pt-[18px]"
     >
       <div>
-        <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">For teams and firms</p>
-          <p className="mt-1.5 text-xl font-black leading-snug text-white sm:text-2xl">Bringing AI to your whole firm?</p>
-        </div>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          {FIRM_PATHS.map(({ title, icon: Icon, detail, href }) => (
+        <h2 className="text-center text-[11px] font-bold uppercase leading-4 tracking-[0.12em] text-amber-300 sm:text-xs sm:tracking-[0.2em]">
+          For commercial real estate firms
+        </h2>
+        <div className="mt-3 grid gap-2.5 sm:mt-3.5 sm:grid-cols-2 sm:gap-3">
+          {FIRM_PATHS.map(({ title, panelTitle, icon: Icon, panelDetail, href }) => (
             <a
               key={title}
               href={href}
-              className="group flex items-center gap-4 rounded-2xl border border-white/20 bg-white/10 px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300/70 hover:bg-white/15"
+              className="group flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-3 py-3 md:gap-3.5 md:px-4 md:py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300/70 hover:bg-white/15"
             >
-              <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-blue-500/25 text-blue-200 ring-1 ring-inset ring-blue-300/30 group-hover:text-white">
+              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-blue-500/25 min-[370px]:h-[42px] min-[370px]:w-[42px] text-blue-200 ring-1 ring-inset ring-blue-300/30 group-hover:text-white">
                 <Icon className="h-5 w-5" />
               </span>
               <span className="min-w-0">
-                <span className="flex items-center gap-1.5 text-lg font-bold text-white">
-                  {title}
+                <span className="flex items-center gap-1.5 text-base font-bold text-white md:text-[17px]">
+                  {panelTitle ?? title}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
-                <span className="mt-0.5 block text-sm leading-snug text-slate-300">{detail}</span>
+                <span className="mt-0.5 block text-pretty text-sm leading-snug text-slate-300 sm:text-balance">{panelDetail}</span>
               </span>
             </a>
           ))}
@@ -393,7 +360,6 @@ function Hero() {
             CRE AI Studio is the community for commercial real estate professionals who want to save time, win more deals,
             execute work, and accomplish their goals with AI.
           </motion.p>
-          <NavPills />
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -745,6 +711,8 @@ function BigQuote() {
 const FIRM_PATHS = [
   {
     title: "Team Training",
+    panelTitle: "AI Training for Teams",
+    panelDetail: "Private workshops with the AI tools your team already uses.",
     icon: Presentation,
     detail: "Private AI workshops built for your company.",
     href: "/training",
@@ -752,6 +720,7 @@ const FIRM_PATHS = [
   },
   {
     title: "AI Consulting",
+    panelDetail: "We build AI tools and automations that fit how your team works.",
     icon: Compass,
     detail: "AI built into the way your firm already works.",
     href: "/Consulting",

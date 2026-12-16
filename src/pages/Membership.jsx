@@ -349,7 +349,7 @@ function Hero() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="mx-auto mt-4 max-w-5xl text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.6rem]"
           >
-            Save time and <Scribble>win more deals</Scribble> in commercial real estate with AI
+            Save time and <Scribble>win more deals</Scribble> with AI for commercial real estate
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}

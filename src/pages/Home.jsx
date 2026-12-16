@@ -1,12 +1,28 @@
 import React from "react";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import HeroSection from "../components/landing/HeroSection";
-import StudioTourSection from "../components/landing/StudioTourSection";
-import ToolsSection from "../components/landing/ToolsSection";
-import MissionSection from "../components/landing/MissionSection";
-import TestimonialsSection from "../components/landing/TestimonialsSection";
-import HomeFaq from "../components/landing/HomeFaq";
-import MembershipPricing from "../components/pricing/MembershipPricing";
+import { MembershipContent } from "./Membership";
+import { HOME_FAQS, homeFaqJsonLd } from "../components/landing/HomeFaq";
+
+// Preserve the homepage's original questions and links inside the membership accordion.
+const resources = {
+  "underwriting": "/use-cases/task/underwriting",
+  "Claude": "/use-cases/tool/claude",
+  "live AI workshops": "/Workshops",
+  "property management": "/use-cases/ai-for-property-management-grok-bot-staff",
+  "lease abstraction": "/use-cases/ai-lease-abstraction-claude-chatgpt-template",
+  "7-day free trial": "/#pricing",
+};
+const resourcePattern = new RegExp("(" + Object.keys(resources).join("|") + ")", "g");
+const additionalFaqs = HOME_FAQS.map(({ q, a }) => {
+  const used = new Set();
+  const answer = a.split(resourcePattern).map((part, i) => {
+    if (!(i % 2) || used.has(part)) return part;
+    used.add(part);
+    return <a key={i} href={resources[part]} className="text-blue-700 underline underline-offset-2">{part}</a>;
+  });
+  return { q, a: answer };
+});
+
 export default function Home() {
   usePageMeta({
     title: "CRE AI Studio | Learn to Use AI for Commercial Real Estate",
@@ -15,13 +31,9 @@ export default function Home() {
     appendSiteName: false,
   });
   return (
-    <div className="min-h-screen bg-slate-50">
-      <HeroSection />
-      <MembershipPricing id="pricing" className="pb-12 sm:pb-16" />
-      <TestimonialsSection />
-      <StudioTourSection />
-      <MissionSection />
-      <HomeFaq />
-    </div>
+    <>
+      <MembershipContent additionalFaqs={additionalFaqs} />
+      <script type="application/ld+json" id="creaistudio-home-faqpage">{JSON.stringify(homeFaqJsonLd)}</script>
+    </>
   );
 }

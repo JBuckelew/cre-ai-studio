@@ -44,7 +44,7 @@ export default function Home() {
           nav > div > div:first-child button { margin-left: .25rem; padding-inline: .5rem; font-size: .8rem; }
         }
       `}</style>
-      <MembershipContent additionalFaqs={additionalFaqs} />
+      <MembershipContent additionalFaqs={additionalFaqs} defaultCycle="annual" />
       <script type="application/ld+json" id="creaistudio-home-faqpage">{JSON.stringify(homeFaqJsonLd)}</script>
     </>
   );

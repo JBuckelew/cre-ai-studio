@@ -1112,7 +1112,7 @@ export default function Membership() {
 }
 
 // Only the standalone route owns /membership metadata and noindex.
-export function MembershipContent({ additionalFaqs = [] }) {
+export function MembershipContent({ additionalFaqs = [], defaultCycle = "monthly" }) {
   const content = useRef(null);
   useEffect(() => {
     const container = content.current;
@@ -1155,7 +1155,7 @@ export function MembershipContent({ additionalFaqs = [] }) {
       <Founders />
       <Wall />
       <div className="bg-white py-16 lg:py-24">
-        <MembershipPricing id="pricing" checkout={CIRCLE_CHECKOUT} defaultCycle="monthly" />
+        <MembershipPricing id="pricing" checkout={CIRCLE_CHECKOUT} defaultCycle={defaultCycle} />
       </div>
       <Faqs additionalFaqs={additionalFaqs} />
       <FinalCta />

@@ -50,11 +50,24 @@ const LOGOS = [
   { name: "Multifamily Media Network", src: "/logos/mmn-white.svg", h: "h-8 sm:h-10" },
 ];
 
-function goTo(id) {
-  return (e) => {
-    if (e) e.preventDefault();
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+// Keep plan, price and checkout in view when the sticky navigation takes up much of the screen.
+function showPricing(behavior = "auto") {
+  const section = document.getElementById("pricing");
+  if (!section) return;
+  const header = (document.querySelector("nav")?.offsetHeight || 0) + 12;
+  const checkout = section.querySelector("a[data-checkout]");
+  const top = section.getBoundingClientRect().top;
+  const bottom = checkout ? checkout.getBoundingClientRect().bottom : top;
+  const delta = Math.max(top - header, bottom + 40 - window.innerHeight);
+  window.scrollBy({ top: delta, behavior });
+}
+
+function startTrial(event) {
+  event.preventDefault();
+  const pricing = document.getElementById("pricing");
+  const monthly = Array.from(pricing?.querySelectorAll('[role="tab"]') || []).find(tab => tab.textContent.trim() === "Monthly");
+  if (monthly?.getAttribute("aria-selected") === "false") monthly.click();
+  requestAnimationFrame(() => showPricing(window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"));
 }
 
 // Draft notes mark anything that still needs Topher. Hidden by default, so the link-only page never shows them;
@@ -79,7 +92,7 @@ function CtaButton({ children = "Start your 7-day free trial", size = "md", clas
   return (
     <a
       href="#pricing"
-      onClick={goTo("pricing")}
+      onClick={startTrial}
       className={`group inline-flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-amber-500 font-bold text-white shadow-lg shadow-blue-600/25 transition-all duration-300 hover:opacity-90 hover:shadow-xl ${sizes[size]} ${className}`}
     >
       {children}
@@ -1115,7 +1128,9 @@ export function MembershipContent({ additionalFaqs = [] }) {
     if (observer) observer.observe(nav);
     const frame = requestAnimationFrame(() => {
       const anchor = document.getElementById(window.location.hash.slice(1));
-      if (anchor && container.contains(anchor)) anchor.scrollIntoView({ block: 'start' });
+      if (!anchor || !container.contains(anchor)) return;
+      if (anchor.id === 'pricing') showPricing();
+      else anchor.scrollIntoView({ block: 'start' });
     });
     return () => {
       cancelAnimationFrame(frame);

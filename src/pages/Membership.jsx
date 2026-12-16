@@ -59,7 +59,7 @@ function goTo(id) {
 
 // Draft notes mark anything that still needs Topher. Hidden by default, so the link-only page never shows them;
 // add ?draft=1 to the URL to see them.
-const SHOW_DRAFT_NOTES = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("draft");
+const SHOW_DRAFT_NOTES = typeof window !== "undefined" && !["creaistudio.com", "www.creaistudio.com"].includes(window.location.hostname) && new URLSearchParams(window.location.search).has("draft");
 function DraftNote({ children, dark = false }) {
   if (!SHOW_DRAFT_NOTES) return null;
   return (
@@ -580,7 +580,7 @@ function InsideRow({ item, flip }) {
     <motion.div {...fade} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
       <div className={`relative ${flip ? "lg:order-2" : ""}`}>
         <div className="rounded-[2rem] bg-white p-3 shadow-xl shadow-blue-900/10 ring-1 ring-blue-100 sm:p-4">
-          <img src={item.image} alt={item.alt} loading="lazy" className="w-full rounded-2xl" />
+          <img src={item.image} alt={item.alt} width="1600" height="1156" loading="lazy" className="w-full rounded-2xl" />
         </div>
         {item.founders && (
           <div className="absolute -bottom-6 left-6 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl ring-1 ring-slate-100">
@@ -1010,10 +1010,10 @@ const FAQS = [
   },
 ];
 
-function Faqs() {
+function Faqs({ additionalFaqs }) {
   const [open, setOpen] = useState(0);
   return (
-    <section className="bg-white py-16 lg:py-24">
+    <section id="faq" className="bg-white py-16 lg:py-24">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-24">
@@ -1033,7 +1033,7 @@ function Faqs() {
           </div>
         </div>
         <div className="space-y-3 lg:col-span-7">
-          {FAQS.map((f, i) => {
+          {[...FAQS, ...additionalFaqs].map((f, i) => {
             const isOpen = open === i;
             return (
               <div key={f.q} className="rounded-2xl bg-slate-50 ring-1 ring-slate-200/70">
@@ -1052,7 +1052,7 @@ function Faqs() {
                     {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                   </span>
                 </button>
-                {isOpen && <div className="px-6 pb-6 text-base leading-relaxed text-slate-600">{f.a}</div>}
+                <div hidden={!isOpen} className="px-6 pb-6 text-base leading-relaxed text-slate-600">{f.a}</div>
               </div>
             );
           })}
@@ -1089,14 +1089,42 @@ export default function Membership() {
     appendSiteName: false,
   });
 
-  // Draft: keep out of search until it ships.
+  // The separate campaign URL remains excluded from search.
   useEffect(() => {
     setMeta("robots", "noindex, nofollow");
     return () => document.head.querySelector('meta[name="robots"]')?.remove();
   }, []);
 
+  return <MembershipContent />;
+}
+
+// Only the standalone route owns /membership metadata and noindex.
+export function MembershipContent({ additionalFaqs = [] }) {
+  const content = useRef(null);
+  useEffect(() => {
+    const container = content.current;
+    const nav = document.querySelector('nav');
+    if (!container) return;
+    const targets = container.querySelectorAll('[id]');
+    const updateOffsets = () => {
+      const offset = (nav?.offsetHeight || 0) + 12;
+      targets.forEach(target => { target.style.scrollMarginTop = offset + 'px'; });
+    };
+    updateOffsets();
+    const observer = nav && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateOffsets) : null;
+    if (observer) observer.observe(nav);
+    const frame = requestAnimationFrame(() => {
+      const anchor = document.getElementById(window.location.hash.slice(1));
+      if (anchor && container.contains(anchor)) anchor.scrollIntoView({ block: 'start' });
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+    };
+  }, []);
+
   return (
-    <div className="min-h-screen bg-white">
+    <div ref={content} className="min-h-screen bg-white">
       {SHOW_DRAFT_NOTES && (
         <div className="bg-amber-400 px-4 py-2 text-center text-sm font-bold text-black">
           DRAFT NOTES ON (?draft=1). Yellow boxes mark items that still need Topher. Without ?draft they never show.
@@ -1105,16 +1133,16 @@ export default function Membership() {
       <Hero />
       <ProofRow />
       <Pain />
-      <Inside />
+      <div id="whats-included"><Inside /></div>
       <BigQuote />
-      <ForFirms />
+      <div id="training-consulting"><ForFirms /></div>
       <FitCheck />
       <Founders />
       <Wall />
       <div className="bg-white py-16 lg:py-24">
         <MembershipPricing id="pricing" checkout={CIRCLE_CHECKOUT} defaultCycle="monthly" />
       </div>
-      <Faqs />
+      <Faqs additionalFaqs={additionalFaqs} />
       <FinalCta />
     </div>
   );

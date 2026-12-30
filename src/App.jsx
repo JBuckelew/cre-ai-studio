@@ -67,6 +67,37 @@ import UseCaseMcpsForCommercialRealEstate from './pages/UseCaseMcpsForCommercial
 import UseCaseBuildiumApiClaudePropertyManagement from './pages/UseCaseBuildiumApiClaudePropertyManagement';
 import UseCaseInvoiceProcessingAutomationCreYardi from './pages/UseCaseInvoiceProcessingAutomationCreYardi';
 import UseCaseClaudeSkillsCommercialRealEstateDealAnalyzer from './pages/UseCaseClaudeSkillsCommercialRealEstateDealAnalyzer';
+import UseCaseHowToCreateAClaudeSkillForTeams from './pages/UseCaseHowToCreateAClaudeSkillForTeams';
+import UseCaseClaudeExcelSkillUnderwritingRules from './pages/UseCaseClaudeExcelSkillUnderwritingRules';
+import UseCase1passwordForAgentsAiLoginCre from './pages/UseCase1passwordForAgentsAiLoginCre';
+import UseCaseClaudeCodeTipsAndTricksCreBuilders from './pages/UseCaseClaudeCodeTipsAndTricksCreBuilders';
+import UseCaseCommercialRealEstateDueDiligenceChecklistClaudeSkill from './pages/UseCaseCommercialRealEstateDueDiligenceChecklistClaudeSkill';
+import UseCaseClaudeEffortLevelTestPrompt from './pages/UseCaseClaudeEffortLevelTestPrompt';
+import UseCaseHowToInstallClaudeSkillsCreLibrary from './pages/UseCaseHowToInstallClaudeSkillsCreLibrary';
+import UseCaseTenantMarketSurveyChatgptMapbox from './pages/UseCaseTenantMarketSurveyChatgptMapbox';
+import UseCaseLpReportingInvestorUpdateClaudeSkill from './pages/UseCaseLpReportingInvestorUpdateClaudeSkill';
+import UseCaseDueDiligenceRequestListClaudeCode from './pages/UseCaseDueDiligenceRequestListClaudeCode';
+import UseCaseHowToFindTaxDelinquentPropertiesCodeViolations from './pages/UseCaseHowToFindTaxDelinquentPropertiesCodeViolations';
+import UseCaseAiForFinancialAnalysisPinCheck from './pages/UseCaseAiForFinancialAnalysisPinCheck';
+import UseCaseRetailerMapClaudeCoworkSkill from './pages/UseCaseRetailerMapClaudeCoworkSkill';
+import UseCaseMultipleAiToolsClaudeCodeNotebooklmManus from './pages/UseCaseMultipleAiToolsClaudeCodeNotebooklmManus';
+import UseCaseClaudeDesignSystemCreInvestorDecks from './pages/UseCaseClaudeDesignSystemCreInvestorDecks';
+import UseCaseRelayAppAlternativeEmailLeadsToCrm from './pages/UseCaseRelayAppAlternativeEmailLeadsToCrm';
+import UseCaseClaudeMcpConnectorsLinkedinLeadListApifyApollo from './pages/UseCaseClaudeMcpConnectorsLinkedinLeadListApifyApollo';
+import UseCaseCommercialRealEstateProspectingClaudeCowork from './pages/UseCaseCommercialRealEstateProspectingClaudeCowork';
+import UseCaseClaudeWritingStyleVoiceMd from './pages/UseCaseClaudeWritingStyleVoiceMd';
+import UseCaseAiAgentVsWorkflowClaudeSkillsCre from './pages/UseCaseAiAgentVsWorkflowClaudeSkillsCre';
+import UseCaseAiAgentsForRealEstateExplained from './pages/UseCaseAiAgentsForRealEstateExplained';
+import UseCaseAiPromptFrameworkCommercialRealEstate from './pages/UseCaseAiPromptFrameworkCommercialRealEstate';
+import UseCaseAiInCommercialRealEstateLiveWorkshop from './pages/UseCaseAiInCommercialRealEstateLiveWorkshop';
+import UseCaseHowToFindOutWhoOwnsACommercialProperty from './pages/UseCaseHowToFindOutWhoOwnsACommercialProperty';
+import UseCaseAiTrainingForEmployeesCreProfessionals from './pages/UseCaseAiTrainingForEmployeesCreProfessionals';
+import UseCaseHowToSetUpClaudeCoworkClaudeMd from './pages/UseCaseHowToSetUpClaudeCoworkClaudeMd';
+import UseCaseClaudeChatVsCoworkVsClaudeCodeCre from './pages/UseCaseClaudeChatVsCoworkVsClaudeCodeCre';
+import UseCaseOverRelianceOnAiCreUnderwriting from './pages/UseCaseOverRelianceOnAiCreUnderwriting';
+import UseCaseAiGovernanceFrameworkCommercialRealEstate from './pages/UseCaseAiGovernanceFrameworkCommercialRealEstate';
+import UseCaseHowToUseClaudeDesignCreDecks from './pages/UseCaseHowToUseClaudeDesignCreDecks';
+import UseCaseChatgptFreeVsPaidCreFirms from './pages/UseCaseChatgptFreeVsPaidCreFirms';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -386,6 +417,161 @@ const AuthenticatedApp = () => {
       <Route path="/use-cases/claude-skills-commercial-real-estate-deal-analyzer" element={
         <LayoutWrapper currentPageName="UseCaseClaudeSkillsCommercialRealEstateDealAnalyzer">
           <UseCaseClaudeSkillsCommercialRealEstateDealAnalyzer />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/how-to-create-a-claude-skill-for-teams" element={
+        <LayoutWrapper currentPageName="UseCaseHowToCreateAClaudeSkillForTeams">
+          <UseCaseHowToCreateAClaudeSkillForTeams />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/claude-excel-skill-underwriting-rules" element={
+        <LayoutWrapper currentPageName="UseCaseClaudeExcelSkillUnderwritingRules">
+          <UseCaseClaudeExcelSkillUnderwritingRules />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/1password-for-agents-ai-login-cre" element={
+        <LayoutWrapper currentPageName="UseCase1passwordForAgentsAiLoginCre">
+          <UseCase1passwordForAgentsAiLoginCre />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/claude-code-tips-and-tricks-cre-builders" element={
+        <LayoutWrapper currentPageName="UseCaseClaudeCodeTipsAndTricksCreBuilders">
+          <UseCaseClaudeCodeTipsAndTricksCreBuilders />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/commercial-real-estate-due-diligence-checklist-claude-skill" element={
+        <LayoutWrapper currentPageName="UseCaseCommercialRealEstateDueDiligenceChecklistClaudeSkill">
+          <UseCaseCommercialRealEstateDueDiligenceChecklistClaudeSkill />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/claude-effort-level-test-prompt" element={
+        <LayoutWrapper currentPageName="UseCaseClaudeEffortLevelTestPrompt">
+          <UseCaseClaudeEffortLevelTestPrompt />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/how-to-install-claude-skills-cre-library" element={
+        <LayoutWrapper currentPageName="UseCaseHowToInstallClaudeSkillsCreLibrary">
+          <UseCaseHowToInstallClaudeSkillsCreLibrary />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/tenant-market-survey-chatgpt-mapbox" element={
+        <LayoutWrapper currentPageName="UseCaseTenantMarketSurveyChatgptMapbox">
+          <UseCaseTenantMarketSurveyChatgptMapbox />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/lp-reporting-investor-update-claude-skill" element={
+        <LayoutWrapper currentPageName="UseCaseLpReportingInvestorUpdateClaudeSkill">
+          <UseCaseLpReportingInvestorUpdateClaudeSkill />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/due-diligence-request-list-claude-code" element={
+        <LayoutWrapper currentPageName="UseCaseDueDiligenceRequestListClaudeCode">
+          <UseCaseDueDiligenceRequestListClaudeCode />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/how-to-find-tax-delinquent-properties-code-violations" element={
+        <LayoutWrapper currentPageName="UseCaseHowToFindTaxDelinquentPropertiesCodeViolations">
+          <UseCaseHowToFindTaxDelinquentPropertiesCodeViolations />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/ai-for-financial-analysis-pin-check" element={
+        <LayoutWrapper currentPageName="UseCaseAiForFinancialAnalysisPinCheck">
+          <UseCaseAiForFinancialAnalysisPinCheck />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/retailer-map-claude-cowork-skill" element={
+        <LayoutWrapper currentPageName="UseCaseRetailerMapClaudeCoworkSkill">
+          <UseCaseRetailerMapClaudeCoworkSkill />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/multiple-ai-tools-claude-code-notebooklm-manus" element={
+        <LayoutWrapper currentPageName="UseCaseMultipleAiToolsClaudeCodeNotebooklmManus">
+          <UseCaseMultipleAiToolsClaudeCodeNotebooklmManus />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/claude-design-system-cre-investor-decks" element={
+        <LayoutWrapper currentPageName="UseCaseClaudeDesignSystemCreInvestorDecks">
+          <UseCaseClaudeDesignSystemCreInvestorDecks />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/relay-app-alternative-email-leads-to-crm" element={
+        <LayoutWrapper currentPageName="UseCaseRelayAppAlternativeEmailLeadsToCrm">
+          <UseCaseRelayAppAlternativeEmailLeadsToCrm />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/claude-mcp-connectors-linkedin-lead-list-apify-apollo" element={
+        <LayoutWrapper currentPageName="UseCaseClaudeMcpConnectorsLinkedinLeadListApifyApollo">
+          <UseCaseClaudeMcpConnectorsLinkedinLeadListApifyApollo />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/commercial-real-estate-prospecting-claude-cowork" element={
+        <LayoutWrapper currentPageName="UseCaseCommercialRealEstateProspectingClaudeCowork">
+          <UseCaseCommercialRealEstateProspectingClaudeCowork />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/claude-writing-style-voice-md" element={
+        <LayoutWrapper currentPageName="UseCaseClaudeWritingStyleVoiceMd">
+          <UseCaseClaudeWritingStyleVoiceMd />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/ai-agent-vs-workflow-claude-skills-cre" element={
+        <LayoutWrapper currentPageName="UseCaseAiAgentVsWorkflowClaudeSkillsCre">
+          <UseCaseAiAgentVsWorkflowClaudeSkillsCre />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/ai-agents-for-real-estate-explained" element={
+        <LayoutWrapper currentPageName="UseCaseAiAgentsForRealEstateExplained">
+          <UseCaseAiAgentsForRealEstateExplained />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/ai-prompt-framework-commercial-real-estate" element={
+        <LayoutWrapper currentPageName="UseCaseAiPromptFrameworkCommercialRealEstate">
+          <UseCaseAiPromptFrameworkCommercialRealEstate />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/ai-in-commercial-real-estate-live-workshop" element={
+        <LayoutWrapper currentPageName="UseCaseAiInCommercialRealEstateLiveWorkshop">
+          <UseCaseAiInCommercialRealEstateLiveWorkshop />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/how-to-find-out-who-owns-a-commercial-property" element={
+        <LayoutWrapper currentPageName="UseCaseHowToFindOutWhoOwnsACommercialProperty">
+          <UseCaseHowToFindOutWhoOwnsACommercialProperty />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/ai-training-for-employees-cre-professionals" element={
+        <LayoutWrapper currentPageName="UseCaseAiTrainingForEmployeesCreProfessionals">
+          <UseCaseAiTrainingForEmployeesCreProfessionals />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/how-to-set-up-claude-cowork-claude-md" element={
+        <LayoutWrapper currentPageName="UseCaseHowToSetUpClaudeCoworkClaudeMd">
+          <UseCaseHowToSetUpClaudeCoworkClaudeMd />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/claude-chat-vs-cowork-vs-claude-code-cre" element={
+        <LayoutWrapper currentPageName="UseCaseClaudeChatVsCoworkVsClaudeCodeCre">
+          <UseCaseClaudeChatVsCoworkVsClaudeCodeCre />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/over-reliance-on-ai-cre-underwriting" element={
+        <LayoutWrapper currentPageName="UseCaseOverRelianceOnAiCreUnderwriting">
+          <UseCaseOverRelianceOnAiCreUnderwriting />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/ai-governance-framework-commercial-real-estate" element={
+        <LayoutWrapper currentPageName="UseCaseAiGovernanceFrameworkCommercialRealEstate">
+          <UseCaseAiGovernanceFrameworkCommercialRealEstate />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/how-to-use-claude-design-cre-decks" element={
+        <LayoutWrapper currentPageName="UseCaseHowToUseClaudeDesignCreDecks">
+          <UseCaseHowToUseClaudeDesignCreDecks />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/chatgpt-free-vs-paid-cre-firms" element={
+        <LayoutWrapper currentPageName="UseCaseChatgptFreeVsPaidCreFirms">
+          <UseCaseChatgptFreeVsPaidCreFirms />
         </LayoutWrapper>
       } />
       <Route path="/use-cases/:slug" element={

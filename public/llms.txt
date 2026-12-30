@@ -19,6 +19,7 @@ CRE AI Studio teaches commercial real estate professionals to use AI tools in th
 ## AI use cases
 
 - [AI Use Cases for Commercial Real Estate](https://creaistudio.com/use-cases): AI use cases for commercial real estate: real CRE workflows in Claude, ChatGPT and Grok Bot, credited to their creators, with copyable prompts and checks.
+- [How to Use Muse Property Management: Setup and Workflows](https://creaistudio.com/use-cases/muse-property-management): Muse property management, as one PM runs it: side chats for each job, its own AppFolio login through Chrome, workflow cards, and approvals kept with a person.
 - [Annual Recertification Packets With ChatGPT, Offline](https://creaistudio.com/use-cases/annual-recertification-packets-chatgpt-local-html-generator): Annual recertification packets with ChatGPT: a property manager's prompt builds an offline HTML generator that fills every form from one local entry.
 - [Monte Carlo Simulation for a Real Estate Deal With Claude](https://creaistudio.com/use-cases/monte-carlo-simulation-real-estate-deal-claude): Run a Monte Carlo simulation on an apartment deal with Claude: 10,000 versions, your ranges, and how often coverage fails the lender's 1.25 test.
 - [T12 Real Estate Review With Claude: 32 Cross-Checks](https://creaistudio.com/use-cases/t12-real-estate-claude-om-cross-checks): A T12 real estate review with Claude: Sumit Gupta's free skill runs 32 cross-checks on the OM, rent roll and T-12 and prices every flag.

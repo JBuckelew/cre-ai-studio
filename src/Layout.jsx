@@ -20,8 +20,13 @@ export default function Layout({ children, currentPageName }) {
     const isPreviewHost = !["creaistudio.com", "www.creaistudio.com"].includes(window.location.hostname);
     // /workshops/team-training is a link-only draft: its own noindex effect runs before this one.
     const NOINDEX_PATHS = ["/workshopdashboard","/paymentsuccess","/workshopthankyou","/admin","/workshops/team-training"];
-    const isPrivatePage = NOINDEX_PATHS.includes(location.pathname.toLowerCase().replace(/\/+$/, ""));
-    setMeta("robots", isPreviewHost || isPrivatePage || getNotFoundFlag() ? "noindex, nofollow" : "index, follow");
+    // /membership is an old mockup copy of the homepage: keep it out of the index but still follow its links.
+    const NOINDEX_FOLLOW_PATHS = ["/membership"];
+    const path = location.pathname.toLowerCase().replace(/\/+$/, "");
+    const isPrivatePage = NOINDEX_PATHS.includes(path);
+    const isNoindexFollowPage = NOINDEX_FOLLOW_PATHS.includes(path);
+    if (isPreviewHost || isPrivatePage || getNotFoundFlag()) setMeta("robots", "noindex, nofollow");
+    else setMeta("robots", isNoindexFollowPage ? "noindex, follow" : "index, follow");
   }, [location.pathname]);
 
   useEffect(() => {

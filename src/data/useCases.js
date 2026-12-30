@@ -1013,13 +1013,17 @@ const baseUseCases = [
         "a": "Gupta says the skill \"works on any county that publishes inspection, violation or lien records.\" You need a signal file with a parcel ID, due year and status, and a parcel file with owner, mailing address and units. Sales and owner portfolio files are optional."
       },
       {
+        "q": "What should a letter to motivated seller leads say?",
+        "a": "Gupta's offer-letter skill keeps it to one page and under 170 words. Name the building in the first sentence, give one plain reason from the public record, ask for a ten-minute call this week and offer an easy exit: \"If not, no problem at all, and I won't write again.\" No price, no \"cash fast\", no \"motivated\" and no deadlines. Send one follow-up on day 8, then stop."
+      },
+      {
         "q": "Does the motivated seller leads skill use skip-tracing?",
         "a": "No. Its rules say public records only, with no skip-tracing. For outreach, it points to a separate offer-letter skill, one letter per building, \"never a template blast.\""
       }
     ],
     "heroImage": "https://creaistudio.com/use-cases-images/motivated-seller-leads-apartment-buildings-claude.png",
     "heroImageSrc": "/use-cases-images/motivated-seller-leads-apartment-buildings-claude.png",
-    "creditHtml": "Sumit Gupta (@sumitinvests) shared this public-records workflow in a thread on X on Dec 10, 2026, along with the free seller-radar skill under the MIT licence. Source: <a href=\"https://x.com/sumitinvests/status/2131014893943853518\" target=\"_blank\" rel=\"noopener\" class=\"use-case-link\">https://x.com/sumitinvests/status/2131014893943853518</a> Also: The seller-radar skill on GitHub (MIT licence): <a href=\"https://github.com/SG78648/claude-cre-skills/tree/HEAD/skills/seller-radar\" target=\"_blank\" rel=\"noopener\" class=\"use-case-link\">https://github.com/SG78648/claude-cre-skills/tree/HEAD/skills/seller-radar</a>",
+    "creditHtml": "Sumit Gupta (@sumitinvests) shared this public-records workflow in a thread on X on Dec 10, 2026, along with the free seller-radar skill under the MIT licence. Source: <a href=\"https://x.com/sumitinvests/status/2131014893943853518\" target=\"_blank\" rel=\"noopener\" class=\"use-case-link\">https://x.com/sumitinvests/status/2131014893943853518</a> Also: The seller-radar skill on GitHub (MIT licence): <a href=\"https://github.com/SG78648/claude-cre-skills/tree/HEAD/skills/seller-radar\" target=\"_blank\" rel=\"noopener\" class=\"use-case-link\">https://github.com/SG78648/claude-cre-skills/tree/HEAD/skills/seller-radar</a> Also: Sumit Gupta (@sumitinvests) on the offer-letter skill: <a href=\"https://x.com/sumitinvests/status/2132290782820225481\" target=\"_blank\" rel=\"noopener\" class=\"use-case-link\">https://x.com/sumitinvests/status/2132290782820225481</a> Also: The offer-letter skill on GitHub (MIT licence): <a href=\"https://github.com/SG78648/claude-cre-skills/tree/HEAD/skills/offer-letter\" target=\"_blank\" rel=\"noopener\" class=\"use-case-link\">https://github.com/SG78648/claude-cre-skills/tree/HEAD/skills/offer-letter</a>",
     "creatorName": "Sumit Gupta",
     "creatorHandle": "@sumitinvests",
     "creatorProfileUrl": "https://x.com/sumitinvests",
@@ -1034,6 +1038,18 @@ const baseUseCases = [
         "date": "2026-12-10",
         "authorName": "Sumit Gupta",
         "authorUrl": "https://x.com/sumitinvests"
+      },
+      {
+        "label": "Sumit Gupta (@sumitinvests) on the offer-letter skill",
+        "url": "https://x.com/sumitinvests/status/2132290782820225481",
+        "date": "2026-12-13"
+      },
+      {
+        "label": "The offer-letter skill on GitHub (MIT licence)",
+        "url": "https://github.com/SG78648/claude-cre-skills/tree/HEAD/skills/offer-letter",
+        "date": "2026-12-13",
+        "authorName": "Sumit Gupta",
+        "authorUrl": "https://x.com/sumitinvests"
       }
     ],
     "byline": "CRE AI Studio Editorial (AI-assisted, checked against the creator's original post)",
@@ -1042,7 +1058,7 @@ const baseUseCases = [
     "kickerHref": "/use-cases/task/deal-sourcing",
     "aiNote": "AI-assisted draft, checked against the creator's original post.",
     "date": "2026-12-11",
-    "readMins": 6,
+    "readMins": 7,
     "tools": [
       "claude"
     ],
@@ -1116,7 +1132,8 @@ const baseUseCases = [
         "off market apartment buildings",
         "off market multifamily",
         "claude skills real estate",
-        "public records real estate leads"
+        "public records real estate leads",
+        "motivated seller letter"
       ],
       "datePublished": "2026-12-11T12:00:00Z",
       "dateModified": "2026-12-11T12:00:00Z",
@@ -1162,6 +1179,30 @@ const baseUseCases = [
             "alternateName": "@sumitinvests",
             "url": "https://x.com/sumitinvests"
           }
+        },
+        {
+          "@type": "SocialMediaPosting",
+          "url": "https://x.com/sumitinvests/status/2132290782820225481",
+          "datePublished": "2026-12-13",
+          "author": {
+            "@type": "Person",
+            "name": "Sumit Gupta",
+            "alternateName": "@sumitinvests",
+            "url": "https://x.com/sumitinvests"
+          }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "offer-letter",
+          "url": "https://github.com/SG78648/claude-cre-skills/tree/HEAD/skills/offer-letter",
+          "codeRepository": "https://github.com/SG78648/claude-cre-skills/tree/HEAD/skills/offer-letter",
+          "datePublished": "2026-12-13",
+          "author": {
+            "@type": "Person",
+            "name": "Sumit Gupta",
+            "alternateName": "@sumitinvests",
+            "url": "https://x.com/sumitinvests"
+          }
         }
       ]
     },
@@ -1196,6 +1237,14 @@ const baseUseCases = [
         },
         {
           "@type": "Question",
+          "name": "What should a letter to motivated seller leads say?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gupta's offer-letter skill keeps it to one page and under 170 words. Name the building in the first sentence, give one plain reason from the public record, ask for a ten-minute call this week and offer an easy exit: \"If not, no problem at all, and I won't write again.\" No price, no \"cash fast\", no \"motivated\" and no deadlines. Send one follow-up on day 8, then stop."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Does the motivated seller leads skill use skip-tracing?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -1204,7 +1253,7 @@ const baseUseCases = [
         }
       ]
     },
-    "bodyHtml": "<h2>What Gupta Did: Motivated Seller Leads From 9,157 Public Records</h2>\n<p>Sumit Gupta's X bio describes them as a commercial real estate syndicator. On Dec 10 they opened a thread with: \"Claude ranked 9,157 city building records into 383 apartment buildings in one city, none of them listed for sale.\"</p>\n<p>The source was the City of Miami's building safety recertification records. \"Miami publishes them.\" No paid list and no skip-tracing: two public files, a join and a score.</p>\n\n<h2>The Motivated Seller Leads Workflow in Five Steps</h2>\n<ol>\n<li><strong>Load the records.</strong> \"Load the city's building safety recertification records.\" 9,157 rows.</li>\n<li><strong>Keep what's still open.</strong> \"Keep the ones not marked approved. 1,655 left. These are buildings where the city is still waiting on something.\"</li>\n<li><strong>Join to the parcel file.</strong> \"Join each one to the county parcel file by parcel ID. Now every row has units, the owner as recorded, and a mailing address.\"</li>\n<li><strong>Filter.</strong> \"Drop banks, churches, schools and government. Keep 5 to 100 units. 383 apartment buildings.\"</li>\n<li><strong>Score six signals.</strong> Years overdue, years since the last priced sale, the city is waiting on the owner, the owner holds one or two parcels, a mailing address out of state, and a trust or estate in the name.</li>\n</ol>\n<p>Then: \"244 of the 383 are waiting on the owner, not the city.\"</p>\n\n<h2>How the seller-radar Skill Scores Motivated Seller Leads</h2>\n<p>Gupta shared the method as a free Claude skill, seller-radar, under the MIT licence. Its description says to use it \"when the user wants motivated-seller leads for 5 to 100 unit buildings in a county that publishes such records.\" The thread calls it \"a plain-text procedure plus a small script.\"</p>\n<p>The default weights in the skill:</p>\n<ul>\n<li><strong>Years overdue:</strong> 4 points a year, capped at 30.</li>\n<li><strong>Owner has to act:</strong> 20.</li>\n<li><strong>Years since the last priced sale:</strong> 25 at 20 or more years, 18 at 12 to 19, 10 at 7 to 11, 4 at 3 to 6, and 15 if no sale is on record.</li>\n<li><strong>Owner holds one or two parcels:</strong> 10.</li>\n<li><strong>Mailing address out of state:</strong> 10, or 3 for another city in the state.</li>\n<li><strong>Trust or estate in the name:</strong> 5.</li>\n<li><strong>Recent buyer:</strong> minus 20 if the owner bought in the last 3 years after the problem started.</li>\n</ul>\n<p>The weights live in a config file you can edit, and the skill tells Claude to say so when it changes them. The README says the skill was checked against a real run on the Miami recertification records and Miami-Dade parcels and \"reproduces the same 383 buildings with identical scores.\"</p>\n\n<h2>Why This Motivated Seller Leads Method Holds Up</h2>\n<ul>\n<li><strong>Every row has a reason.</strong> A building is on the list because a public record is open, not because a list vendor tagged it.</li>\n<li><strong>The join adds the owner.</strong> The parcel file brings units, the recorded owner and the mailing address, so out-of-state and trust signals come from the record itself.</li>\n<li><strong>Code does the scoring.</strong> Claude follows the procedure and a script applies the weights, so the same files give the same ranking.</li>\n<li><strong>It reports its counts.</strong> Each step reports how many rows are left and, for the join, how many didn't match and why, such as condos or split parcels.</li>\n</ul>\n<p>For other ways to find deals before they list, see our articles on <a href=\"/use-cases/off-market-commercial-real-estate-ai-deal-sourcing\">off-market commercial real estate deal sourcing with AI</a> and <a href=\"/use-cases/meta-muse-commercial-real-estate-deal-sourcing\">commercial real estate deal sourcing with Meta's Muse</a>.</p>\n\n<h2>How to Try It: A Motivated Seller Leads Prompt for Claude</h2>\n<p>The README's install steps are for Claude Code: copy the skill folders into your Claude Code skills folder and \"ask Claude to use one by name,\" for example:</p>\n<pre class=\"prompt\"><code>use seller-radar on this county</code></pre>\n<p>The skill asks you for two files and helps you find them on the county assessor or property appraiser open-data portal, the building or code department and the tax collector:</p>\n<ul>\n<li>A <strong>signal file</strong>, one row per open item (a recertification, a code violation, a tax lien) with a parcel ID, a due year and a status.</li>\n<li>A <strong>parcel file</strong> with owner, mailing address, units and address, keyed by the same parcel ID.</li>\n<li>Optional: a sales file and an owner portfolio file.</li>\n</ul>\n<p>The script needs Python 3. Gupta says it \"works on any county that publishes inspection, violation or lien records.\"</p>\n\n<h2>What to Check Before You Contact Motivated Seller Leads</h2>\n<ul class=\"checks\">\n<li><strong>A score is not a seller.</strong> \"A high score is not a seller. It means several public records line up. You still check the top ten by hand.\"</li>\n<li><strong>Still open?</strong> Confirm each top item is still open with the city. The skill warns that the data can lag behind approvals.</li>\n<li><strong>Current owner.</strong> Check each owner against current title, and remove anything already resolved.</li>\n<li><strong>Your weights.</strong> The weights are a starting point. If you change them, write down why.</li>\n<li><strong>How you reach out.</strong> The skill's rules are public records only and no skip-tracing. Its letter skill writes one letter per building, never a template blast.</li>\n</ul>\n"
+    "bodyHtml": "<h2>What Gupta Did: Motivated Seller Leads From 9,157 Public Records</h2>\n<p>Sumit Gupta's X bio describes them as a commercial real estate syndicator. On Dec 10 they opened a thread with: \"Claude ranked 9,157 city building records into 383 apartment buildings in one city, none of them listed for sale.\"</p>\n<p>The source was the City of Miami's building safety recertification records. \"Miami publishes them.\" No paid list and no skip-tracing: two public files, a join and a score.</p>\n\n<h2>The Motivated Seller Leads Workflow in Five Steps</h2>\n<ol>\n<li><strong>Load the records.</strong> \"Load the city's building safety recertification records.\" 9,157 rows.</li>\n<li><strong>Keep what's still open.</strong> \"Keep the ones not marked approved. 1,655 left. These are buildings where the city is still waiting on something.\"</li>\n<li><strong>Join to the parcel file.</strong> \"Join each one to the county parcel file by parcel ID. Now every row has units, the owner as recorded, and a mailing address.\"</li>\n<li><strong>Filter.</strong> \"Drop banks, churches, schools and government. Keep 5 to 100 units. 383 apartment buildings.\"</li>\n<li><strong>Score six signals.</strong> Years overdue, years since the last priced sale, the city is waiting on the owner, the owner holds one or two parcels, a mailing address out of state, and a trust or estate in the name.</li>\n</ol>\n<p>Then: \"244 of the 383 are waiting on the owner, not the city.\"</p>\n\n<h2>How the seller-radar Skill Scores Motivated Seller Leads</h2>\n<p>Gupta shared the method as a free Claude skill, seller-radar, under the MIT licence. Its description says to use it \"when the user wants motivated-seller leads for 5 to 100 unit buildings in a county that publishes such records.\" The thread calls it \"a plain-text procedure plus a small script.\"</p>\n<p>The default weights in the skill:</p>\n<ul>\n<li><strong>Years overdue:</strong> 4 points a year, capped at 30.</li>\n<li><strong>Owner has to act:</strong> 20.</li>\n<li><strong>Years since the last priced sale:</strong> 25 at 20 or more years, 18 at 12 to 19, 10 at 7 to 11, 4 at 3 to 6, and 15 if no sale is on record.</li>\n<li><strong>Owner holds one or two parcels:</strong> 10.</li>\n<li><strong>Mailing address out of state:</strong> 10, or 3 for another city in the state.</li>\n<li><strong>Trust or estate in the name:</strong> 5.</li>\n<li><strong>Recent buyer:</strong> minus 20 if the owner bought in the last 3 years after the problem started.</li>\n</ul>\n<p>The weights live in a config file you can edit, and the skill tells Claude to say so when it changes them. The README says the skill was checked against a real run on the Miami recertification records and Miami-Dade parcels and \"reproduces the same 383 buildings with identical scores.\"</p>\n\n<h2>Why This Motivated Seller Leads Method Holds Up</h2>\n<ul>\n<li><strong>Every row has a reason.</strong> A building is on the list because a public record is open, not because a list vendor tagged it.</li>\n<li><strong>The join adds the owner.</strong> The parcel file brings units, the recorded owner and the mailing address, so out-of-state and trust signals come from the record itself.</li>\n<li><strong>Code does the scoring.</strong> Claude follows the procedure and a script applies the weights, so the same files give the same ranking.</li>\n<li><strong>It reports its counts.</strong> Each step reports how many rows are left and, for the join, how many didn't match and why, such as condos or split parcels.</li>\n</ul>\n<p>For other ways to find deals before they list, see our articles on <a href=\"/use-cases/off-market-commercial-real-estate-ai-deal-sourcing\">off-market commercial real estate deal sourcing with AI</a> and <a href=\"/use-cases/meta-muse-commercial-real-estate-deal-sourcing\">commercial real estate deal sourcing with Meta's Muse</a>.</p>\n\n<h2>How to Try It: A Motivated Seller Leads Prompt for Claude</h2>\n<p>The README's install steps are for Claude Code: copy the skill folders into your Claude Code skills folder and \"ask Claude to use one by name,\" for example:</p>\n<pre class=\"prompt\"><code>use seller-radar on this county</code></pre>\n<p>The skill asks you for two files and helps you find them on the county assessor or property appraiser open-data portal, the building or code department and the tax collector:</p>\n<ul>\n<li>A <strong>signal file</strong>, one row per open item (a recertification, a code violation, a tax lien) with a parcel ID, a due year and a status.</li>\n<li>A <strong>parcel file</strong> with owner, mailing address, units and address, keyed by the same parcel ID.</li>\n<li>Optional: a sales file and an owner portfolio file.</li>\n</ul>\n<p>The script needs Python 3. Gupta says it \"works on any county that publishes inspection, violation or lien records.\"</p>\n\n<h2>How Gupta Writes to Motivated Seller Leads: The offer-letter Skill</h2>\n<p>On Dec 13 Gupta posted the next step on X: \"5 kinds of owner, 5 different first reasons. Trust or estate, open city item, out-of-state, held 10+ years, or none of these. One reason per letter, never a price.\" The post offers the skill to anyone who replies. It is also public in the same MIT-licensed repo as seller-radar, under the name offer-letter.</p>\n<p>The skill's rule for every letter: \"Under 170 words. Warm, plain and respectful. No price, no \"cash fast\", no \"motivated\", no deadlines.\"</p>\n\n<h3>Five Letter Versions for Five Kinds of Motivated Seller Leads</h3>\n<p>Each letter gets one reason, picked from the signals already in the seller-radar row:</p>\n<ul>\n<li><strong>Trust or estate in the name:</strong> the estate version. \"gentle, no timeline, 'talk through options'\"</li>\n<li><strong>City item open or overdue:</strong> the city version. \"the record shows it is open; some owners would rather hand that project to a buyer\"</li>\n<li><strong>Mailing address in another state:</strong> the away version. \"owning from another city takes work\"</li>\n<li><strong>Held 10+ years:</strong> the held version. \"owned it longer than most; what comes next\"</li>\n<li><strong>None of these:</strong> the plain version. \"why you would be proud to own it\"</li>\n</ul>\n<p>The skill adds: \"Never suggest you know their finances, never use a lien or a court case as the reason.\"</p>\n\n<h3>The Seven Steps of a Motivated Seller Leads Letter</h3>\n<ol>\n<li><strong>Collect the facts.</strong> The owner name as recorded, and the person behind it only if Gupta's owner-trace skill found one (\"never guessed\"). The building address, units, the one public-record reason, your one-line background, phone and email. The owner's business mailing address from the parcel file, \"never a home address you looked up.\"</li>\n<li><strong>Choose the version by signal.</strong> One reason per letter, from the list above.</li>\n<li><strong>Name the building in the first sentence.</strong> \"I'm writing about 418 Sample Street, your 24-unit building.\" Not \"your property\".</li>\n<li><strong>Ask for one small thing.</strong> A ten-minute call this week, with an easy exit.</li>\n<li><strong>For a list, run the merge.</strong> Add <code>contact_name</code> and <code>mail_address</code> columns to seller-radar's <code>ranked.csv</code>, fill <code>sender.json</code>, then run <code>scripts/merge_letters.py ranked.csv sender.json --top 50</code>. It writes <code>letters.html</code> (one letter a page, print to PDF), <code>followups.html</code> (dated eight days later) and <code>mailing_list.csv</code> (with reply and stop columns). Names in <code>do_not_mail</code> are skipped.</li>\n<li><strong>Read every letter before it is mailed.</strong> Check the owner name, the address and that the reason is true for that building today. Remove anyone who has asked not to be contacted.</li>\n<li><strong>Follow up once, then stop.</strong> One three-sentence note on day 8. After that, stop, or the moment anyone asks you to.</li>\n</ol>\n<p>The skill's template for a single hand-written letter, unchanged:</p>\n<pre class=\"prompt\"><code>Dear [Owner],\n\nI'm writing about [Building address], your [N]-unit building.\n\n[One plain sentence: what the public record shows.] I [one line about you], and I may be able to help.\n\nWould you have ten minutes for a call this week? You can reach me at [phone] or [email]. If not, no problem at all, and I won't write again.\n\nKind regards,\n[Your name]\n\n---\nFollow-up (day 8): \"Hi [Owner], I wrote last week about [Building address]. No pressure at all. If a short call would be useful, I'm at [phone]. If not, I'll leave it there. Thank you.\"</code></pre>\n<p>The merge script uses only the Python standard library. The repo notes that offer-letter ships with made-up examples, so fill in your own sender details.</p>\n\n<h2>What to Check Before You Contact Motivated Seller Leads</h2>\n<ul class=\"checks\">\n<li><strong>A score is not a seller.</strong> \"A high score is not a seller. It means several public records line up. You still check the top ten by hand.\"</li>\n<li><strong>Still open?</strong> Confirm each top item is still open with the city. The skill warns that the data can lag behind approvals.</li>\n<li><strong>Current owner.</strong> Check each owner against current title, and remove anything already resolved.</li>\n<li><strong>Your weights.</strong> The weights are a starting point. If you change them, write down why.</li>\n<li><strong>How you reach out.</strong> The skill's rules are public records only and no skip-tracing. The offer-letter skill writes one letter per building, never a template blast, and stops after one follow-up.</li>\n</ul>\n"
   },
   {
     "slug": "real-estate-marketing-automation-grok-bot",
@@ -6874,7 +6923,7 @@ const baseUseCases = [
         "kicker": "Deal Sourcing",
         "title": "Motivated Seller Leads for Apartment Buildings: Claude Ranks 9,157 Public Records",
         "dek": "Find motivated seller leads for 5 to 100 unit apartment buildings: Claude joins city safety records to the parcel file and scores six public signals.",
-        "creditLine": "Credit: @sumitinvests · Dec 11, 2026 · 6 min read",
+        "creditLine": "Credit: @sumitinvests · Dec 11, 2026 · 7 min read",
         "heroImageSrc": "/use-cases-images/motivated-seller-leads-apartment-buildings-claude.png",
         "heroImage": "https://creaistudio.com/use-cases-images/motivated-seller-leads-apartment-buildings-claude.png",
         "imageAlt": "Workflow by @sumitinvests: five-step diagram for motivated seller leads in Claude. Step 1, load 9,157 City of Miami building safety recertification records. Step 2, keep the 1,655 not marked approved. Step 3, join each to the county parcel file by parcel ID for units, recorded owner and mailing address. Step 4, drop banks, churches, schools and government and keep 5 to 100 units, leaving 383 apartment buildings. Step 5, score six signals and check the top ten by hand."
@@ -9737,7 +9786,7 @@ export const categories = [
         "kicker": "Deal Sourcing",
         "title": "Motivated Seller Leads for Apartment Buildings: Claude Ranks 9,157 Public Records",
         "dek": "Find motivated seller leads for 5 to 100 unit apartment buildings: Claude joins city safety records to the parcel file and scores six public signals.",
-        "creditLine": "Credit: @sumitinvests · Dec 11, 2026 · 6 min read",
+        "creditLine": "Credit: @sumitinvests · Dec 11, 2026 · 7 min read",
         "heroImageSrc": "/use-cases-images/motivated-seller-leads-apartment-buildings-claude.png",
         "heroImage": "https://creaistudio.com/use-cases-images/motivated-seller-leads-apartment-buildings-claude.png",
         "imageAlt": "Workflow by @sumitinvests: five-step diagram for motivated seller leads in Claude. Step 1, load 9,157 City of Miami building safety recertification records. Step 2, keep the 1,655 not marked approved. Step 3, join each to the county parcel file by parcel ID for units, recorded owner and mailing address. Step 4, drop banks, churches, schools and government and keep 5 to 100 units, leaving 383 apartment buildings. Step 5, score six signals and check the top ten by hand."
@@ -11424,7 +11473,7 @@ export const categories = [
         "kicker": "Deal Sourcing",
         "title": "Motivated Seller Leads for Apartment Buildings: Claude Ranks 9,157 Public Records",
         "dek": "Find motivated seller leads for 5 to 100 unit apartment buildings: Claude joins city safety records to the parcel file and scores six public signals.",
-        "creditLine": "Credit: @sumitinvests · Dec 11, 2026 · 6 min read",
+        "creditLine": "Credit: @sumitinvests · Dec 11, 2026 · 7 min read",
         "heroImageSrc": "/use-cases-images/motivated-seller-leads-apartment-buildings-claude.png",
         "heroImage": "https://creaistudio.com/use-cases-images/motivated-seller-leads-apartment-buildings-claude.png",
         "imageAlt": "Workflow by @sumitinvests: five-step diagram for motivated seller leads in Claude. Step 1, load 9,157 City of Miami building safety recertification records. Step 2, keep the 1,655 not marked approved. Step 3, join each to the county parcel file by parcel ID for units, recorded owner and mailing address. Step 4, drop banks, churches, schools and government and keep 5 to 100 units, leaving 383 apartment buildings. Step 5, score six signals and check the top ten by hand."

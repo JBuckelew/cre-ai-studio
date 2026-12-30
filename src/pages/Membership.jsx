@@ -16,7 +16,7 @@ import {
   Presentation,
   Compass,
 } from "lucide-react";
-import { usePageMeta, setMeta } from "@/hooks/usePageMeta";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import MembershipPricing from "@/components/pricing/MembershipPricing";
 import { CIRCLE_CHECKOUT } from "@/lib/membershipPricing";
 
@@ -1101,12 +1101,6 @@ export default function Membership() {
     path: "/membership",
     appendSiteName: false,
   });
-
-  // The separate campaign URL remains excluded from search.
-  useEffect(() => {
-    setMeta("robots", "noindex, nofollow");
-    return () => document.head.querySelector('meta[name="robots"]')?.remove();
-  }, []);
 
   return <MembershipContent />;
 }

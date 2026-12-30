@@ -98,6 +98,12 @@ import UseCaseOverRelianceOnAiCreUnderwriting from './pages/UseCaseOverRelianceO
 import UseCaseAiGovernanceFrameworkCommercialRealEstate from './pages/UseCaseAiGovernanceFrameworkCommercialRealEstate';
 import UseCaseHowToUseClaudeDesignCreDecks from './pages/UseCaseHowToUseClaudeDesignCreDecks';
 import UseCaseChatgptFreeVsPaidCreFirms from './pages/UseCaseChatgptFreeVsPaidCreFirms';
+import UseCaseAnnualRecertificationPacketsChatgptLocalHtmlGenerator from './pages/UseCaseAnnualRecertificationPacketsChatgptLocalHtmlGenerator';
+import UseCaseMonteCarloSimulationRealEstateDealClaude from './pages/UseCaseMonteCarloSimulationRealEstateDealClaude';
+import UseCaseT12RealEstateClaudeOmCrossChecks from './pages/UseCaseT12RealEstateClaudeOmCrossChecks';
+import UseCaseMotivatedSellerLeadsApartmentBuildingsClaude from './pages/UseCaseMotivatedSellerLeadsApartmentBuildingsClaude';
+import UseCaseRealEstateMarketingAutomationGrokBot from './pages/UseCaseRealEstateMarketingAutomationGrokBot';
+import UseCaseMusePropertyManagement from './pages/UseCaseMusePropertyManagement';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -572,6 +578,36 @@ const AuthenticatedApp = () => {
       <Route path="/use-cases/chatgpt-free-vs-paid-cre-firms" element={
         <LayoutWrapper currentPageName="UseCaseChatgptFreeVsPaidCreFirms">
           <UseCaseChatgptFreeVsPaidCreFirms />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/annual-recertification-packets-chatgpt-local-html-generator" element={
+        <LayoutWrapper currentPageName="UseCaseAnnualRecertificationPacketsChatgptLocalHtmlGenerator">
+          <UseCaseAnnualRecertificationPacketsChatgptLocalHtmlGenerator />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/monte-carlo-simulation-real-estate-deal-claude" element={
+        <LayoutWrapper currentPageName="UseCaseMonteCarloSimulationRealEstateDealClaude">
+          <UseCaseMonteCarloSimulationRealEstateDealClaude />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/t12-real-estate-claude-om-cross-checks" element={
+        <LayoutWrapper currentPageName="UseCaseT12RealEstateClaudeOmCrossChecks">
+          <UseCaseT12RealEstateClaudeOmCrossChecks />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/motivated-seller-leads-apartment-buildings-claude" element={
+        <LayoutWrapper currentPageName="UseCaseMotivatedSellerLeadsApartmentBuildingsClaude">
+          <UseCaseMotivatedSellerLeadsApartmentBuildingsClaude />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/real-estate-marketing-automation-grok-bot" element={
+        <LayoutWrapper currentPageName="UseCaseRealEstateMarketingAutomationGrokBot">
+          <UseCaseRealEstateMarketingAutomationGrokBot />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/muse-property-management" element={
+        <LayoutWrapper currentPageName="UseCaseMusePropertyManagement">
+          <UseCaseMusePropertyManagement />
         </LayoutWrapper>
       } />
       <Route path="/use-cases/:slug" element={

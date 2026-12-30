@@ -112,7 +112,7 @@ export default function UseCaseArticle({ slug: slugProp }) {
   const showCreatorName = uc.creatorName && uc.creatorName !== handleBase;
 
   // Source link label: defaults to X when sourcePlatform is missing.
-  const SOURCE_PLATFORM_NAMES = { X: "X", Reddit: "Reddit", LinkedIn: "LinkedIn" };
+  const SOURCE_PLATFORM_NAMES = { X: "X", Reddit: "Reddit", LinkedIn: "LinkedIn", YouTube: "YouTube" };
   const sourceLabel = SOURCE_PLATFORM_NAMES[uc.sourcePlatform] || SOURCE_PLATFORM_NAMES.X;
 
   return (

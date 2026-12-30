@@ -104,6 +104,7 @@ import UseCaseT12RealEstateClaudeOmCrossChecks from './pages/UseCaseT12RealEstat
 import UseCaseMotivatedSellerLeadsApartmentBuildingsClaude from './pages/UseCaseMotivatedSellerLeadsApartmentBuildingsClaude';
 import UseCaseRealEstateMarketingAutomationGrokBot from './pages/UseCaseRealEstateMarketingAutomationGrokBot';
 import UseCaseMusePropertyManagement from './pages/UseCaseMusePropertyManagement';
+import UseCaseHowToShowUpInChatgptAiSearchCreBrokers from './pages/UseCaseHowToShowUpInChatgptAiSearchCreBrokers';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -603,6 +604,11 @@ const AuthenticatedApp = () => {
       <Route path="/use-cases/real-estate-marketing-automation-grok-bot" element={
         <LayoutWrapper currentPageName="UseCaseRealEstateMarketingAutomationGrokBot">
           <UseCaseRealEstateMarketingAutomationGrokBot />
+        </LayoutWrapper>
+      } />
+      <Route path="/use-cases/how-to-show-up-in-chatgpt-ai-search-cre-brokers" element={
+        <LayoutWrapper currentPageName="UseCaseHowToShowUpInChatgptAiSearchCreBrokers">
+          <UseCaseHowToShowUpInChatgptAiSearchCreBrokers />
         </LayoutWrapper>
       } />
       <Route path="/use-cases/muse-property-management" element={

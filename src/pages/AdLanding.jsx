@@ -22,7 +22,7 @@ export const AD_PAGES = {
   },
   "/ai/find-buyers": {
     title: "Find buyers and prospects with AI.",
-    headline: <>Find <Scribble>buyers and prospects</Scribble> with AI.</>,
+    headline: <>Find <Scribble>buyers</Scribble> and prospects with AI.</>,
     line: "Learn how to use deep research and tested prompts to find who is buying properties like yours.",
   },
 };

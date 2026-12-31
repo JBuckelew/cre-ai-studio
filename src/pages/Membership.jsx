@@ -132,7 +132,7 @@ function Stars({ className = "" }) {
   );
 }
 
-function GlowBackdrop({ reduceMotion }) {
+export function GlowBackdrop({ reduceMotion }) {
   const orbs = [
     { className: "-top-32 -left-24 h-[26rem] w-[26rem] bg-blue-600/30", x: [0, 70, -20, 0], y: [0, 40, -30, 0], duration: 22 },
     { className: "top-10 -right-32 h-[24rem] w-[24rem] bg-purple-600/25", x: [0, -60, 30, 0], y: [0, 50, -20, 0], duration: 26 },
@@ -171,7 +171,7 @@ const STANDOUT = {
   image: P("mark"),
 };
 
-function StandoutQuote() {
+export function StandoutQuote() {
   return (
     <figure className="mx-auto mt-8 flex max-w-3xl items-center gap-4 rounded-3xl border border-white/10 bg-white/[0.06] p-4 text-left sm:gap-5 sm:p-5">
       <img src={STANDOUT.image} alt={STANDOUT.name} className="h-16 w-16 flex-none rounded-2xl object-cover sm:h-20 sm:w-20" />
@@ -212,7 +212,7 @@ const PROOF = [
   },
 ];
 
-function ProofRow() {
+export function ProofRow() {
   return (
     <section className="bg-white py-16 lg:py-20">
       <div className="mx-auto grid max-w-6xl gap-5 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
@@ -341,7 +341,7 @@ function FirmPanel() {
 
 // ---------- 1. Hero band: full width, no box. Headline, one line, one CTA, Featured in, carousel, video ----------
 
-function Hero({ hero = null }) {
+function Hero() {
   const reduceMotion = useReducedMotion();
   return (
     <section className="relative overflow-hidden rounded-b-[2.5rem] bg-slate-950 pb-20 text-white lg:rounded-b-[4rem] lg:pb-28">
@@ -362,7 +362,7 @@ function Hero({ hero = null }) {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="mx-auto mt-4 max-w-5xl text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.6rem]"
           >
-            {hero ? hero.headline : <>Save time and <Scribble>win more deals</Scribble> with AI for commercial real estate</>}
+            Save time and <Scribble>win more deals</Scribble> with AI for commercial real estate
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -370,7 +370,8 @@ function Hero({ hero = null }) {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-slate-300 sm:text-xl"
           >
-            {hero ? hero.line : "CRE AI Studio is the community for commercial real estate professionals who want to save time, win more deals, execute work, and accomplish their goals with AI."}
+            CRE AI Studio is the community for commercial real estate professionals who want to save time, win more deals,
+            execute work, and accomplish their goals with AI.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -418,7 +419,7 @@ const FEATURES = [
 ];
 
 // Round 4: sits inside "An AI community built for CRE" (the membership as the answer), right before the outcome rows.
-function Features() {
+export function Features() {
   return (
     <div className="mt-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -982,7 +983,7 @@ function Wall() {
 
 // ---------- 10. FAQ ----------
 
-const FAQS = [
+export const FAQS = [
   {
     q: "Who is CRE AI Studio for?",
     a: (
@@ -1022,7 +1023,7 @@ const FAQS = [
   },
 ];
 
-function Faqs({ additionalFaqs }) {
+export function Faqs({ additionalFaqs = [], faqs = FAQS }) {
   const [open, setOpen] = useState(0);
   return (
     <section id="faq" className="bg-white py-16 lg:py-24">
@@ -1045,7 +1046,7 @@ function Faqs({ additionalFaqs }) {
           </div>
         </div>
         <div className="space-y-3 lg:col-span-7">
-          {[...FAQS, ...additionalFaqs].map((f, i) => {
+          {[...faqs, ...additionalFaqs].map((f, i) => {
             const isOpen = open === i;
             return (
               <div key={f.q} className="rounded-2xl bg-slate-50 ring-1 ring-slate-200/70">
@@ -1105,8 +1106,7 @@ export default function Membership() {
 }
 
 // Only the standalone route owns /membership metadata and noindex.
-// `hero` ({ headline, line }) swaps the opening only. Used by the ad landing pages in AdLanding.jsx.
-export function MembershipContent({ additionalFaqs = [], defaultCycle = "monthly", hero = null }) {
+export function MembershipContent({ additionalFaqs = [], defaultCycle = "monthly" }) {
   const content = useRef(null);
   useEffect(() => {
     const container = content.current;
@@ -1139,7 +1139,7 @@ export function MembershipContent({ additionalFaqs = [], defaultCycle = "monthly
           DRAFT NOTES ON (?draft=1). Yellow boxes mark items that still need Topher. Without ?draft they never show.
         </div>
       )}
-      <Hero hero={hero} />
+      <Hero />
       <ProofRow />
       <Pain />
       <div id="whats-included"><Inside /></div>

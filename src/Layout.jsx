@@ -8,6 +8,15 @@ import { BASE_PLAN, PROMOS } from "./lib/membershipPricing";
 import { setMeta } from "./hooks/usePageMeta";
 import { setNotFoundFlag, getNotFoundFlag } from "./lib/notFoundFlag";
 
+// Ad landing pages (/ai/...) carry the logo only, so the trial button is the one thing to click.
+function AdHeader() {
+  return (
+    <header className="border-b border-slate-200 bg-white py-4 text-center">
+      <span className="bg-gradient-to-r from-blue-900 to-blue-500 bg-clip-text text-lg font-bold text-transparent">CRE AI Studio</span>
+    </header>
+  );
+}
+
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
 
@@ -22,7 +31,7 @@ export default function Layout({ children, currentPageName }) {
     const NOINDEX_PATHS = ["/workshopdashboard","/paymentsuccess","/workshopthankyou","/admin","/workshops/team-training"];
     // /membership is an old mockup copy of the homepage: keep it out of the index but still follow its links.
     // The /ai/ pages are Facebook ad landing pages (src/pages/AdLanding.jsx), near copies of /membership.
-    const NOINDEX_FOLLOW_PATHS = ["/membership", "/ai/where-to-start", "/ai/work-you-can-check", "/ai/stop-copying-pdfs", "/ai/find-buyers"];
+    const NOINDEX_FOLLOW_PATHS = ["/membership", "/ai/where-to-start", "/ai/plain-english", "/ai/work-you-can-check", "/ai/lease-fields", "/ai/data-entry"];
     const path = location.pathname.toLowerCase().replace(/\/+$/, "");
     const isPrivatePage = NOINDEX_PATHS.includes(path);
     const isNoindexFollowPage = NOINDEX_FOLLOW_PATHS.includes(path);
@@ -427,7 +436,7 @@ export default function Layout({ children, currentPageName }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
-                <Navigation />
+                {currentPageName === "AdLanding" ? <AdHeader /> : <Navigation />}
       <main className="flex-1">
         {children}
       </main>

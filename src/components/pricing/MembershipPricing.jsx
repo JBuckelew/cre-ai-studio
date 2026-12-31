@@ -50,7 +50,7 @@ function goToStripe(baseUrl) {
 // src/lib/membershipPricing.js, 7-day trial on both plans.
 // Shape: { annual: url, monthly: url, trial: { annual: bool, monthly: bool } } (see CIRCLE_CHECKOUT).
 // fbclid is Facebook's click ID. Circle needs it to tie a trial back to the ad that brought it in.
-function withUtm(baseUrl) {
+export function withUtm(baseUrl) {
   const url = new URL(baseUrl);
   const pageParams = new URLSearchParams(window.location.search);
   ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid"].forEach((key) => {
@@ -66,6 +66,7 @@ export default function MembershipPricing({
   className = "",
   checkout = null,
   defaultCycle = "annual",
+  showAnnualPerk = true,
 }) {
   const pricing = getPricing();
   const { promo } = pricing;
@@ -268,8 +269,8 @@ export default function MembershipPricing({
           </div>
 
           {/* Bonus perks */}
-          <div className="relative grid sm:grid-cols-2 gap-4 px-6 pb-6 sm:px-10 sm:pb-10">
-            {PERKS.map(({ icon: Icon, eyebrow, title, body, annualOnly }) => {
+          <div className={`relative grid gap-4 px-6 pb-6 sm:px-10 sm:pb-10 ${showAnnualPerk ? "sm:grid-cols-2" : ""}`}>
+            {PERKS.filter((p) => showAnnualPerk || !p.annualOnly).map(({ icon: Icon, eyebrow, title, body, annualOnly }) => {
               const locked = annualOnly && !isAnnual;
               return (
                 <div

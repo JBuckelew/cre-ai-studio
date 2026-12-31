@@ -3,7 +3,7 @@ import { MembershipContent, Scribble } from "./Membership";
 
 // Landing pages for the Studio trial Facebook ads, one per ad promise. Each opens with the same words as its ads.
 // Everything below the opening is the membership page, and the button goes to the Circle checkout.
-// Ad traffic only: noindex, and not linked from the site.
+// Ad traffic only: kept out of search in Layout.jsx (NOINDEX_FOLLOW_PATHS), and not linked from the site.
 export const AD_PAGES = {
   "/ai/where-to-start": {
     title: "Not sure where to start with AI?",
@@ -29,6 +29,6 @@ export const AD_PAGES = {
 
 export default function AdLanding({ path }) {
   const page = AD_PAGES[path];
-  usePageMeta({ title: page.title, description: page.line, path, noindex: true });
+  usePageMeta({ title: page.title, description: page.line, path });
   return <MembershipContent hero={page} />;
 }

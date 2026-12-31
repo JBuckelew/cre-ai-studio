@@ -21,7 +21,8 @@ export default function Layout({ children, currentPageName }) {
     // /workshops/team-training is a link-only draft: its own noindex effect runs before this one.
     const NOINDEX_PATHS = ["/workshopdashboard","/paymentsuccess","/workshopthankyou","/admin","/workshops/team-training"];
     // /membership is an old mockup copy of the homepage: keep it out of the index but still follow its links.
-    const NOINDEX_FOLLOW_PATHS = ["/membership"];
+    // The /ai/ pages are Facebook ad landing pages (src/pages/AdLanding.jsx), near copies of /membership.
+    const NOINDEX_FOLLOW_PATHS = ["/membership", "/ai/where-to-start", "/ai/work-you-can-check", "/ai/stop-copying-pdfs", "/ai/find-buyers"];
     const path = location.pathname.toLowerCase().replace(/\/+$/, "");
     const isPrivatePage = NOINDEX_PATHS.includes(path);
     const isNoindexFollowPage = NOINDEX_FOLLOW_PATHS.includes(path);

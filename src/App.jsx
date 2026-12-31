@@ -17,6 +17,7 @@ import Speaking from './pages/Speaking';
 import Training from './pages/Training';
 import About from './pages/About';
 import Membership from './pages/Membership';
+import AdLanding, { AD_PAGES } from './pages/AdLanding';
 import Workshops from './pages/Workshops';
 import WorkshopTeamTraining from './pages/WorkshopTeamTraining';
 import WorkshopDashboard from './pages/WorkshopDashboard';
@@ -176,6 +177,13 @@ const AuthenticatedApp = () => {
           <Membership />
         </LayoutWrapper>
       } />
+      {Object.keys(AD_PAGES).map((path) => (
+        <Route key={path} path={path} element={
+          <LayoutWrapper currentPageName="AdLanding">
+            <AdLanding path={path} />
+          </LayoutWrapper>
+        } />
+      ))}
       <Route path="/about" element={
         <LayoutWrapper currentPageName="About">
           <About />

@@ -110,7 +110,7 @@ function Eyebrow({ children, dark = false, className = "" }) {
 }
 
 // Hand-drawn underline under one phrase of a headline, as on Tom's page.
-function Scribble({ children, color = "#f59e0b" }) {
+export function Scribble({ children, color = "#f59e0b" }) {
   return (
     <span className="relative inline-block whitespace-nowrap">
       <span className="relative z-10">{children}</span>
@@ -341,7 +341,7 @@ function FirmPanel() {
 
 // ---------- 1. Hero band: full width, no box. Headline, one line, one CTA, Featured in, carousel, video ----------
 
-function Hero() {
+function Hero({ hero = null }) {
   const reduceMotion = useReducedMotion();
   return (
     <section className="relative overflow-hidden rounded-b-[2.5rem] bg-slate-950 pb-20 text-white lg:rounded-b-[4rem] lg:pb-28">
@@ -362,7 +362,7 @@ function Hero() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="mx-auto mt-4 max-w-5xl text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.6rem]"
           >
-            Save time and <Scribble>win more deals</Scribble> with AI for commercial real estate
+            {hero ? hero.headline : <>Save time and <Scribble>win more deals</Scribble> with AI for commercial real estate</>}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -370,8 +370,7 @@ function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-slate-300 sm:text-xl"
           >
-            CRE AI Studio is the community for commercial real estate professionals who want to save time, win more deals,
-            execute work, and accomplish their goals with AI.
+            {hero ? hero.line : "CRE AI Studio is the community for commercial real estate professionals who want to save time, win more deals, execute work, and accomplish their goals with AI."}
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -1106,7 +1105,8 @@ export default function Membership() {
 }
 
 // Only the standalone route owns /membership metadata and noindex.
-export function MembershipContent({ additionalFaqs = [], defaultCycle = "monthly" }) {
+// `hero` ({ headline, line }) swaps the opening only. Used by the ad landing pages in AdLanding.jsx.
+export function MembershipContent({ additionalFaqs = [], defaultCycle = "monthly", hero = null }) {
   const content = useRef(null);
   useEffect(() => {
     const container = content.current;
@@ -1139,7 +1139,7 @@ export function MembershipContent({ additionalFaqs = [], defaultCycle = "monthly
           DRAFT NOTES ON (?draft=1). Yellow boxes mark items that still need Topher. Without ?draft they never show.
         </div>
       )}
-      <Hero />
+      <Hero hero={hero} />
       <ProofRow />
       <Pain />
       <div id="whats-included"><Inside /></div>

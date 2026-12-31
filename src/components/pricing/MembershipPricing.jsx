@@ -49,10 +49,11 @@ function goToStripe(baseUrl) {
 // Without it (homepage, /FreeTrialPayment) the component behaves exactly as before: Stripe links from
 // src/lib/membershipPricing.js, 7-day trial on both plans.
 // Shape: { annual: url, monthly: url, trial: { annual: bool, monthly: bool } } (see CIRCLE_CHECKOUT).
+// fbclid is Facebook's click ID. Circle needs it to tie a trial back to the ad that brought it in.
 function withUtm(baseUrl) {
   const url = new URL(baseUrl);
   const pageParams = new URLSearchParams(window.location.search);
-  ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach((key) => {
+  ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid"].forEach((key) => {
     const value = pageParams.get(key);
     if (value) url.searchParams.set(key, value);
   });

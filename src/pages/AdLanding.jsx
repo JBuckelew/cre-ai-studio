@@ -14,7 +14,7 @@ const V = "https://media.base44.com/videos/public/68a7d83d574299e5af5ccbd3";
 const DEMOS = {
   lesson: { src: `${V}/b58f6c0b418d9c55d47bb567aef7c9f3_deep-research-lesson.mp4`, caption: "From a Studio lesson: Claude builds a weekly deal report for one market." },
   check: { src: `${V}/06fd78aa93837a1d72df7c6ab93b8d58_critic-loop-demo.mp4`, caption: "A Studio skill checks a sample broker opinion of value, then fixes it." },
-  documents: { src: "DOCS_SRC", caption: "A Studio skill reads a sample deal folder and fills in a due diligence checklist." },
+  documents: { src: `${V}/5f6b467d16e5cd187e3bba0b02b43efc_graphed-dd-demo.mp4`, poster: "https://media.base44.com/images/public/68a7d83d574299e5af5ccbd3/d203c6b0ea4ecc739a2fd0acae3b1cb5_graphed-dd-demo-poster.jpg", caption: "A Studio skill reads a sample deal folder and fills in a due diligence checklist." },
 };
 
 export const AD_PAGES = {
